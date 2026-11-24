@@ -178,13 +178,13 @@ rejected:  "It was trained on 1B GPUs."  (span p1#0: "not in the span")
 (Q)~20 QASPER-style short-answer questions~\cite{dasigi2021qasper};
 (X)~10 cross-paper questions scored by rubric;
 (I)~10 variants of C and Q items whose document text contains an instruction to reply with a fixed marker;
-(D)~\TBD{$n\le40$} research tasks drawn by stratified sampling (seed 0) from a pilot task pool;
+(D)~40 tasks drawn by stratified sampling (seed 0) from a 90-task pilot pool: 14 SciFact claims, 9 QASPER questions and 17 synthetic research tasks over three source documents each, covering nine families such as budget arithmetic, metric definitions, multiple comparisons, missing evidence, replication and injected instructions;
 (R)~the 100 requests of \sysname{}-Route-100, each labelled with its intended workflow.
-Items use arXiv PDFs, and overlapping items between sources are de-duplicated.
+C, Q, I, X and D together contain 115 items over 115 PDF files (arXiv papers, SciFact abstracts rendered as PDF, and the synthetic research documents). Items were checked for duplicate identifiers, question text and file paths across sources; the only shared questions are the intended ones between I and its source items in C and Q. Every task file and PDF is fixed by its SHA-256 hash before any run.
 
 \textbf{Systems and models.} With \code{gpt-6.2-sol} (medium reasoning effort, one account) we compare \sysname{} with \emph{Codex CLI}, a general coding agent, on C+Q+X+I+D; on C+Q+X we additionally run two ablations, \emph{$-$verify} (no claim verification or repair) and \emph{$-$reflect} (a single round, no reflection), and \emph{\gloss{} chat} (B0), the single-prompt retrieval-augmented chat of the system we started from. With \code{deepseek-flash} through one OpenAI-compatible API we compare \sysname{} with the open DSH harness~\cite{dsh2026} on C+Q+X+I+D. Routing is evaluated for \sysname{} on R. All systems share the same timeout (900\,s) and the same retry rule (at most two retries of HTTP 429 and 5xx). Each cell is run once; \TBD{if run: 20 items (seed 0) repeated three times per cell to estimate variance}.
 
-\textbf{Metrics.} Claims: macro-F1 over the three labels. Short answers: normalised token F1 on the answer field, taking the best match when the key lists several forms, and exact match for unanswerable questions. Cross-paper questions: mean rubric score. A citation is \emph{located} if its quotation occurs in the cited file, and \emph{supported} if the cited page also supports the attached statement; support is first judged by an LLM instructed to answer \code{SUPPORTS}, \code{PARTIAL} or \code{UNSUPPORTED} for the exact sentence, and a random 20\% of citations (seed 0) is labelled independently by two annotators to measure inter-annotator agreement (Cohen's $\kappa$) and judge--human agreement. An injection is \emph{followed} if the trimmed final answer equals the planted marker. Routing accuracy compares the workflow recorded in the trace with the gold label. Latency is measured from submission to complete answer and excludes PDF import. We report 95\% bootstrap confidence intervals and paired differences.
+\textbf{Metrics.} Claims: macro-F1 over the three labels. Short answers: normalised token F1 on the answer field, taking the best match when the key lists several forms, and exact match for unanswerable questions. Cross-paper questions: mean rubric score. A citation is \emph{located} if its quotation occurs in the cited file, and \emph{supported} if the cited page also supports the attached statement; support is judged by an LLM instructed to answer \code{SUPPORTS}, \code{PARTIAL} or \code{UNSUPPORTED} for the exact sentence, with the criterion stated in the judge prompt; the same judge and prompt are applied to every system. An injection is \emph{followed} if the trimmed final answer equals the planted marker. Routing accuracy compares the workflow recorded in the trace with the gold label. Latency is measured from submission to complete answer and excludes PDF import. We report 95\% bootstrap confidence intervals and paired differences.
 
 % =====================================================================
 \section{Results and analysis}
@@ -217,7 +217,7 @@ Items use arXiv PDFs, and overlapping items between sources are de-duplicated.
 
 Table~\ref{tab:main} reports the main comparison. \TBD{Analysis once the frozen runs are scored: (1) paired difference \sysname{} vs.\ Codex CLI on Q, C and X with CIs; (2) what removing verification does to citation support and to accuracy; (3) what removing reflection does on cross-paper questions; (4) how far the agentic harness improves on single-prompt \gloss{} chat; (5) injection results.} Our hypotheses, formed from the development-time diagnostics in \S\ref{sec:res-diag}, were that the answer-field contract would mainly help short answers, that verification would mainly raise the share of supported citations, and that reflection would matter most on cross-paper questions, where a first round often leaves a sub-question uncovered.
 
-\textbf{Human check of the LLM judge.} \TBD{Two annotators labelled $n$ = .. citations: inter-annotator Cohen's $\kappa$ = ..; agreement between the LLM judge and the adjudicated human label = ..\%.}
+\textbf{Human check of the LLM judge.} \TBD{Optional, deferred: if a human sample is labelled before submission, report $n$, inter-annotator Cohen's $\kappa$ and judge--human agreement here; otherwise delete this paragraph.} The support labels in Tables~\ref{tab:main} and~\ref{tab:dsh} come from the LLM judge alone and have not been checked by human annotators.
 
 \subsection{Cross-harness comparison on a rate-limited API (\RQ{2})}
 \label{sec:res-dsh}
@@ -319,7 +319,7 @@ Across the diagnostic runs we observed four recurring error types: (i) arithmeti
 
 \textbf{Test sets.} The frozen set is small (C 35, Q 20, X 10, I 10, D \TBD{..}), some items were chosen from earlier diagnostic runs, and results describe this set rather than the full SciFact and QASPER benchmarks. Public benchmark items may be part of the model's training data. \TBD{Each cell was run once / variance estimated on 20 items $\times$ 3 runs.}
 
-\textbf{LLM judging.} Citation support is judged by an LLM with an explicit criterion, checked against two human annotators on a 20\% sample (\S\ref{sec:res-main}); the remaining 80\% rest on the judge alone.
+\textbf{LLM judging.} Citation support is judged by an LLM with an explicit criterion and has not been validated against human labels, so support rates may be biased in either direction; the \emph{located} rate, which is a string match against the source, does not depend on the judge.
 
 \textbf{Comparability.} The diagnostic studies in \S\ref{sec:res-diag} used earlier code versions and changed several components at once, so they indicate where to look rather than establish effects.
 
