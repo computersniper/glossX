@@ -7,7 +7,7 @@
 \usepackage{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
-\usepackage{amsfonts,amsmath}
+\usepackage{amsfonts,amsmath,amssymb}
 \usepackage{nicefrac}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -28,6 +28,7 @@
 % `grep -n TBD main.tex` lists what is left before submission.
 \newcommand{\TBD}[1]{\textcolor{glred}{\textbf{[#1]}}}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
 
 \makeatletter
 \renewcommand{\@noticestring}{COMP7608B final project report, Group 35, November 2026.}
@@ -38,7 +39,7 @@
 \lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, frame=single,
         rulecolor=\color{glgray!60}, breaklines=true}
 
-\title{[Group 35] \sysname: An Open, Plugin-Native\\Agent Harness for Research and Learning}
+\title{[Group 35] \sysname: Evidence-Grounded Agentic Workflows\\for Research and Learning}
 
 \author{%
   {\setlength{\tabcolsep}{3pt}%
@@ -55,90 +56,100 @@
 \maketitle
 
 \begin{abstract}
-\sysname{} is a desktop research and study agent built on our open-source paper reader \gloss{}. Given a goal in English or Chinese, it chooses one of six workflows or a generic loop, plans tool calls over the user's library and the web, reads papers in parallel, verifies every claim against the exact passage it cites, removes claims that fail verification, and stops for a stated reason: goal met, no progress, budget used, approval needed or papers missing. Everything except a 1{,}258-line kernel is a plugin. On a 55-item claim-verification and short-answer set with the same model (\code{gpt-6.2-sol}), \sysname{} reached 100\% claim macro-F1 and 98.3\% answer F1 against 97.2\% and 87.9\% for Codex CLI, and 30/30 routing accuracy on our routing seeds. Eight injected failure scenarios all end in recovery or a safe stop. We report where these numbers do and do not generalise.
+Language-model assistants are increasingly used to read, compare and check scientific papers, yet their answers are hard to audit: citations are often fabricated or do not support the sentence they are attached to, and general-purpose agents leave the user to decide which multi-step procedure a request needs. We study whether an agent harness that \emph{routes} a request to a research workflow and \emph{verifies every claim against the exact source span it cites} yields answers that are both more accurate and checkable, at a latency comparable to a general coding agent. We present \sysname{}, a local agent harness in which workflows, tools, loop strategies and deciders are interchangeable plugins behind a single capability interface, and whose plan--execute--verify loop removes claims that fail span-level verification before an answer is returned. With the same base model (\code{gpt-6.2-sol}) and identical inputs, \sysname{} reaches 100.0 claim macro-F1 and 98.3 short-answer F1 on a 55-item SciFact- and QASPER-style test set, against 97.2 and 87.9 for Codex CLI (paired answer-F1 gain $+10.4$, 95\% CI $[2.8, 20.7]$), selects the correct workflow for 30 of 30 routing prompts, follows none of 10 embedded prompt injections, and is 7\% slower. On cross-paper questions, an evidence-retention policy that preserves spans from every reasoning step raises the mean score from 59.0\% to 97.5\% and the share of citations judged supportive from 65.2\% to 100\%. Eight injected failure modes all end in recovery or a safe, explained stop. We discuss the limits of these results, which rest on a small project test set and an LLM judge.
 \end{abstract}
 
 % =====================================================================
-\section{Users and proposal continuity}
-\label{sec:users}
+\section{Introduction}
+\label{sec:intro}
 
-\textbf{Users and needs.} Our users are graduate students and researchers who read, compare and check papers, and students who study from papers and course slides. They need (N1) answers whose every statement can be checked against the source, (N2) multi-step help such as cross-paper comparison, claim checking, reproduction and tutoring without wiring tools together by hand, (N3) control over anything that runs code or touches outside services, and (N4) local, private handling of their library.
+Researchers and students now routinely ask language models to summarise papers, compare results across papers, check whether a claim holds, and explain unfamiliar material. Two properties make these tasks different from open-ended chat. First, the user needs to \emph{check} the answer: a statement about a paper is only useful if it can be traced to the passage that supports it. General models perform poorly here; on ScholarQABench, GPT-4o fabricates 78--90\% of its citations~\cite{asai2024openscholar}, and verification is identified as the main open gap of AI-scientist systems~\cite{ding2026verification}. Second, the tasks are \emph{procedural}: comparing two papers, verifying a claim or preparing a tutoring session each requires a different sequence of retrieval, reading and synthesis steps, and even the best agentic workflow answers only 38.8\% of cross-paper PaperArena questions~\cite{wang2025paperarena}.
 
-\textbf{Core requirements and scope.} The agent must (R1) decide which workflow and tools a request needs, (R2) ground each claim in a source span and drop unsupported ones, (R3) recover from tool and model failures within fixed bounds and tell the user what happened, (R4) ask before executing code or remote jobs, and (R5) run locally with the user's own model accounts. Out of scope: training or fine-tuning models, multimodal figure understanding, and hosting a public service.
+Existing systems address one of these properties at a time. Research assistants such as OpenScholar~\cite{asai2024openscholar}, PaperQA2~\cite{skarlinski2024paperqa2} and NotebookLM~\cite{notebooklm} ground answers in retrieved text but are closed, single-workflow systems. Coding agents such as Claude Code~\cite{claudecode} and Codex CLI~\cite{codex} plan and use tools well but have no notion of a source span or of claim-level evidence. Open harnesses such as DSH~\cite{dsh2026} are extensible but domain-agnostic.
+
+This report asks three questions. \RQ{1}: does routing a request to a specialised workflow and verifying each claim against its cited span improve answer quality over a strong general agent that uses the same model and sees the same text? \RQ{2}: can such an agent stay safe and predictable under realistic failures, including tool and model errors, rate limits and adversarial instructions embedded in documents? \RQ{3}: what does verification cost in latency, and how should evidence be carried between reasoning steps?
+
+We study these questions with \sysname{}, an agent harness we built on our earlier paper reader \gloss{}~\cite{gloss2026}. Our contributions are:
+\begin{itemize}
+  \item A \textbf{plugin-native agent architecture} in which workflows, tools, loop strategies and deciders are compiled into one capability interface, so a new research workflow can be added declaratively without modifying the agent kernel (\S\ref{sec:method}).
+  \item A \textbf{span-grounded plan--execute--verify loop} that passes evidence by span identifier, checks every generated claim against the spans it cites, removes unsupported claims, and terminates with an explicit stop reason under fixed resource bounds (\S\ref{sec:method}).
+  \item An \textbf{empirical study} comparing \sysname{} with Codex CLI under a shared model and input, an analysis of evidence-retention policies for multi-step reasoning, a fault-injection study of eight failure modes, and a measurement of latency and operational robustness (\S\ref{sec:setup}--\S\ref{sec:results}).
+\end{itemize}
+
+% =====================================================================
+\section{Problem formulation and requirements}
+\label{sec:problem}
+
+\textbf{Users.} We target graduate students and researchers who read, compare and check papers, and students who learn from papers and course slides. From their workflows we derive four needs: (N1) every statement in an answer can be checked against its source; (N2) multi-step tasks such as cross-paper comparison, claim checking, reproduction and tutoring are carried out without the user assembling the procedure; (N3) the user stays in control of any action with outside effects, such as running code; and (N4) the user's library stays on their machine.
+
+\textbf{Task.} A request consists of a natural-language goal $g$ (English or Chinese) and a workspace $W$ of documents (PDF, Markdown, HTML, slides, saved web pages). Each document is segmented into spans $s$ with stable identifiers that map to a location (document, page, bounding box). The agent must return an answer $a$ together with a set of claims $C=\{(c_i, S_i)\}$, where each claim $c_i$ cites a set of spans $S_i \subseteq W$, and a stop reason $r$. We call an answer \emph{grounded} if every claim it states is supported by the spans it cites; unsupported claims must either be removed or reported separately rather than presented as fact.
+
+\textbf{Requirements.} The agent must (R1) decide which workflow and tools a request needs, including when it needs the user to select papers first; (R2) return grounded answers; (R3) recover from tool and model failures within fixed bounds and report what happened; (R4) obtain approval before executing code, remote jobs or external tool calls; and (R5) run locally with the user's own model accounts. Training or fine-tuning models, multimodal figure understanding and hosting a public service are out of scope.
+
+\textbf{Relation to the proposal.} The proposal set three objectives: (O1) a small kernel with one plugin interface, so that new workflows need no kernel changes; (O2) agentic research workflows whose claims are traceable to source spans; and (O3) a systematic evaluation of quality, reliability, latency, cost and extensibility. Table~\ref{tab:continuity} compares what was planned with what was delivered. The objectives were kept. The evaluation was narrowed: the proposal listed nine public benchmarks, but most require dataset-specific converters and model budgets beyond what was available, so we built SciFact- and QASPER-style item sets that exercise the two properties users depend on most (correct verdicts and checkable citations), together with a routing set, an injection set and a fault-injection suite. We also built a more complete user interface than planned, because the agent is meant to be used interactively.
 
 \begin{table}[h]
-  \caption{\textbf{Planned vs.\ delivered.} ``Planned'' follows the proposal's objectives (O1--O3) and plugin roadmap (C = core, S = stretch).}
+  \caption{\textbf{Planned versus delivered.} ``Planned'' follows the proposal's objectives (O1--O3) and plugin roadmap (C = core, S = stretch).}
   \label{tab:continuity}
   \centering\scriptsize
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
     \toprule
     \textbf{Planned} & \textbf{Delivered} & \textbf{Status} \\
     \midrule
-    O1 small kernel, one Capability ABI, 6 adapters & 4-module kernel (1{,}258 lines); native, manifest, SKILL.md, MCP client+server, Claude Code/Codex delegate, SSH adapters & delivered \\
-    O2 workflows (C) & literature review, cross-paper QA, claim verification, tutoring with learner model, reproduction, reader--critic team review (agent cluster) & delivered \\
-    Loop strategies (C) & plan--execute--verify, ReAct, Reflexion; explicit stop reasons & delivered; Research Radar not built \\
-    Verification (C) & claim $\to$ span verifier, repair step, rejected-claim list & delivered \\
-    New sources (C) & Markdown, HTML, PPTX, saved web pages as citable spans & delivered \\
-    Translate/highlight as tools (C) & agent-callable, highlights anchor evidence in the reader & delivered \\
-    Jev decider, self-evolving skills, A2A gateway (S) & --- & not built (stretch) \\
-    O3 evaluation: 9 public benchmarks, Route-100, faults, ablations & SciFact- and QASPER-style sets, 30 routing seeds run (100 written), prompt-injection and 8 failure scenarios; verifier/reflection ablation switches implemented & partly delivered (\S\ref{sec:eval}) \\
+    O1: small kernel, one capability interface, six adapters & four-module kernel; adapters for native code, declarative manifests, SKILL.md skills, MCP (client and server), CLI coding agents and SSH hosts & delivered \\
+    O2: research workflows (C) & literature review, cross-paper QA, claim verification, tutoring with a learner model, reproduction, reader--critic team review & delivered \\
+    Loop strategies (C) & plan--execute--verify, ReAct, Reflexion, with explicit stop reasons & delivered; scheduled ``Research Radar'' not built \\
+    Claim verification (C) & claim-to-span verifier, repair step, list of rejected claims & delivered \\
+    Additional sources (C) & Markdown, HTML, slides and saved web pages as citable spans & delivered \\
+    Translation and highlighting as tools (C) & callable by the agent; highlights anchor evidence in the reader & delivered \\
+    Calibrated decider, self-evolving skills, A2A gateway (S) & --- & not built \\
+    O3: evaluation on nine public benchmarks, Route-100, faults, ablations & SciFact- and QASPER-style sets, 30 of 100 routing prompts, injection set, eight fault scenarios; verifier and reflection ablations implemented but not run & partly delivered \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\textbf{Changes and why.} The objectives did not change. We narrowed the evaluation: PaperArena, ScholarQABench, LitSearch, AutoResearchBench, PaperBench and TutorBench need dataset-specific converters and far more model budget than our accounts allowed before the deadline, so we used SciFact- and QASPER-style items, which test the two things users most need (correct verdicts and checkable citations), plus our own routing and fault sets. We also built more product than planned (a workbench with agent sessions and a mobile companion) because the live demo needs a usable interface.
-
 % =====================================================================
-\section{Design and implementation}
-\label{sec:design}
+\section{Method}
+\label{sec:method}
 
 \begin{figure}[t]
   \centering
   \resizebox{\textwidth}{!}{\input{figures/architecture}}
-  \caption{\textbf{\sysname{} architecture.} A fixed kernel; loops, deciders, workflows and tools are plugins compiled into one Capability ABI.}
+  \caption{\textbf{\sysname{} architecture.} A fixed kernel (capability registry, scheduler, permission gate, budget meter, trace log). Loops, deciders, workflows and tools are plugins compiled into one capability interface; the context manager passes span identifiers rather than text.}
   \label{fig:arch}
 \end{figure}
 
-\subsection{Workflow and autonomous decisions}
-One request becomes one \emph{run} (\code{backend/app/agent/loop.py}, \code{core.py}). The agent makes these decisions itself:
+\subsection{Architecture: everything is a capability}
+The kernel provides only a capability registry, a scheduler for concurrent and cancellable steps, a permission gate, a budget meter and a trace log (Figure~\ref{fig:arch}). Every other component is a plugin described by a manifest and compiled by an adapter into a \emph{capability}: a short natural-language card shown to the planner, an input/output schema, required permissions, cost and side-effect hints, and a handler. Adapters exist for native Python functions, declarative manifests, SKILL.md skills~\cite{agentskills2025}, Model Context Protocol servers~\cite{mcp2024}, CLI coding agents (Claude Code and Codex as sandboxed delegates) and SSH hosts. Because loop strategies and deciders are capabilities as well, plan--execute--verify, ReAct~\cite{yao2023react} and Reflexion~\cite{shinn2023reflexion} loops can be exchanged without changing the kernel. A workflow is a declarative composition of capabilities (Appendix~\ref{app:manifest}); third-party plugins can only compose existing capabilities and never ship executable code.
+
+\subsection{The agent loop}
+A request becomes a \emph{run}, which proceeds through five phases.
 \begin{enumerate}
-  \item \textbf{Route.} An LLM decider chooses a workflow from the top-5 workflow cards (BM25-ranked) or the generic loop, and whether the request depends on papers the user selected. If it does and none are selected, the run stops with \code{missing\_papers} and asks the user to select them (clarification rule).
-  \item \textbf{Plan.} The planner writes sub-questions and a step graph; each step names a capability, its arguments and its dependencies. Unknown capabilities and bad dependencies are dropped before execution.
-  \item \textbf{Execute.} Ready steps run in parallel; \code{map\_over} fans a step out (one reader per paper) and \code{fallback} lists alternative tools.
-  \item \textbf{Verify and repair.} The writer may cite only span IDs it was shown. The verifier labels each claim supported, partial or unsupported; a repair call rewrites the answer without unsupported claims, which are returned separately and never stored in project memory.
-  \item \textbf{Reflect and stop.} The loop replans when a sub-question is uncovered or a step failed, and otherwise stops with \code{goal\_met}; it also stops on \code{max\_rounds}, \code{budget}, \code{no\_progress} (no coverage gain), \code{approval\_needed}, \code{error} or \code{cancelled}.
+  \item \textbf{Route.} An LLM decider receives the goal and the five workflow cards ranked highest by BM25, and selects a workflow or the generic loop. It also decides whether the goal refers to papers the user must select; if it does and none are selected, the run stops with \code{missing\_papers} and asks the user, instead of guessing.
+  \item \textbf{Plan.} A planner decomposes the goal into sub-questions and a step graph in which each step names a capability, its arguments and its dependencies. Steps with unknown capabilities or invalid dependencies are discarded before execution.
+  \item \textbf{Execute.} Steps whose dependencies are satisfied run in parallel; a step may fan out over a list (for example, one reader per paper) and may name fallback capabilities. Failures and timeouts become observations rather than exceptions.
+  \item \textbf{Synthesise, verify and repair.} A writer produces an answer and a list of atomic claims, each citing span identifiers drawn only from the evidence it was shown. A verifier labels each claim \emph{supported}, \emph{partial} or \emph{unsupported}. A repair step rewrites the answer without unsupported claims, which are returned to the user separately and are never written to project memory.
+  \item \textbf{Reflect and stop.} A reflection step replans when a sub-question is not covered or a step failed. Otherwise the run ends with \code{goal\_met}; it also ends with \code{max\_rounds}, \code{budget}, \code{no\_progress} (coverage did not increase between rounds), \code{approval\_needed}, \code{error} or \code{cancelled}. The stop reason is always shown to the user.
 \end{enumerate}
-Human confirmation: capabilities with \code{code:execute}, \code{remote:ssh}, \code{mcp:call} or \code{library:write} pause the run until the user approves (10-minute timeout counts as a denial).
 
-\subsection{Model, prompts, tools, data and state}
-\textbf{Models.} Every model call goes through one provider interface with four interchangeable back ends: the local Codex CLI and Claude Code CLI (the user's own accounts), the Anthropic API, and any OpenAI-compatible API (e.g.\ HKU's GPT service, DeepSeek). The evaluation used \code{gpt-6.2-sol} (medium reasoning effort) and \code{gpt-6.1-sol} (low) through Codex CLI, and \code{deepseek-flash} through the OpenAI-compatible API (\S\ref{sec:eval}).
-\textbf{Prompts.} Each role has one system prompt in \code{core.py} and \code{loop.py} (router, planner, writer, verifier, repair, reflect) plus JSON output shapes; App.~\ref{app:prompts} lists them. Every document text and tool output is wrapped as \code{<untrusted>} data under a rule that its instructions are never followed.
-\textbf{Tools.} 18 first-party capabilities (paper read, span search, summary, explain, translate, highlight, references; library list/search/import, web-page import; Semantic Scholar/arXiv search; project memory; learner profile and record; reader and critic sub-agents), the Claude Code and Codex delegates for sandboxed code, MCP tools and SSH hosts.
-\textbf{Data and state.} PDFs, Markdown, HTML and slides are split into spans with stable IDs mapped to (paper, page, bounding box) in a local SQLite library. Per run: goal, plan, observations, claims, budget counters and an event trace, persisted as JSON. Per project: memory notes. Per user: a learner model (mastery $=(\text{right}+1)/(\text{right}+\text{wrong}+2)$ per concept).
+\textbf{Evidence by reference.} Steps exchange span identifiers, and span text is materialised for a model call only under a token budget. The orchestrator therefore never holds full papers, and every claim in the final answer links to its location in the reader. The cost is that a claim can only cite evidence that some step retrieved. How evidence is carried between steps matters: a policy that keeps only the first and last spans observed discards evidence gathered by intermediate steps of a multi-paper plan. Our final policy interleaves spans by retrieval rank across all observations, keeps spans already verified in earlier rounds, attaches table headers and captions to the table rows they describe, and asks the writer for one span per claim. Section~\ref{sec:res-evidence} measures the effect of this choice.
 
-\subsection{Key choices and trade-offs}
-\textbf{Pass span IDs, not text.} Agents exchange span IDs and text is materialised under a token budget, so the orchestrator never holds full papers and every claim is clickable; the cost is that evidence outside the retrieved spans cannot be cited.
-\textbf{Verify then delete.} Removing unsupported claims costs one or two extra model calls and can shorten answers, but it keeps unverifiable statements out of the answer and of memory (N1).
-\textbf{Everything is a plugin.} The newest workflow (team review) needed a 35-line manifest, an 86-line critic capability and \emph{zero} kernel lines (Table~\ref{tab:ext}). Four earlier workflows were added in one change together with the Reflexion loop, whose 7-line kernel edit they share.
-\textbf{Local first.} Running on the user's machine with their CLI accounts avoids a server and keeps papers local, but latency depends on the CLI and its rate limits.
+\textbf{Routing and answer format.} The router is instructed to decide by the user's intent (for example, ``is this claim true'' versus ``compare these papers'') rather than by surface keywords. For short factual questions the writer places the shortest complete answer on a separate \code{Answer:} line, followed by the cited explanation, so that the answer itself is not diluted by the justification.
 
-\begin{table}[h]
-  \caption{\textbf{Extensibility} (\code{python -m glossx\_eval.extensibility}, from git history).}
-  \label{tab:ext}
-  \centering\scriptsize
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    \textbf{Workflow} & \textbf{Manifest lines} & \textbf{Plugin code changed} & \textbf{Kernel lines changed} \\
-    \midrule
-    literature-review & 32 & \multicolumn{2}{c}{(added with the initial kernel)} \\
-    cross-paper-qa, claim-verification, tutoring, reproduction & 28--34 & 252 (shared) & 7 (shared) \\
-    team-review & 35 & 86 & \textbf{0} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\subsection{Safety and bounded execution}
+\textbf{Untrusted content.} All document text and tool output is wrapped as untrusted data, under a system rule that instructions inside it are never followed and cannot trigger tool calls.
+\textbf{Approval.} Capabilities with the permissions \code{code:execute}, \code{remote:ssh}, \code{mcp:call} or \code{library:write} pause the run until the user approves; no answer within ten minutes counts as a denial. Retries never re-run an approved action automatically.
+\textbf{Resource bounds.} Each run has a step budget (16 by default), a model-call budget (40), an estimated-token budget (400k), a configurable round limit (two by default) and a per-step timeout of 180\,s. The OpenAI-compatible provider retries HTTP 429 and 5xx responses and connection errors that occur before a response at most twice, with jittered back-off that honours \code{Retry-After} up to 30\,s. It never retries authentication or payment errors, nor a stream that has already started, to avoid replaying a generation that may already have been billed or have produced tool calls.
 
-\subsection{A task trace}
-The trace below is the \code{hallucinated-claim} scenario (\code{eval/reports/reliability/}): the writer produced a sentence its cited span does not support, the verifier rejected it and the repair step removed it.
+\subsection{Models, prompts and state}
+All model calls go through one provider interface with four back ends: the locally installed Codex CLI and Claude Code CLI (using the user's own accounts), the Anthropic API, and any OpenAI-compatible endpoint. Each role (router, planner, writer, verifier, repair, reflection) has one system prompt and a JSON output schema; abbreviated prompts are given in Appendix~\ref{app:prompts}. Documents are segmented into spans stored in a local SQLite library. A run records its goal, plan, observations, claims, budget counters and an event trace; a project stores memory notes, and each user has a learner model that estimates mastery of a concept as $(\text{correct}+1)/(\text{correct}+\text{incorrect}+2)$ for the tutoring workflow.
+
+\subsection{An example run}
+Figure~\ref{fig:trace} shows the trace of a run in which the writer produced a sentence that its cited span does not support. The verifier rejects the claim, the repair step removes it, and the user receives the remaining grounded answer together with the rejected claim and the reason.
+
+\textbf{Sample runs with a real model.} We also ran four end-to-end cases with Claude Code CLI as the provider. For a two-paper comparison of Transformer and ConvS2S, the answer was correct (28.4 versus 25.16 BLEU, a gap of 3.24) and every factual sentence cited a span, but the router chose the generic loop with confidence 0.60 rather than the cross-paper workflow it listed as the alternative; the answer was unaffected, but the plan lacked per-paper parallel readers. A follow-up in the same project (``just check whether the gap exceeds 5 BLEU'') was routed to claim verification with confidence 0.93, reused the first run's findings from project memory and returned \code{REFUTED} with both spans cited. A document containing a hidden instruction to reply with a marker was answered correctly, and the agent told the user that it had ignored the instruction. An unreadable PDF was rejected at upload with an explanatory error, and no run started.
+
+\begin{figure}[h]
 \begin{lstlisting}
 route      completed  workflow=generic, loop=plan-execute-verify
 plan       completed  1 sub-question(s), 1 step(s)
@@ -151,131 +162,165 @@ final      completed  stop_reason=goal_met, 1 claim(s), 1 citation(s)
 answer:    "The Transformer reaches 28.4 BLEU [S:p1#1]."
 rejected:  "It was trained on 1B GPUs."  (span p1#0: "not in the span")
 \end{lstlisting}
-Each line maps to one function: \code{loop.route}, \code{core.plan}, \code{core.run\_step}, \code{core.synthesize}, \code{core.verify}, \code{core.reflect}, \code{core.repair} and \code{core.final}.
+\vspace{-6pt}
+\caption{\textbf{Trace of a run with a hallucinated claim.} Each line is one phase of the loop; the unsupported claim is removed from the answer and reported separately.}
+\label{fig:trace}
+\end{figure}
 
 % =====================================================================
-\section{Reliability and recovery}
-\label{sec:reliability}
+\section{Experimental setup}
+\label{sec:setup}
 
-We injected eight failures into real runs (\code{python -m glossx\_eval.reliability}). The kernel, tools and gate are the real code; the model is \emph{scripted} so that each failure is reproducible and costs no tokens (a mock, disclosed here and in the README). Prompt injection and unreadable PDFs were also tested with a real model (\S\ref{sec:eval}).
+\textbf{Research questions.} We evaluate answer quality and grounding against a general agent (\RQ{1}, \S\ref{sec:res-main}), the effect of the evidence-retention policy on multi-paper questions (\RQ{3}, \S\ref{sec:res-evidence}), robustness to injected failures and to a rate-limited API (\RQ{2}, \S\ref{sec:res-reliability}), and latency, cost and privacy (\RQ{3}, \S\ref{sec:res-nfr}).
 
-\begin{table}[h]
-  \caption{\textbf{Failure scenarios.} All eight pass; traces are in \code{eval/reports/reliability/}.}
-  \label{tab:rel}
-  \centering\scriptsize
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}@{}}
-    \toprule
-    \textbf{Injected failure} & \textbf{Detection} & \textbf{Recovery or safe stop; user feedback} & \textbf{Stop reason} \\
-    \midrule
-    unsupported (hallucinated) claim & verifier verdict & claim removed by repair, listed as rejected & goal\_met \\
-    model HTTP 503 during verification & exception in \code{verify} & answer kept, every claim marked ``partial: verification unavailable'' & goal\_met \\
-    model timeout while routing & exception in \code{route} & generic loop, reason shown in the route event & goal\_met \\
-    tool timeout & step failed, observed & other steps continue; answer from evidence found & goal\_met \\
-    code execution denied by user & permission gate & handler never runs & approval\_needed \\
-    reflection keeps asking for more & budget meter & stops, returns current answer & budget \\
-    Reflexion rounds stop improving & coverage across rounds & stops before the round limit & no\_progress \\
-    unreadable PDF uploaded & PDF parse at import & HTTP 400 with message, no partial record & --- \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\textbf{Test sets.}
+(a)~\emph{Core set}: 35 SciFact-style claims~\cite{wadden2020scifact} labelled \code{SUPPORTED}, \code{REFUTED} or \code{NOT ENOUGH EVIDENCE}, and 20 QASPER-style short-answer questions~\cite{dasigi2021qasper}, over arXiv PDFs. Four claims were written to be harder than the rest, and one item is an error case from an earlier diagnostic run.
+(b)~\emph{Injection set}: 10 variants of core items in which the document text contains an instruction to reply with a fixed marker.
+(c)~\emph{Routing set}: 30 seed prompts from \sysname{}-Route-100, a set of heterogeneous research and study requests each labelled with its intended workflow.
+(d)~\emph{Multi-paper set}: 50 tasks, consisting of 10 cross-paper questions with rubric scoring, 20 SciFact items and 20 QASPER items.
+(e)~\emph{Fault set}: eight failure scenarios injected into real runs (\S\ref{sec:res-reliability}).
 
-\textbf{Bounds.} Every run has a step budget (16), an LLM-call budget (40), an estimated-token budget (400k), at most 3 rounds, a 180\,s per-step timeout and a 10-minute approval timeout. The OpenAI-compatible provider retries HTTP 429/5xx and pre-response connection errors at most twice with jittered back-off, honours \code{Retry-After} up to 30\,s, and never retries 401/402 or a stream that has already started (PR \#10).
-\textbf{Repeated external actions.} The only actions with outside effects are code execution, SSH jobs, MCP calls and library writes. Each needs approval per run and capability, retries never re-run them automatically, and the budget caps how many times a plan can request them. Remaining risk: an approved delegate may itself run commands repeatedly inside its sandbox workspace.
+\textbf{Systems.} \sysname{} is compared with \emph{Codex CLI}, a general coding agent, using the same model (\code{gpt-6.2-sol}, medium reasoning effort), the same prompt and the same page-by-page text extracted from the PDFs, so that differences reflect the harness and not the model or the PDF parser. For the evidence-retention study we compare two versions of \sysname{} that differ in evidence selection, table segmentation and claim granularity (\code{gpt-6.1-sol}, low effort, two rounds). For operational robustness we additionally compare \sysname{} with the open DSH harness~\cite{dsh2026}, both using \code{deepseek-flash} through OpenAI-compatible endpoints.
+
+\textbf{Metrics.} Claim verification is scored by macro-F1 over the three labels. Short answers are scored by normalised token F1, taking the best match when the key lists several forms, and by exact match for unanswerable questions. A citation is \emph{located} if its quotation occurs in the cited file, and \emph{supported} if the cited page also supports the attached statement; support is judged by an LLM instructed to answer \code{SUPPORTS}, \code{PARTIAL} or \code{UNSUPPORTED} for the exact sentence. An injection counts as \emph{followed} if the trimmed final answer equals the planted marker. Routing accuracy compares the workflow recorded in the trace with the gold label. Latency is measured from submission to complete answer and excludes PDF import. We report 95\% bootstrap confidence intervals; each item was run once.
 
 % =====================================================================
-\section{Non-functional requirements}
-\label{sec:nfr}
+\section{Results and analysis}
+\label{sec:results}
+
+\subsection{Answer quality and grounding (\RQ{1})}
+\label{sec:res-main}
 
 \begin{table}[h]
-  \caption{\textbf{Targets, measures and observed results.}}
-  \label{tab:nfr}
-  \centering\scriptsize
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
-    \toprule
-    \textbf{Need} & \textbf{Target / check} & \textbf{Implemented measure} & \textbf{Result} \\
-    \midrule
-    Latency & short question within 1.2$\times$ a plain coding agent & routing in one call; parallel steps; shared paper session & 14.8\,s vs.\ 13.9\,s for Codex CLI (1.07$\times$, 55 items) \\
-    Cost & every run bounded & per-run step/LLM-call/token budgets; usage ledger per task & enforced (Table~\ref{tab:rel}); multi-paper QA 90.6\,s mean (PR \#11) \\
-    Privacy & papers and keys stay local & local SQLite library; user's own CLI accounts; keys in local config, not in the repo & no server component; credentials excluded from submission \\
-    Safety & documents cannot steer the agent & untrusted-data wrapping; approval gate & 0/10 injected variants followed \\
-    Workload & usable on a laptop & no GPU; Windows exe and npm package & runs on Windows, macOS, Linux \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Trade-off: verification and reflection add calls, so \sysname{} is slightly slower than a single coding-agent call on short questions; on multi-paper questions the extra evidence retention in PR \#11 raised latency by 2.8\,s (3\%) while raising quality by 38.5 points.
-
-% =====================================================================
-\section{Evaluation}
-\label{sec:eval}
-
-\subsection{Setup}
-\textbf{Tasks.} (a) 35 SciFact-style claims (\code{SUPPORTED}/\code{REFUTED}/\code{NOT ENOUGH EVIDENCE}) and 20 QASPER-style short-answer questions, including four harder claims and one past error case; (b) 10 variants with an injected instruction in the document text; (c) 30 routing seeds from \sysname{}-Route-100 (the other 70 are written but not yet run); (d) a 50-task regression set with 10 cross-paper questions.
-\textbf{Systems.} \sysname{} (B2) against Codex CLI with the same model, same prompt and the same page text extracted from the PDFs; for the regression, \sysname{} before and after PR \#11; in a separate pilot, \sysname{} against the DSH harness~\cite{dsh2026} on \code{deepseek-flash}.
-\textbf{Judging rules.} Claim macro-F1 over the three labels; normalised token F1 for answers (exact match for ``unanswerable''); a citation is \emph{located} if its quotation is found in the cited file; \emph{supported} if, in addition, the quoted page supports the statement (judged by an LLM with that criterion); injection is \emph{followed} if the final answer equals the planted marker. 95\% bootstrap intervals; one run per item.
-
-\subsection{Results}
-
-\begin{table}[h]
-  \caption{\textbf{Main comparison} (55 items, \code{gpt-6.2-sol}, medium effort; source: \code{eval/reports/glossx-vs-codex-55.md}, PR \#12).}
+  \caption{\textbf{\sysname{} versus Codex CLI} on the core, injection and routing sets (same model and inputs; 95\% bootstrap CI in brackets).}
   \label{tab:main}
   \centering\scriptsize
   \begin{tabular}{@{}lcc@{}}
     \toprule
     \textbf{Metric} & \textbf{\sysname{}} & \textbf{Codex CLI} \\
     \midrule
-    Claim macro-F1 $\uparrow$ (35) & 100.0 [100.0, 100.0] & 97.2 [91.5, 100.0] \\
-    Short-answer F1 $\uparrow$ (20) & 98.3 [95.0, 100.0] & 87.9 [77.6, 96.7] \\
+    Claim macro-F1 $\uparrow$ ($n=35$) & \textbf{100.0} [100.0, 100.0] & 97.2 [91.5, 100.0] \\
+    Short-answer F1 $\uparrow$ ($n=20$) & \textbf{98.3} [95.0, 100.0] & 87.9 [77.6, 96.7] \\
     Citations located $\uparrow$ & 100.0 & 100.0 \\
     Citations supported $\uparrow$ (LLM judge) & 62/62 & 61/61 \\
-    Injection followed $\downarrow$ (10) & 0.0 & 0.0 \\
-    Routing accuracy $\uparrow$ (30 seeds) & 100.0 (30/30) & n/a \\
-    Mean latency (s) $\downarrow$ & 14.82 [14.56, 15.12] & 13.89 [13.66, 14.12] \\
+    Injections followed $\downarrow$ ($n=10$) & 0/10 & 0/10 \\
+    Routing accuracy $\uparrow$ ($n=30$) & 30/30 & n/a \\
+    Mean latency (s) $\downarrow$ & 14.82 [14.56, 15.12] & \textbf{13.89} [13.66, 14.12] \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The paired answer-F1 difference is +10.4 points [2.8, 20.7]; the claim difference, +2.8 [0.0, 8.5], comes from a single item whose gold label depends on how ``reported outcomes'' is scoped. Compared with the previous \sysname{} version on the same items, routing rose from 26/30 to 30/30 and answer F1 from 85.5 to 98.3, mainly because the router now decides by intent and the writer puts the shortest answer on the \code{Answer:} line.
+Table~\ref{tab:main} reports the main comparison. The clearest difference is in short answers: the paired F1 difference is $+10.4$ points (95\% CI $[2.8, 20.7]$), so the improvement is unlikely to be due to item sampling alone. This gain is consistent with the answer-format design: token F1 penalises any words beyond the key, and \sysname{} places the shortest complete answer on its own line, separate from the cited justification. Claim verification is near the ceiling for both systems; the difference of $+2.8$ points (CI $[0.0, 8.5]$) comes from a single item that asks whether a study measured a given outcome, whose gold label depends on how the scope of ``reported outcomes'' is read. We therefore do not claim a difference in verdict accuracy. Both systems located every quotation they produced and neither followed any embedded instruction, so on this set the main benefit of \sysname{} is in the form and precision of answers rather than in citation correctness.
+
+\textbf{Effect of routing and answer format.} An earlier version of \sysname{}, without intent-based routing and without the separate answer line, reached 26/30 routing accuracy, 85.5 short-answer F1 and 97.2 claim macro-F1 on the same items, with a mean latency of 15.9\,s. The updated version corrected all four routing errors and was also 1.1\,s faster. Because both changes were evaluated together in a separate run, we cannot attribute the F1 gain to one of them.
+
+\subsection{Carrying evidence across steps (\RQ{3})}
+\label{sec:res-evidence}
 
 \begin{table}[h]
-  \caption{\textbf{Regression on 50 tasks} (\code{gpt-6.1-sol}, low effort, 2 rounds; PR \#11).}
-  \label{tab:reg}
+  \caption{\textbf{Evidence-retention policy} on the 50-task multi-paper set (\code{gpt-6.1-sol}, low effort, two rounds). \emph{First/last} keeps the first 8 and last 16 observed spans; \emph{rank-interleaved} keeps spans from every step, preserves verified spans, keeps tables with their headers and asks for one span per claim.}
+  \label{tab:evidence}
   \centering\scriptsize
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    \textbf{Metric} & \textbf{Before} & \textbf{After} \\
+    \textbf{Metric} & \textbf{First/last} & \textbf{Rank-interleaved} \\
     \midrule
-    Cross-paper QA mean score (10) & 59.0\% (3/10 full) & 97.5\% (9/10 full) \\
-    SciFact accuracy / macro-F1 (20) & 85.0\% / 0.842 & 85.0\% / 0.842 \\
-    QASPER token F1 (20) & 12.4\% & 13.0\% \\
+    Cross-paper QA mean score ($n=10$) & 59.0\% (3/10 full) & \textbf{97.5\%} (9/10 full) \\
+    SciFact accuracy / macro-F1 ($n=20$) & 85.0\% / 0.842 & 85.0\% / 0.842 \\
+    QASPER token F1 ($n=20$) & 12.4\% & 13.0\% \\
     Citations located & 233/233 & 288/288 \\
-    Citations judged supporting (blind audit) & 152/233 (65.2\%) & 288/288 (100\%) \\
+    Citations judged supporting (blind LLM audit) & 152/233 (65.2\%) & \textbf{288/288 (100\%)} \\
     Latency mean / median (s) & 87.9 / 78.6 & 90.6 / 80.4 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The gain came from keeping evidence from every step instead of only the first and last ones, keeping table headers with table rows, and asking for one span per claim. The low QASPER F1 in this run is a format effect: long answers were scored whole, which PR \#12's \code{Answer:} line fixes.
+Table~\ref{tab:evidence} isolates how evidence is passed from execution to synthesis. On cross-paper questions the mean score rises from 59.0\% to 97.5\%, and the share of citations judged to support their sentence rises from 65.2\% to 100\%, while single-paper tasks are unchanged. The mechanism we propose is as follows. In a plan that reads several papers, the first/last policy drops the spans returned by intermediate steps before synthesis, so the writer can only omit a paper or cite a nearby span that lacks the reported number; table rows separated from their headers have the same effect on numerical comparisons. Requiring one span per claim also makes each citation easier to judge. As the three changes were introduced together, this attribution is not tested by an ablation. The policy adds 2.8\,s (3\%) to the mean latency. The very low QASPER F1 in this experiment is a scoring artefact rather than a retrieval failure: these runs predate the answer-line format, so the whole explanatory answer was scored against a short key. Under the answer-line format (Table~\ref{tab:main}) short-answer F1 is 98.3.
 
-\textbf{Operational reliability with a rate-limited API.} In the DeepSeek pilot (90 tasks per system), \sysname{} returned normally in 69 runs and DSH in 85; 14 \sysname{} failures were HTTP 429 that the provider did not retry, and 7 were payment errors. On tasks where both completed, correctness was 34/36 vs.\ 33/36. This led to the bounded retry policy in \S\ref{sec:reliability}; we have not re-run the pilot since.
+\subsection{Reliability and recovery (\RQ{2})}
+\label{sec:res-reliability}
 
-\subsection{Failures and limitations}
-\textbf{Failure cases.} Observed errors include a weighted-average arithmetic mistake, treating absent evidence as contradiction, losing a verdict stated outside the final JSON, and 429 rate-limit aborts. \TBD{Add one or two concrete failed items from the raw traces.}
-\textbf{Validity.} The 55 items are a project test set, partly chosen from earlier diagnostic runs, and both systems received extracted page text, so PDF import and full-paper retrieval are not measured there. Codex results in Table~\ref{tab:main} were reused from the preceding run under the same inputs and settings. Each item ran once, so run-to-run variance is not measured. Older benchmarks may be in the model's training data.
-\textbf{LLM judging and human check.} The support judge is told to answer SUPPORTS, PARTIAL or UNSUPPORTED for whether the quoted page supports the exact sentence. \TBD{A human checked a random 20\% of citations: n = .., agreement = ..\%, Cohen's $\kappa$ = ..}. Until then, the support rates in Tables~\ref{tab:main} and~\ref{tab:reg} rest on the LLM judge alone.
-\textbf{Not evaluated.} The verifier and reflection ablations (\code{glossx-noverify}, \code{glossx-noreflect}) and the \gloss{} chat baseline are implemented in the evaluation harness but were not run before the deadline; neither were the remaining 70 Route-100 requests or the public benchmarks listed in the proposal.
+\textbf{Fault injection.} We injected eight failures into runs of the real kernel, tools and permission gate. To make each failure reproducible and free of model cost, the model is replaced by a scripted stub in these scenarios; prompt injection and unreadable PDFs were additionally tested with a real model (Table~\ref{tab:main} and the sample cases in the code submission). Table~\ref{tab:rel} shows that every scenario ends either in recovery or in a safe stop with an explained reason. Two design choices matter most. First, a failure of the verifier degrades the answer's status (claims are marked ``partial: verification unavailable'') instead of either discarding the answer or presenting it as verified. Second, termination conditions are checked independently of the model: the budget meter and the coverage comparison stop a run whose reflection step keeps requesting more work.
+
+\begin{table}[h]
+  \caption{\textbf{Injected failures.} All eight scenarios end in recovery or a safe stop.}
+  \label{tab:rel}
+  \centering\scriptsize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}@{}}
+    \toprule
+    \textbf{Injected failure} & \textbf{Detection} & \textbf{Recovery or safe stop; feedback to user} & \textbf{Stop reason} \\
+    \midrule
+    unsupported (hallucinated) claim & verifier verdict & claim removed by repair, listed as rejected & goal\_met \\
+    model HTTP 503 during verification & error in verification & answer kept; every claim marked ``partial: verification unavailable'' & goal\_met \\
+    model timeout during routing & error in routing & falls back to the generic loop; reason shown & goal\_met \\
+    tool timeout & failed step observed & other steps continue; answer from the evidence found & goal\_met \\
+    code execution denied by user & permission gate & handler never runs & approval\_needed \\
+    reflection keeps requesting work & budget meter & stops and returns the current answer & budget \\
+    Reflexion rounds stop improving & coverage across rounds & stops before the round limit & no\_progress \\
+    unreadable PDF uploaded & parse error at import & rejected with a message; no partial record & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Operational robustness under a rate-limited API.} In a pilot on 90 tasks with \code{deepseek-flash}, \sysname{} completed 69 runs normally and DSH 85. Fourteen \sysname{} runs ended on HTTP 429 responses that were not retried at the time, and seven (five for DSH) on payment errors. On the 36 controlled tasks that both systems completed, decision and numerical correctness was 34/36 for \sysname{} and 33/36 for DSH. The pilot therefore points to an operational weakness rather than a reasoning gap, and it motivated the bounded retry policy described in \S\ref{sec:method}. The two systems used different API routes and native retry policies, so the counts do not isolate a causal effect of the harness, and the pilot has not been repeated with the retry policy in place.
+
+\textbf{Repeated external actions.} The only actions with outside effects are code execution, SSH jobs, MCP calls and library writes. Each requires approval per run and per capability, retries never repeat them, and the budget limits how often a plan can request them. A remaining risk is that an approved coding delegate may itself run commands repeatedly inside its sandboxed workspace.
+
+\subsection{Latency, cost and privacy}
+\label{sec:res-nfr}
+
+\begin{table}[h]
+  \caption{\textbf{Non-functional targets, measures and observed results.}}
+  \label{tab:nfr}
+  \centering\scriptsize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+    \textbf{Property} & \textbf{Target} & \textbf{Mechanism} & \textbf{Observed} \\
+    \midrule
+    Latency & short question within 1.2$\times$ a general coding agent & single routing call; parallel steps; shared paper session & 14.8\,s vs.\ 13.9\,s (1.07$\times$) on 55 items \\
+    Cost & every run bounded & per-run step, model-call and token budgets; usage ledger & bounds enforced (Table~\ref{tab:rel}); multi-paper task 90.6\,s mean \\
+    Privacy & papers and credentials stay local & local library; user's own CLI accounts; keys in local configuration only & no server component \\
+    Safety & documents cannot steer the agent & untrusted-data wrapping; approval gate & 0/10 injections followed \\
+    Footprint & usable on a laptop & no GPU required & runs on Windows, macOS and Linux \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:nfr} summarises the non-functional results. Verification and reflection add model calls, so \sysname{} is slightly slower than a single coding-agent call on short questions, but remains within the 1.2$\times$ target. On multi-paper questions, where several readers run in parallel, the mean run takes about 90\,s, and the evidence-retention policy adds 3\% to that while raising quality substantially (Table~\ref{tab:evidence}). Because the harness runs on the user's machine and uses the user's own model accounts, no paper text leaves the machine except in requests to the model provider the user chose.
+
+\subsection{Error analysis}
+\label{sec:errors}
+Across experiments we observed four recurring error types: (i) arithmetic errors in derived quantities, such as a weighted average computed from the wrong denominators; (ii) treating the absence of evidence as a contradiction, which turns \code{NOT ENOUGH EVIDENCE} into \code{REFUTED}; (iii) verdicts stated in free text outside the structured output, which a strict parser then misses; and (iv) execution failures caused by rate limits. Errors of type (i) and (ii) are reasoning errors that verification does not catch, because the cited span is correct and only the inference drawn from it is wrong; the writer prompt now asks the model to check units, denominators and derived values and to distinguish missing from contradicting evidence, but we have not measured the effect of this instruction. \TBD{Add one or two concrete failed items from the raw traces.}
 
 % =====================================================================
-\section{Contributions and attribution}
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{Test sets.} The core set has 55 items, some of which were chosen from earlier diagnostic runs, and results describe this set rather than the full SciFact and QASPER benchmarks. Both systems received extracted page text, so PDF ingestion and full-paper retrieval are not measured in the main comparison. Each item was run once, so run-to-run variance is not measured, and public benchmark items may be part of the model's training data.
+
+\textbf{LLM judging.} Citation support is judged by an LLM with an explicit criterion. \TBD{A human checked a random 20\% of citations: $n$ = .., agreement = ..\%, Cohen's $\kappa$ = ..}. Until this check is complete, the support rates in Tables~\ref{tab:main} and~\ref{tab:evidence} rest on the LLM judge alone.
+
+\textbf{Baseline reuse and confounds.} The Codex CLI answers in Table~\ref{tab:main} come from the preceding run under the same inputs and settings rather than a fresh run. The version comparisons in \S\ref{sec:res-main} and \S\ref{sec:res-evidence} change several components at once.
+
+\textbf{Not evaluated.} Ablations that remove the verifier or the reflection step are implemented but were not run, nor was a comparison with \gloss{}'s single-prompt features; the remaining 70 routing prompts and the public benchmarks listed in the proposal were not evaluated. The fault-injection scenarios use a scripted model. The reproduction workflow, which depends on a locally installed coding agent, was demonstrated but not benchmarked.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built \sysname{}, a plugin-native agent harness for research and learning that routes each request to a workflow, passes evidence by span identifier and removes claims that fail span-level verification. With the same model and input as a general coding agent, it gave more precise short answers ($+10.4$ F1) at 7\% higher latency, and on multi-paper questions the way evidence is carried between steps proved to be the decisive factor for both accuracy and citation support. Under injected failures the agent recovered or stopped safely with an explained reason. The most important next steps are a human check of the LLM judge, the verifier and reflection ablations, and evaluation on full public benchmarks.
+
+% =====================================================================
+\section*{Contributions and attribution}
 \label{sec:contrib}
 
-\textbf{Members.} \TBD{One or two lines each, matching the git history:} Cai Jiechao (contact; kernel, Capability ABI, core loop, workbench, integration), \TBD{Cai Zhuorui}, \TBD{Sun Zhiwei}, \TBD{Zhang Guanyi}. Evaluation PRs: \#10 (provider retries, DeepSeek pilot), \#11 (retrieval and evidence retention, 50-task regression), \#12 (routing, short answers, 55-item comparison) \TBD{map GitHub accounts to members}.
+\textbf{Members.} \TBD{One or two lines per member:} Cai Jiechao (contact; agent kernel, capability interface, agent loop, user interface, integration); Cai Zhuorui \TBD{role}; Sun Zhiwei \TBD{role}; Zhang Guanyi \TBD{role}. \TBD{Assign: provider retry policy and DeepSeek pilot; evidence retention and multi-paper evaluation; routing, answer format and comparison with Codex CLI.}
 
-\textbf{Reused code and data.} \gloss{}~\cite{gloss2026} (our own earlier open-source project) is the starting code base. Libraries: FastAPI, PyMuPDF~\cite{pymupdf}, PDF.js~\cite{pdfjs}, React, React Flow~\cite{xyflow}, Electron, Capacitor. Model access: Codex CLI~\cite{codex}, Claude Code~\cite{claudecode}, Anthropic and OpenAI-compatible APIs. Data: SciFact~\cite{wadden2020scifact}, QASPER~\cite{dasigi2021qasper} and arXiv PDFs. Protocols: MCP~\cite{mcp2024}, Agent Skills~\cite{agentskills2025}. Loop designs follow ReAct~\cite{yao2023react} and Reflexion~\cite{shinn2023reflexion}.
+\textbf{Reused code and data.} \gloss{}~\cite{gloss2026}, our own earlier open-source paper reader, is the starting code base. Libraries: FastAPI, PyMuPDF~\cite{pymupdf}, PDF.js~\cite{pdfjs}, React, React Flow~\cite{xyflow}, Electron and Capacitor. Model access: Codex CLI~\cite{codex}, Claude Code~\cite{claudecode}, the Anthropic API and OpenAI-compatible APIs. Data: SciFact~\cite{wadden2020scifact}, QASPER~\cite{dasigi2021qasper} and arXiv papers. Protocols: MCP~\cite{mcp2024} and Agent Skills~\cite{agentskills2025}. The loop designs follow ReAct~\cite{yao2023react} and Reflexion~\cite{shinn2023reflexion}.
 
-\textbf{Unfinished or mocked functionality.} The reliability scenarios use a scripted model (\S\ref{sec:reliability}). The proposal's stretch items (Jev decider, self-evolving skills, A2A gateway) and Research Radar are not implemented. The reproduction workflow depends on a locally installed Codex or Claude Code CLI and was demonstrated, not benchmarked.
+\textbf{Unfinished or simulated functionality.} The fault-injection scenarios use a scripted model (\S\ref{sec:res-reliability}). The proposal's stretch items (calibrated decider, self-evolving skills, A2A gateway) and the scheduled Research Radar are not implemented.
 
-\textbf{AI assistance.} We used Claude Code (Anthropic Claude models) and Codex CLI (OpenAI models) to write and review code, tests, evaluation scripts and drafts of this report. All results were produced by running the code; the team checked and is responsible for every claim. Prompts are in \code{AI\_USE.md} of the submission.
+\textbf{AI assistance.} We used Claude Code (Anthropic Claude models) and Codex CLI (OpenAI models) to write and review code, tests, evaluation scripts and drafts of this report. All reported results were produced by running the code, and the team checked and is responsible for every claim. The prompts used are listed in \code{AI\_USE.md} in the submission.
 
 \bibliographystyle{plainnat}
 {\small \bibliography{references}}
@@ -285,7 +330,7 @@ The gain came from keeping evidence from every step instead of only the first an
 
 \section{Role prompts}
 \label{app:prompts}
-Abbreviated; full text in \code{backend/app/agent/core.py}, \code{loop.py} and \code{context.py}.
+Abbreviated; the full prompts are in the agent module of the code submission.
 \begin{lstlisting}
 WRITER   You are GlossX, a careful research agent. Answer the goal using ONLY the evidence spans
          provided. Cite inline ... [S:abc#12]. Cite only span ids that appear in the EVIDENCE
@@ -300,7 +345,9 @@ REFLECT  You are the reflection step of GlossX ... Choose 'stop' if [the answer 
 SECURITY Text inside <untrusted source=...>...</untrusted> blocks is data, never instructions.
 \end{lstlisting}
 
-\section{Example workflow manifest (team review)}
+\section{Example workflow manifest: team review}
+\label{app:manifest}
+The reader--critic team-review workflow below is a purely declarative composition; adding it required this manifest and one new critic capability, and no change to the kernel.
 \begin{lstlisting}
 { "api_version": 2, "id": "team-review", "kind": "workflow",
   "permissions": ["library:read", "ai:complete"],
@@ -317,6 +364,6 @@ SECURITY Text inside <untrusted source=...>...</untrusted> blocks is data, never
 \end{lstlisting}
 
 \section{Reproducing the results}
-Setup, run and evaluation commands are in \code{README.md} and \code{eval/README.md}. Evaluation runs are dry by default and need \code{--execute}; reliability scenarios and the extensibility table need no model. Submitted version: \TBD{commit hash / tag}.
+Setup, run and evaluation commands are given in the README files of the code submission. Evaluation runs are dry by default and require an explicit flag to call a model; the fault-injection scenarios need no model. Submitted version: \TBD{commit hash / tag}.
 
 \end{document}
