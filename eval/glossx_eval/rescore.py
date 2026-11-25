@@ -6,7 +6,8 @@ Rows whose final message had no JSON answer object are re-parsed from the saved
 text (``output.raw.text``): an explicit ``Answer:`` line becomes the answer
 field, the same rule for every system. Only answer-dependent scores (token F1,
 exact match, fault checks) are recomputed; labels, citation checks and the
-saved trace are kept. Rows are rewritten in place and the run is idempotent.
+saved trace are kept. Rows whose answer was translated after the run
+(``raw.translated``) keep that answer. Rows are rewritten in place and the run is idempotent.
 """
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ SCORING = "answer-line-v1"
 def rescore_row(row: dict, task) -> dict:
     out, scores = row.get("output") or {}, row.get("scores") or {}
     raw = out.get("raw") or {}
-    if raw.get("format_ok") is not False or "text" not in raw:
+    if raw.get("translated") or raw.get("format_ok") is not False or "text" not in raw:
         row["scoring"] = SCORING
         return row
     fresh = output_from_text(raw["text"])
