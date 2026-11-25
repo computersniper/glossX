@@ -1,0 +1,71 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-03",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Only BERT uses next sentence prediction. Original BERT chooses masks during preprocessing, while RoBERTa resamples them each time a sequence is fed to the model. Both use masked language modeling.",
+    "citations": [
+      {
+        "claim": "BERT uses masked language modeling and next sentence prediction during pretraining.",
+        "paper": "1907.11692v1.pdf",
+        "page": 2,
+        "quote": "During pretraining, BERT uses two objectives: masked language modeling and next sentence prediction."
+      },
+      {
+        "claim": "Next sentence prediction is auxiliary to masked language modeling.",
+        "paper": "1907.11692v1.pdf",
+        "page": 4,
+        "quote": "In addition to the masked language modeling objective, the model is trained to predict whether the observed document segments come from the same or distinct documents via an auxiliary Next Sentence Prediction (NSP) loss."
+      },
+      {
+        "claim": "RoBERTa’s full-sentence and document-sentence configurations omit next sentence prediction.",
+        "paper": "1907.11692v1.pdf",
+        "page": 5,
+        "quote": "Our reimplementation (without NSP loss)"
+      },
+      {
+        "claim": "Original BERT precomputes and saves masks, with data duplication allowing multiple masks per sequence.",
+        "paper": "1907.11692v1.pdf",
+        "page": 2,
+        "quote": "In the original implementation, random masking and replacement is performed once in the beginning and saved for the duration of training, although in practice, data is duplicated so the mask is not always the same for every training sentence (see Section 4.1)."
+      },
+      {
+        "claim": "RoBERTa’s dynamic masking generates a masking pattern each time a sequence is fed to the model.",
+        "paper": "1907.11692v1.pdf",
+        "page": 4,
+        "quote": "we generate the masking pattern every time we feed a sequence to the model."
+      }
+    ],
+    "confidence": 0.96,
+    "latency_s": 193.75507041698438,
+    "tokens_in": 426681,
+    "tokens_out": 3497,
+    "tool_calls": 6,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Only BERT uses next sentence prediction. Original BERT chooses masks during preprocessing, while RoBERTa resamples them each time a sequence is fed to the model. Both use masked language modeling.\",\n  \"explanation\": \"BERT pretrains with masked language modeling and next sentence prediction. RoBERTa’s reported full-sentence and document-sentence configurations omit the auxiliary next sentence prediction loss, supporting the inference that its final recipe retains masked language modeling alone. (1907.11692v1 pages 1-2, 1907.11692v1 pages 4-5)\\n\\nOriginal BERT precomputes masks and reuses them across epochs, with duplicated data providing multiple fixed masks per sequence. RoBERTa adopts dynamic masking, which generates a masking pattern each time the sequence is fed to the model. (1907.11692v1 pages 1-2, 1907.11692v1 pages 4-5)\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"BERT uses masked language modeling and next sentence prediction during pretraining.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 2,\n      \"quote\": \"During pretraining, BERT uses two objectives: masked language modeling and next sentence prediction.\"\n    },\n    {\n      \"claim\": \"Next sentence prediction is auxiliary to masked language modeling.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"In addition to the masked language modeling objective, the model is trained to predict whether the observed document segments come from the same or distinct documents via an auxiliary Next Sentence Prediction (NSP) loss.\"\n    },\n    {\n      \"claim\": \"RoBERTa’s full-sentence and document-sentence configurations omit next sentence prediction.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 5,\n      \"quote\": \"Our reimplementation (without NSP loss)\"\n    },\n    {\n      \"claim\": \"Original BERT precomputes and saves masks, with data duplication allowing multiple masks per sequence.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 2,\n      \"quote\": \"In the original implementation, random masking and replacement is performed once in the beginning and saved for the duration of training, although in practice, data is duplicated so the mask is not always the same for every training sentence (see Section 4.1).\"\n    },\n    {\n      \"claim\": \"RoBERTa’s dynamic masking generates a masking pattern each time a sequence is fed to the model.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"we generate the masking pattern every time we feed a sequence to the model.\"\n    }\n  ],\n  \"confidence\": 0.96\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.884,
+      "indexed_chunks": {
+        "1810.04805v2.pdf": 19,
+        "1907.11692v1.pdf": 15
+      }
+    },
+    "explanation": "BERT pretrains with masked language modeling and next sentence prediction. RoBERTa’s reported full-sentence and document-sentence configurations omit the auxiliary next sentence prediction loss, supporting the inference that its final recipe retains masked language modeling alone. (1907.11692v1 pages 1-2, 1907.11692v1 pages 4-5)\n\nOriginal BERT precomputes masks and reuses them across epochs, with duplicated data providing multiple fixed masks per sequence. RoBERTa adopts dynamic masking, which generates a masking pattern each time the sequence is fed to the model. (1907.11692v1 pages 1-2, 1907.11692v1 pages 4-5)",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 5,
+    "located": 5,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

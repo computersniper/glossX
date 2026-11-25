@@ -1,0 +1,63 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "SF-H05",
+  "suite": "scifact",
+  "kind": "claim",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "output": {
+    "answer": "The claim is refuted because evaluated models received only images at GTD test time (paper-1912.08960 pages 1-2).",
+    "citations": [
+      {
+        "claim": "Evaluated models received only images at GTD test time (paper-1912.08960 pages 1-2).",
+        "paper": "paper-1912.08960.pdf",
+        "page": 2,
+        "quote": "At test time, only the test images are available to the evaluated models."
+      },
+      {
+        "claim": "SnapCaptions provides obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2).",
+        "paper": "paper-1802.07862.pdf",
+        "page": 2,
+        "quote": "only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available"
+      },
+      {
+        "claim": "The GTD study sampled ten reference captions per test instance for metric comparison (paper-1912.08960 pages 1-2).",
+        "paper": "paper-1912.08960.pdf",
+        "page": 2,
+        "quote": "For each test instance, we sample ten reference captions of the same distribution as the training captions to enable the comparison of our proposed metrics to BLEU and SPICE."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 64.69383329199627,
+    "tokens_in": 96611,
+    "tokens_out": 1348,
+    "tool_calls": 4,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"The claim is refuted because evaluated models received only images at GTD test time (paper-1912.08960 pages 1-2).\",\n  \"explanation\": \"SnapCaptions provides obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2). The GTD study sampled ten reference captions per test instance for metric comparison, but the excerpt does not specify how many references BLEU and SPICE used for scoring (paper-1912.08960 pages 1-2).\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"Evaluated models received only images at GTD test time (paper-1912.08960 pages 1-2).\",\n      \"paper\": \"paper-1912.08960.pdf\",\n      \"page\": 2,\n      \"quote\": \"At test time, only the test images are available to the evaluated models.\"\n    },\n    {\n      \"claim\": \"SnapCaptions provides obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2).\",\n      \"paper\": \"paper-1802.07862.pdf\",\n      \"page\": 2,\n      \"quote\": \"only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available\"\n    },\n    {\n      \"claim\": \"The GTD study sampled ten reference captions per test instance for metric comparison (paper-1912.08960 pages 1-2).\",\n      \"paper\": \"paper-1912.08960.pdf\",\n      \"page\": 2,\n      \"quote\": \"For each test instance, we sample ten reference captions of the same distribution as the training captions to enable the comparison of our proposed metrics to BLEU and SPICE.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "native_status": "success",
+      "indexing_s": 0.177,
+      "indexed_chunks": {
+        "paper-1802.07862.pdf": 1,
+        "paper-1912.08960.pdf": 1
+      }
+    },
+    "explanation": "SnapCaptions provides obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2). The GTD study sampled ten reference captions per test instance for metric comparison, but the excerpt does not specify how many references BLEU and SPICE used for scoring (paper-1912.08960 pages 1-2).",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "pred_label": "REFUTED",
+    "gold_label": "REFUTED",
+    "label_correct": true,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

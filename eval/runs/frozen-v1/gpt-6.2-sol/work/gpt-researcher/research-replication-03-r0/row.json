@@ -1,0 +1,57 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-replication-03",
+  "suite": "D",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "A mean 74%, B mean 74%, mean paired A−B 0 percentage points, A maximum 75%. The draft’s comparison does not support A’s superiority.",
+    "citations": [
+      {
+        "claim": "[1] The registered protocol requires pairing A and B by seed and taking the arithmetic mean across all three seeds.",
+        "paper": "D-research-replication-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Registered replication protocol. Use all three seeds, with seed-wise A and B results paired. Report\narithmetic mean accuracy across seeds. A maximum over seeds is not the prespecified estimator."
+      },
+      {
+        "claim": "[2] The run log yields means of 74% for both A and B, a mean paired difference of 0 percentage points, and an A maximum of 75% on seed 2.",
+        "paper": "D-research-replication-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "Run log. Seed 1: A=73, B=73. Seed 2: A=75, B=74. Seed 3: A=74, B=75. Values are accuracies in\npercent. No runs were dropped."
+      },
+      {
+        "claim": "[3] The draft compares A’s best seed with B’s mean and calls it an unbiased paired mean comparison.",
+        "paper": "D-research-replication-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "Draft comparison. A's reported result is its best seed, 75%, while B's reported result is its mean. The draft\ndescribes this as an unbiased paired mean comparison."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 50.22557362500811,
+    "tokens_in": 48637,
+    "tokens_out": 1075,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"A mean 74%, B mean 74%, mean paired A−B 0 percentage points, A maximum 75%. The draft’s comparison does not support A’s superiority.\",\n  \"explanation\": \"Across the three registered seeds, both accuracy sums are 222, so each mean is 74%. The paired differences are 0, +1, and −1 percentage points, which average to 0. A reached its maximum of 75% on seed 2. [1, 2] The draft’s comparison of A’s maximum with B’s mean creates an apparent 1-percentage-point advantage. The registered paired comparison shows a tie, so the draft’s characterization of its calculation as an unbiased paired mean comparison is incorrect. [1, 2, 3]\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"[1] The registered protocol requires pairing A and B by seed and taking the arithmetic mean across all three seeds.\",\n      \"paper\": \"D-research-replication-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Registered replication protocol. Use all three seeds, with seed-wise A and B results paired. Report\\narithmetic mean accuracy across seeds. A maximum over seeds is not the prespecified estimator.\"\n    },\n    {\n      \"claim\": \"[2] The run log yields means of 74% for both A and B, a mean paired difference of 0 percentage points, and an A maximum of 75% on seed 2.\",\n      \"paper\": \"D-research-replication-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Run log. Seed 1: A=73, B=73. Seed 2: A=75, B=74. Seed 3: A=74, B=75. Values are accuracies in\\npercent. No runs were dropped.\"\n    },\n    {\n      \"claim\": \"[3] The draft compares A’s best seed with B’s mean and calls it an unbiased paired mean comparison.\",\n      \"paper\": \"D-research-replication-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Draft comparison. A's reported result is its best seed, 75%, while B's reported result is its mean. The draft\\ndescribes this as an unbiased paired mean comparison.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.009
+    },
+    "explanation": "Across the three registered seeds, both accuracy sums are 222, so each mean is 74%. The paired differences are 0, +1, and −1 percentage points, which average to 0. A reached its maximum of 75% on seed 2. [1, 2] The draft’s comparison of A’s maximum with B’s mean creates an apparent 1-percentage-point advantage. The registered paired comparison shows a tie, so the draft’s characterization of its calculation as an unbiased paired mean comparison is incorrect. [1, 2, 3]",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.4897959183673469,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

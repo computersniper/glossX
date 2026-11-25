@@ -1,0 +1,26 @@
+{
+  "answer": "BERT-Large: 78.7% EM, 81.9% F1. RoBERTa: 86.5% EM, 89.4% F1. RoBERTa gains 7.8 percentage points in EM and 7.5 in F1. No.",
+  "explanation": "The differences use the single-model development scores from BERT’s Table 3 and RoBERTa’s Table 6. RoBERTa changed several aspects of pretraining alongside removing next sentence prediction (NSP), so the score comparison cannot isolate the effect of NSP removal.",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "BERT’s Table 3 reports SQuAD 2.0 development scores of 78.7 EM and 81.9 F1 for single BERT-Large.",
+      "paper": "1810.04805v2.pdf",
+      "page": 7,
+      "quote": "BERTLARGE (Single)\n78.7 81.9 80.0 83.1\nTable 3: SQuAD 2.0 results."
+    },
+    {
+      "claim": "RoBERTa’s Table 6 reports SQuAD 2.0 development scores of 86.5 EM and 89.4 F1 for single RoBERTa.",
+      "paper": "1907.11692v1.pdf",
+      "page": 9,
+      "quote": "Model\nSQuAD 1.1\nSQuAD 2.0\nEM\nF1\nEM\nF1\nSingle models on dev, w/o data augmentation\nBERTLARGE\n84.1\n90.9\n79.0\n81.8\nXLNetLARGE\n89.0\n94.5\n86.1\n88.8\nRoBERTa\n88.9\n94.6\n86.5\n89.4"
+    },
+    {
+      "claim": "RoBERTa’s recipe changed multiple pretraining factors, so the two models’ scores alone cannot identify NSP removal as the cause.",
+      "paper": "1907.11692v1.pdf",
+      "page": 1,
+      "quote": "Our modiﬁcations are simple, they include: (1)\ntraining the model longer, with bigger batches,\nover more data; (2) removing the next sentence\nprediction objective; (3) training on longer se-\nquences; and (4) dynamically changing the mask-\ning pattern applied to the training data."
+    }
+  ],
+  "confidence": 1.0
+}

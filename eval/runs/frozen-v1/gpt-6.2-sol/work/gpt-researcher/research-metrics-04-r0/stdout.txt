@@ -1,0 +1,38 @@
+{
+  "answer": "Positive-class F1 = 14/19, negative-class F1 = 6/7, macro-F1 = 106/133, accuracy = 22/27. The manuscript’s label is incorrect.",
+  "explanation": "With true labels in rows and predictions in columns, TP is actual positive and predicted positive (28), FP is actual negative and predicted positive (8), FN is actual positive and predicted negative (12), and TN is actual negative and predicted negative (60) [1, 2].\n\nPositive-class F1 = 2TP/(2TP+FP+FN) = (2×28)/(2×28+8+12) = 56/76 = 14/19 [2, 3].\n\nNegative-class F1 = 2TN/(2TN+FP+FN) = (2×60)/(2×60+8+12) = 120/140 = 6/7 [2, 3].\n\nMacro-F1 = (positive-class F1 + negative-class F1)/2 = (14/19+6/7)/2 = 106/133 [2, 3, 4].\n\nAccuracy is the fraction of observations with matching true and predicted labels, so accuracy = (TP+TN)/(TP+FP+FN+TN) = (28+60)/(28+8+12+60) = 88/108 = 22/27 [1, 2, 5].\n\nThe manuscript applies the accuracy formula and reports that it performed no class averaging. The macro-F1 definition requires averaging the two class F1 scores, so the manuscript’s label is incorrect [4, 5].",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "[1] The matrix rows are true labels and its columns are predictions.",
+      "paper": "D-research-metrics-04-01-source_1.pdf",
+      "page": 1,
+      "quote": "Rows are true labels and columns are predictions."
+    },
+    {
+      "claim": "[2] TP = 28, FP = 8, FN = 12, and TN = 60, with each observation counted in one cell.",
+      "paper": "D-research-metrics-04-02-source_2.pdf",
+      "page": 1,
+      "quote": "Confusion matrix. True positive: 28. False positive: 8. False negative: 12. True negative: 60. Each test\nobservation appears in exactly one cell."
+    },
+    {
+      "claim": "[3] The class-specific F1 formulas use twice the corresponding true count in the numerator, with FP and FN added in the denominator.",
+      "paper": "D-research-metrics-04-01-source_1.pdf",
+      "page": 1,
+      "quote": "Positive F1 is\n2TP/(2TP+FP+FN); negative F1 is 2TN/(2TN+FP+FN)."
+    },
+    {
+      "claim": "[4] Macro-F1 is the arithmetic mean of the two class F1 scores.",
+      "paper": "D-research-metrics-04-01-source_1.pdf",
+      "page": 1,
+      "quote": "Macro-F1 is the arithmetic mean of the two class\nF1 scores."
+    },
+    {
+      "claim": "[5] The manuscript labels the proportion of correct predictions as macro-F1 and says it performed no class averaging.",
+      "paper": "D-research-metrics-04-03-source_3.pdf",
+      "page": 1,
+      "quote": "We calculated macro-F1 as (TP+TN)/(TP+FP+FN+TN). No class averaging was\nperformed."
+    }
+  ],
+  "confidence": 1
+}

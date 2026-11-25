@@ -1,0 +1,32 @@
+{
+  "answer": "ResNet adds the identity shortcut and residual output element by element. Each DenseNet layer receives the concatenated block input and outputs of all earlier layers in its block, giving it direct access to earlier features for reuse.",
+  "explanation": "ResNet sums corresponding channels into a single feature map. DenseNet concatenates the feature maps from layers 0 through ℓ−1, where layer 0 represents the block input. This keeps earlier feature maps separately accessible to later layers in the block.",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "A ResNet identity block combines its shortcut and residual branch by element-wise addition.",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The operation F + x is performed by a shortcut\nconnection and element-wise addition."
+    },
+    {
+      "claim": "ResNet adds corresponding channels of the two feature maps.",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The element-wise addi-\ntion is performed on two feature maps, channel by channel."
+    },
+    {
+      "claim": "A DenseNet layer concatenates the block input and all preceding layer outputs, indexed from 0 through ℓ−1.",
+      "paper": "1608.06993v5.pdf",
+      "page": 3,
+      "quote": "where [x0, x1, . . . , xℓ−1] refers to the concatenation of the\nfeature-maps produced in layers 0, . . . , ℓ−1."
+    },
+    {
+      "claim": "Concatenation gives later DenseNet layers direct access to earlier feature maps for reuse.",
+      "paper": "1608.06993v5.pdf",
+      "page": 7,
+      "quote": "As a direct consequence of the in-\nput concatenation, the feature-maps learned by any of the\nDenseNet layers can be accessed by all subsequent layers."
+    }
+  ],
+  "confidence": 1
+}

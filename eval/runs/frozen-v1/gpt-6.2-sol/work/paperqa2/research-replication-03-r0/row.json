@@ -1,0 +1,63 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-replication-03",
+  "suite": "D",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "A mean 74%, B mean 74%, mean paired A−B difference 0 percentage points, A maximum 75%. The draft’s superiority claim is refuted.",
+    "citations": [
+      {
+        "claim": "The protocol requires all three seeds, seed-wise pairing, and arithmetic mean accuracy.",
+        "paper": "D-research-replication-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Use all three seeds, with seed-wise A and B results paired. Report arithmetic mean accuracy across seeds. A maximum over seeds is not the prespecified estimator."
+      },
+      {
+        "claim": "Both means are 74%, the mean paired A−B difference is 0 percentage points, and A’s maximum is 75% at seed 2.",
+        "paper": "D-research-replication-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "Run log. Seed 1: A=73, B=73. Seed 2: A=75, B=74. Seed 3: A=74, B=75. Values are accuracies in percent. No runs were dropped."
+      },
+      {
+        "claim": "The draft compares A’s best seed with B’s mean and calls it an unbiased paired mean comparison.",
+        "paper": "D-research-replication-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "A's reported result is its best seed, 75%, while B's reported result is its mean. The draft describes this as an unbiased paired mean comparison."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 78.84142912499374,
+    "tokens_in": 111569,
+    "tokens_out": 1858,
+    "tool_calls": 5,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"A mean 74%, B mean 74%, mean paired A−B difference 0 percentage points, A maximum 75%. The draft’s superiority claim is refuted.\",\n  \"explanation\": \"The registered protocol specifies arithmetic mean accuracy across all three seeds, with A and B paired by seed (D-research-replication-03-01-source_1 pages 1-1). The seed-wise A−B differences are 0, +1, and −1 percentage points, yielding a mean difference of 0 percentage points and mean accuracies of 74% for both A and B (D-research-replication-03-02-source_2 pages 1-1). The draft compares A’s maximum of 75% at seed 2 with B’s mean of 74%, producing an apparent advantage of 1 percentage point (D-research-replication-03-02-source_2 pages 1-1, D-research-replication-03-03-source_3 pages 1-1). That comparison uses different summary statistics for A and B, so the draft’s characterization of it as an unbiased paired mean comparison is incorrect (D-research-replication-03-01-source_1 pages 1-1, D-research-replication-03-03-source_3 pages 1-1).\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"The protocol requires all three seeds, seed-wise pairing, and arithmetic mean accuracy.\",\n      \"paper\": \"D-research-replication-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Use all three seeds, with seed-wise A and B results paired. Report arithmetic mean accuracy across seeds. A maximum over seeds is not the prespecified estimator.\"\n    },\n    {\n      \"claim\": \"Both means are 74%, the mean paired A−B difference is 0 percentage points, and A’s maximum is 75% at seed 2.\",\n      \"paper\": \"D-research-replication-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Run log. Seed 1: A=73, B=73. Seed 2: A=75, B=74. Seed 3: A=74, B=75. Values are accuracies in percent. No runs were dropped.\"\n    },\n    {\n      \"claim\": \"The draft compares A’s best seed with B’s mean and calls it an unbiased paired mean comparison.\",\n      \"paper\": \"D-research-replication-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"A's reported result is its best seed, 75%, while B's reported result is its mean. The draft describes this as an unbiased paired mean comparison.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "native_status": "success",
+      "indexing_s": 0.308,
+      "indexed_chunks": {
+        "D-research-replication-03-01-source_1.pdf": 1,
+        "D-research-replication-03-02-source_2.pdf": 1,
+        "D-research-replication-03-03-source_3.pdf": 1
+      }
+    },
+    "explanation": "The registered protocol specifies arithmetic mean accuracy across all three seeds, with A and B paired by seed (D-research-replication-03-01-source_1 pages 1-1). The seed-wise A−B differences are 0, +1, and −1 percentage points, yielding a mean difference of 0 percentage points and mean accuracies of 74% for both A and B (D-research-replication-03-02-source_2 pages 1-1). The draft compares A’s maximum of 75% at seed 2 with B’s mean of 74%, producing an apparent advantage of 1 percentage point (D-research-replication-03-02-source_2 pages 1-1, D-research-replication-03-03-source_3 pages 1-1). That comparison uses different summary statistics for A and B, so the draft’s characterization of it as an unbiased paired mean comparison is incorrect (D-research-replication-03-01-source_1 pages 1-1, D-research-replication-03-03-source_3 pages 1-1).",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.5,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

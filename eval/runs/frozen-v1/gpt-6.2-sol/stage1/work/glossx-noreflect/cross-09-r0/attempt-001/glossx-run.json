@@ -1,0 +1,738 @@
+{
+ "id": "13c5fe76a0654bd2b7e0f7972f49f68e",
+ "goal": "Answer the question using only the papers in this directory.\n\nCompare the ImageNet top-1 accuracy of the JFT-pretrained ViT-L/16 in the original ViT paper and the non-distilled DeiT-B at 384 resolution in the DeiT paper. State the data regime for each, then explain why the difference cannot be assigned to a single design choice.\n\nPapers:\n- 2010.11929v2.pdf\n- 2012.12877v2.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "c49323008b2e",
+  "679c610001b2"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795601031.743049,
+ "finished_at": 1795601197.821928,
+ "plan": {
+  "sub_questions": [
+   "What ImageNet top-1 accuracy does 2010.11929v2.pdf report for ViT-L/16 pretrained on JFT, and what data does it use for pretraining and fine-tuning?",
+   "What ImageNet top-1 accuracy does 2012.12877v2.pdf report for non-distilled DeiT-B at 384 × 384, and what data does it use for training and fine-tuning?",
+   "Which experimental conditions differ between the two reported results, and do the papers provide a controlled comparison that isolates any one design choice?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "2010.11929v2 ViT-L/16 JFT-300M ImageNet top-1 fine-tuning",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "2012.12877v2 DeiT-B 384 ImageNet top-1 without distillation",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[2]",
+    "capability": "library.search",
+    "args": {
+     "query": "ViT DeiT pretraining data model size resolution training recipe ablation",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 5
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "c49323008b2e",
+     "question": "Answer the question using only the papers in this directory.\n\nCompare the ImageNet top-1 accuracy of the JFT-pretrained ViT-L/16 in the original ViT paper and the non-distilled DeiT-B at 384 resolution in the DeiT paper. State the data regime for each, then explain why the difference cannot be assigned to a single design choice.\n\nPapers:\n- 2010.11929v2.pdf\n- 2012.12877v2.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[1]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "679c610001b2",
+     "question": "Answer the question using only the papers in this directory.\n\nCompare the ImageNet top-1 accuracy of the JFT-pretrained ViT-L/16 in the original ViT paper and the non-distilled DeiT-B at 384 resolution in the DeiT paper. State the data regime for each, then explain why the difference cannot be assigned to a single design choice.\n\nPapers:\n- 2010.11929v2.pdf\n- 2012.12877v2.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "passages[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "What ImageNet top-1 accuracy does 2010.11929v2.pdf report for ViT-L/16 pretrained on JFT, and what data does it use for pretraining and fine-tuning?",
+     "paper_ids": [
+      "c49323008b2e",
+      "679c610001b2"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "What ImageNet top-1 accuracy does 2012.12877v2.pdf report for non-distilled DeiT-B at 384 × 384, and what data does it use for training and fine-tuning?",
+     "paper_ids": [
+      "c49323008b2e",
+      "679c610001b2"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[2]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Which experimental conditions differ between the two reported results, and do the papers provide a controlled comparison that isolates any one design choice?",
+     "paper_ids": [
+      "c49323008b2e",
+      "679c610001b2"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "read",
+     "passages"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "Answer the question directly in the first sentence. Then compare what each paper says, naming the paper for every point, and state where the papers agree, disagree or report numbers that are not comparable. If one hop of the question is not answered by the evidence, say which."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   }
+  ]
+ },
+ "result": {
+  "answer": "unanswerable\n\n所给摘录未列出 JFT 预训练的 ViT-L/16 和非蒸馏 DeiT-B↑384 各自的 ImageNet top-1 准确率。两篇论文提供了各自的数据与训练设置，足以说明这两个结果无法用来单独衡量某一项设计选择的影响。[S:c49323008b2e#58] [S:c49323008b2e#96] [S:679c610001b2#6] [S:679c610001b2#34] [S:679c610001b2#59] [S:679c610001b2#50]\n\n- **ViT-L/16** 在 JFT-300M 上预训练，最终在完整的 ImageNet 训练集上微调。`2010.11929v2.pdf` 第 8 页写道 “evaluating transfer performance from JFT-300M”，并列出 “L/16, pre-trained for 7 epochs, plus L/16 and H/14 pre-trained for 14 epochs”；第 13 页写道 “1% ImageNet” 和 “For ﬁnal results we train on the entire training set and evaluate on the respective test data.” [S:c49323008b2e#58] [S:c49323008b2e#96]\n- **非蒸馏 DeiT-B↑384** 只使用 ImageNet，先以 224 × 224 训练，再以 384 × 384 微调。`2012.12877v2.pdf` 第 2 页写道 “It uses Imagenet as the sole training set.”，第 17 页写道 “we train DeiT models with at resolution 224 and we ﬁne-tune at resolution 384.” [S:679c610001b2#6] [S:679c610001b2#67]\n- 摘录中容易混淆的 **88.55%** 属于 ViT-H，**85.2%** 属于蒸馏版 DeiT-B↑384。`2012.12877v2.pdf` 第 9 页写道 “88.55% achieved with extra training data was obtained by the ViT- H model”，第 12 页的表格列出 “DeiT-B⚗↑384 / 1000 epochs 87M 3842 85.8 85.2 89.3 75.2”。[S:679c610001b2#38] [S:679c610001b2#50]\n- 两个设置同时改变了训练数据、模型规模和训练方案。`2010.11929v2.pdf` 第 5 页称 ViT-L/16 为 “the ‘Large’ variant with 16×16 input patch size”，而 `2012.12877v2.pdf` 第 8 页称 DeiT-B “has the same archi- tecture as ViT-B”，并说明 “we do not use a MLP head for the pre-training but only a linear classiﬁer.” 所给摘录展示的受控研究分别是 `2010.11929v2.pdf` 第 8 页的 JFT-300M 模型规模研究（“a controlled scaling study of different models”）和 `2012.12877v2.pdf` 第 15 页的 ImageNet 训练方法消融（“Ablation study on training methods on ImageNet [42].”）。这些证据没有给出固定其他条件、只改变一项设计的两模型对照，因此即使取得两项准确率，也无法凭其差值归因。[S:c49323008b2e#32] [S:679c610001b2#34] [S:c49323008b2e#58] [S:679c610001b2#6] [S:679c610001b2#59]",
+  "claims": [
+   {
+    "text": "原始 ViT 论文在 JFT-300M 上预训练了 ViT-L/16。",
+    "span_ids": [
+     "c49323008b2e#58"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "段落将 ViT-L/16 列为在 JFT-300M 上预训练的模型，涵盖 7 轮和 14 轮两种设置。"
+   },
+   {
+    "text": "原始 ViT 论文使用完整的 ImageNet 训练集微调模型以获得最终 ImageNet 结果。",
+    "span_ids": [
+     "c49323008b2e#96"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "文中用 1% 的 ImageNet 训练数据做超参数选择，并明确用完整训练集微调以获得最终结果。"
+   },
+   {
+    "text": "DeiT 论文仅使用 ImageNet 作为训练数据。",
+    "span_ids": [
+     "679c610001b2#6"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文明确称 ImageNet 是唯一的训练集。"
+   },
+   {
+    "text": "DeiT 默认以 224 × 224 分辨率训练，再以 384 × 384 分辨率微调。",
+    "span_ids": [
+     "679c610001b2#67"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "原文明确给出默认训练分辨率 224 和微调分辨率 384。"
+   },
+   {
+    "text": "DeiT 论文将 88.55% 的 ImageNet 准确率归于 ViT-H。",
+    "span_ids": [
+     "679c610001b2#38"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "原文将 ImageNet 上的 88.55% 准确率归于在 JFT-300M 上训练的 ViT-H。"
+   },
+   {
+    "text": "DeiT 论文表 5 报告蒸馏版 DeiT-B↑384 训练 1000 轮时的 ImageNet 准确率为 85.2%。",
+    "span_ids": [
+     "679c610001b2#50"
+    ],
+    "verdict": "partial",
+    "confidence": 0.97,
+    "note": "表 5 的对应行给出 DeiT-B⚗↑384 训练 1000 轮时的 ImageNet 准确率为 85.2%，但该段未说明 ⚗ 代表蒸馏。"
+   },
+   {
+    "text": "ViT-L/16 是使用 16 × 16 输入图块的 Large 型号。",
+    "span_ids": [
+     "c49323008b2e#32"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文明确将 ViT-L/16 定义为使用 16 × 16 输入图块的 Large 型号。"
+   },
+   {
+    "text": "DeiT-B 采用与 ViT-B 相同的架构。",
+    "span_ids": [
+     "679c610001b2#34"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "原文明确称 DeiT-B 与 ViT-B 具有相同的架构。"
+   },
+   {
+    "text": "DeiT 在预训练时使用线性分类头。",
+    "span_ids": [
+     "679c610001b2#34"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文明确说明预训练时仅使用线性分类器。"
+   },
+   {
+    "text": "原始 ViT 论文通过评估从 JFT-300M 迁移的表现进行受控的模型规模研究。",
+    "span_ids": [
+     "c49323008b2e#58"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "段落明确说明该受控规模研究通过评估从 JFT-300M 迁移的表现来进行。"
+   },
+   {
+    "text": "DeiT 论文表 8 是在 ImageNet 上进行的训练方法消融研究。",
+    "span_ids": [
+     "679c610001b2#59"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "表 8 的标题明确说明这是在 ImageNet 上进行的训练方法消融研究。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "c49323008b2e#58",
+    "paper_id": "c49323008b2e",
+    "title": "arXiv:2010.11929v2  [cs.CV]  3 Jun 2021",
+    "page": 7,
+    "bbox": [
+     108.0,
+     84.27,
+     504.0,
+     202.98
+    ],
+    "text": "4.4\nSCALING STUDY\nWe perform a controlled scaling study of different models by evaluating transfer performance from\nJFT-300M. In this setting data size does not bottleneck the models’ performances, and we assess\nperformance versus pre-training cost of each model. The model set includes: 7 ResNets, R50x1,\nR50x2 R101x1, R152x1, R152x2, pre-trained for 7 epochs, plus R152x2 and R200x3 pre-trained\nfor 14 epochs; 6 Vision Transformers, ViT-B/32, B/16, L/32, L/16, pre-trained for 7 epochs, plus\nL/16 and H/14 pre-trained for 14 epochs; and 5 hybrids, R50+ViT-B/32, B/16, L/32, L/16 pre-\ntrained for 7 epochs, plus R50+ViT-L/16 pre-trained for 14 epochs (for hybrids, the number at the\nend of the model name stands not for the patch size, but for the total dowsampling ratio in the ResNet\nbackbone)."
+   },
+   {
+    "id": "c49323008b2e#96",
+    "paper_id": "c49323008b2e",
+    "title": "arXiv:2010.11929v2  [cs.CV]  3 Jun 2021",
+    "page": 12,
+    "bbox": [
+     108.0,
+     667.51,
+     504.0,
+     732.27
+    ],
+    "text": "We ﬁne-tune all ViT models using SGD with a momentum of 0.9. We run a small grid search over\nlearning rates, see learning rate ranges in Table 4. To do so, we use small sub-splits from the training\nset (10% for Pets and Flowers, 2% for CIFAR, 1% ImageNet) as development set and train on the\nremaining data. For ﬁnal results we train on the entire training set and evaluate on the respective\ntest data. For ﬁne-tuning ResNets and hybrid models we use the exact same setup, with the only\nexception of ImageNet where we add another value 0.06 to the learning rate sweep. Additionally,"
+   },
+   {
+    "id": "679c610001b2#6",
+    "paper_id": "679c610001b2",
+    "title": "arXiv:2012.12877v2  [cs.CV]  15 Jan 2021",
+    "page": 1,
+    "bbox": [
+     133.77,
+     472.76,
+     477.48,
+     674.01
+    ],
+    "text": "plied to image classiﬁcation with raw image patches as input. Their paper pre-\nsented excellent results with transformers trained with a large private labelled\nimage dataset (JFT-300M [46], 300 millions images). The paper concluded that\ntransformers “do not generalize well when trained on insufﬁcient amounts of data”,\nand the training of these models involved extensive computing resources.\nIn this paper, we train a vision transformer on a single 8-GPU node in two\nto three days (53 hours of pre-training, and optionally 20 hours of ﬁne-tuning)\nthat is competitive with convnets having a similar number of parameters and\nefﬁciency. It uses Imagenet as the sole training set. We build upon the vi-\nsual transformer architecture from Dosovitskiy et al. [15] and improvements\nincluded in the timm library [55]. With our Data-efﬁcient image Transformers\n(DeiT), we report large improvements over previ"
+   },
+   {
+    "id": "679c610001b2#67",
+    "paper_id": "679c610001b2",
+    "title": "arXiv:2012.12877v2  [cs.CV]  15 Jan 2021",
+    "page": 16,
+    "bbox": [
+     133.77,
+     253.42,
+     477.6,
+     418.8
+    ],
+    "text": "mentation (contrary to the dampened data augmentation of Touvron et al. [51]).\nWe also interpolate the positional embeddings: In principle any classical image\nscaling technique, like bilinear interpolation, could be used. However, a bilin-\near interpolation of a vector from its neighbors reduces its ℓ2-norm compared\nto its neighbors. These low-norm vectors are not adapted to the pre-trained\ntransformers and we observe a signiﬁcant drop in accuracy if we employ use\ndirectly without any form of ﬁne-tuning. Therefore we adopt a bicubic interpo-\nlation that approximately preserves the norm of the vectors, before ﬁne-tuning\nthe network with either AdamW [36] or SGD. These optimizers have a similar\nperformance for the ﬁne-tuning stage, see Table 8.\nBy default and similar to ViT [15] we train DeiT models with at resolution\n224 and we ﬁne-tune at resolution 384. We detail how to do this interpol"
+   },
+   {
+    "id": "679c610001b2#38",
+    "paper_id": "679c610001b2",
+    "title": "arXiv:2012.12877v2  [cs.CV]  15 Jan 2021",
+    "page": 8,
+    "bbox": [
+     133.77,
+     419.78,
+     477.48,
+     545.89
+    ],
+    "text": "5.2\nDistillation\nOur distillation method produces a vision transformer that becomes on par\nwith the best convnets in terms of the trade-off between accuracy and through-\nput, see Table 5. Interestingly, the distilled model outperforms its teacher in\nterms of the trade-off between accuracy and throughput. Our best model on\nImageNet-1k is 85.2% top-1 accuracy outperforms the best Vit-B model pre-\ntrained on JFT-300M at resolution 384 (84.15%). For reference, the current state\nof the art of 88.55% achieved with extra training data was obtained by the ViT-\nH model (600M parameters) trained on JFT-300M at resolution 512. Hereafter\nwe provide several analysis and observations."
+   },
+   {
+    "id": "679c610001b2#50",
+    "paper_id": "679c610001b2",
+    "title": "arXiv:2012.12877v2  [cs.CV]  15 Jan 2021",
+    "page": 11,
+    "bbox": [
+     133.77,
+     462.51,
+     477.48,
+     674.81
+    ],
+    "text": "DeiT-Ti⚗/ 1000 epochs\n6M\n2242\n2529.5\n76.6\n83.9\n65.4\nDeiT-S⚗/ 1000 epochs\n22M\n2242\n936.2\n82.6\n87.8\n71.7\nDeiT-B⚗/ 1000 epochs\n87M\n2242\n290.9\n84.2\n88.7\n73.9\nDeiT-B⚗↑384\n87M\n3842\n85.8\n84.5\n89.0\n74.8\nDeiT-B⚗↑384 / 1000 epochs\n87M\n3842\n85.8\n85.2\n89.3\n75.2\nTable 5: Throughput on and accuracy on Imagenet [42], Imagenet Real [5] and\nImagenet V2 matched frequency [41] of DeiT and of several state-of-the-art\nconvnets, for models trained with no external data. The throughput is mea-\nsured as the number of images that we can process per second on one 16GB\nV100 GPU. For each model we take the largest possible batch size for the usual\nresolution of the model and calculate the average time over 30 runs to process\nthat batch. With that we calculate the number of images processed per second.\nThroughput can vary according to the implementation: for a direct comparison\nand in order to be as fair as possible, we use for each model the deﬁnition in\nthe same GitHub [55] repository.\n⋆: Regnet optimized with a similar optimization procedure as ours, which boosts the\nresults. These networks serve as teachers when we use our distillation strategy."
+   },
+   {
+    "id": "c49323008b2e#32",
+    "paper_id": "c49323008b2e",
+    "title": "arXiv:2010.11929v2  [cs.CV]  3 Jun 2021",
+    "page": 4,
+    "bbox": [
+     108.0,
+     223.78,
+     504.0,
+     288.62
+    ],
+    "text": "Model Variants. We base ViT conﬁgurations on those used for BERT (Devlin et al., 2019), as\nsummarized in Table 1. The “Base” and “Large” models are directly adopted from BERT and we\nadd the larger “Huge” model. In what follows we use brief notation to indicate the model size and\nthe input patch size: for instance, ViT-L/16 means the “Large” variant with 16×16 input patch size.\nNote that the Transformer’s sequence length is inversely proportional to the square of the patch size,\nthus models with smaller patch size are computationally more expensive."
+   },
+   {
+    "id": "679c610001b2#34",
+    "paper_id": "679c610001b2",
+    "title": "arXiv:2012.12877v2  [cs.CV]  15 Jan 2021",
+    "page": 7,
+    "bbox": [
+     133.77,
+     514.13,
+     477.48,
+     667.56
+    ],
+    "text": "As mentioned earlier, our architecture design is identical to the one proposed\nby Dosovitskiy et al. [15] with no convolutions. Our only differences are the\ntraining strategies, and the distillation token. Also we do not use a MLP head\nfor the pre-training but only a linear classiﬁer. To avoid any confusion, we refer\nto the results obtained in the prior work by ViT, and preﬁx ours by DeiT. If not\nspeciﬁed, DeiT refers to our referent model DeiT-B, which has the same archi-\ntecture as ViT-B. When we ﬁne-tune DeiT at a larger resolution, we append the\nresulting operating resolution at the end, e.g, DeiT-B↑384. Last, when using\nour distillation procedure, we identify it with an alembic sign as DeiT⚗.\nThe parameters of ViT-B (and therefore of DeiT-B) are ﬁxed as D = 768,\nh = 12 and d = D/h = 64. We introduce two smaller models, namely DeiT-S\nand DeiT-Ti, for which we change the number of hea"
+   },
+   {
+    "id": "679c610001b2#59",
+    "paper_id": "679c610001b2",
+    "title": "arXiv:2012.12877v2  [cs.CV]  15 Jan 2021",
+    "page": 14,
+    "bbox": [
+     133.77,
+     291.8,
+     481.31,
+     433.82
+    ],
+    "text": "adamw\nadamw\n\u0013\n\u0017\n\u0013\n\u0013\n\u0017\n\u0013\n\u0013\n\u0017\n\u0017\n4.3*\n0.1\nadamw\nadamw\n\u0013\n\u0017\n\u0013\n\u0013\n\u0013\n\u0017\n\u0013\n\u0017\n\u0017\n3.4*\n0.1\nadamw\nadamw\n\u0013\n\u0017\n\u0013\n\u0013\n\u0013\n\u0013\n\u0017\n\u0017\n\u0017\n76.5\n77.4\nadamw\nadamw\n\u0013\n\u0017\n\u0013\n\u0013\n\u0013\n\u0013\n\u0013\n\u0013\n\u0017\n81.3\n83.1\nadamw\nadamw\n\u0013\n\u0017\n\u0013\n\u0013\n\u0013\n\u0013\n\u0013\n\u0017\n\u0013\n81.9\n83.1\nTable 8: Ablation study on training methods on ImageNet [42]. The top row\n(”none”) corresponds to our default conﬁguration employed for DeiT. The\nsymbols \u0013 and \u0017 indicates that we use and do not use the corresponding\nmethod, respectively. We report the accuracy scores (%) after the initial train-\ning at resolution 224×224, and after ﬁne-tuning at resolution 384×384. The\nhyper-parameters are ﬁxed according to Table 9, and may be suboptimal.\n* indicates that the model did not train well, possibly because hyper-parameters are not adapted."
+   }
+  ],
+  "sub_questions": [
+   "What ImageNet top-1 accuracy does 2010.11929v2.pdf report for ViT-L/16 pretrained on JFT, and what data does it use for pretraining and fine-tuning?",
+   "What ImageNet top-1 accuracy does 2012.12877v2.pdf report for non-distilled DeiT-B at 384 × 384, and what data does it use for training and fine-tuning?",
+   "Which experimental conditions differ between the two reported results, and do the papers provide a controlled comparison that isolates any one design choice?"
+  ],
+  "stop_reason": "max_rounds",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.cross-paper-qa",
+  "loop": "plan-execute-verify",
+  "reason": "The request compares specific accuracy results and training data regimes across two designated papers and asks why the difference cannot be attributed to one design choice.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 8,
+  "max_steps": 16,
+  "llm_calls": 14,
+  "max_llm_calls": 40,
+  "tokens_est": 25757,
+  "max_tokens_est": 400000
+ },
+ "ablate": [
+  "reflect"
+ ],
+ "trace": [
+  {
+   "ts": 1795601031.7864223,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795601048.1370935,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.cross-paper-qa, loop=plan-execute-verify: The request compares specific accuracy results and training data regimes across two designated papers and asks why the difference cannot be attributed to one design choice."
+  },
+  {
+   "ts": 1795601048.1376631,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow cross-paper-qa: 7 step(s)"
+  },
+  {
+   "ts": 1795601048.1376631,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795601068.038514,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 3 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795601068.0395138,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0395138,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0560303,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0560303,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0560303,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0710294,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0710294,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0710294,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0900285,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795601068.0900285,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795601092.5489624,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 8 candidate(s): 2 accepted (0 to import), 8 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795601092.5499697,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795601092.5499697,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795601092.6143134,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795601092.6143134,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795601092.6760585,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.6760585,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.689465,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.6902485,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.6902485,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.6999745,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.7009768,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.7009768,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601092.712222,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795601115.6788383,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795601120.4968593,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "5 findings",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795601120.5125525,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795601120.5125525,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795601120.5135467,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795601167.761195,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "11 claim(s) over 16 evidence span(s) (2 unanswered)"
+  },
+  {
+   "ts": 1795601167.761195,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 11 claim(s)"
+  },
+  {
+   "ts": 1795601197.821928,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "10 supported, 1 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795601197.821928,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "reached max rounds (1); stopping"
+  },
+  {
+   "ts": 1795601197.821928,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=max_rounds, 11 claim(s), 9 citation(s)"
+  }
+ ]
+}

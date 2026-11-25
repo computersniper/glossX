@@ -1,0 +1,59 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-10",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "ViT prepends a learnable class token whose normalized final encoder state represents the image for classification. DeiT trains the class branch on the ground-truth label and the distillation branch on the teacher’s hard predicted label. Late fusion sums the two branches’ softmax probabilities.",
+    "citations": [
+      {
+        "claim": "ViT uses the class token as the image representation (2010.11929v2 pages 15-16).",
+        "paper": "2010.11929v2.pdf",
+        "page": 16,
+        "quote": "In order to stay as close as possible to the original Transformer model, we made use of an additional [class] token, which is taken as image representation."
+      },
+      {
+        "claim": "DeiT’s class branch uses the true label, and its distillation branch uses the teacher’s hard predicted label (2012.12877v2 pages 6-8).",
+        "paper": "2012.12877v2.pdf",
+        "page": 7,
+        "quote": "This distillation token is employed in a similar fashion as the class token, except that on output of the network its objective is to reproduce the (hard) label predicted by the teacher, instead of true label."
+      },
+      {
+        "claim": "DeiT adds the two classifiers’ softmax outputs at inference (2012.12877v2 pages 8-9).",
+        "paper": "2012.12877v2.pdf",
+        "page": 8,
+        "quote": "Yet our referent method is the late fusion of these two separate heads, for which we add the softmax output by the two classifiers to make the prediction."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 203.51657162501942,
+    "tokens_in": 605955,
+    "tokens_out": 3937,
+    "tool_calls": 7,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ViT prepends a learnable class token whose normalized final encoder state represents the image for classification. DeiT trains the class branch on the ground-truth label and the distillation branch on the teacher’s hard predicted label. Late fusion sums the two branches’ softmax probabilities.\",\n  \"explanation\": \"In the Vision Transformer (ViT), Eq. (1) places the class token before the patch embeddings, and Eq. (4) uses its layer-normalized final encoder state as the image representation (2010.11929v2 pages 3-4, 2010.11929v2 pages 15-16). In the Data-efficient Image Transformer (DeiT), Figure 2 distinguishes the true label used by the class branch from the teacher’s predicted class used by the distillation branch (2012.12877v2 pages 6-8). At inference, the two classifiers’ softmax outputs are added to make the prediction (2012.12877v2 pages 8-9).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"ViT uses the class token as the image representation (2010.11929v2 pages 15-16).\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 16,\n      \"quote\": \"In order to stay as close as possible to the original Transformer model, we made use of an additional [class] token, which is taken as image representation.\"\n    },\n    {\n      \"claim\": \"DeiT’s class branch uses the true label, and its distillation branch uses the teacher’s hard predicted label (2012.12877v2 pages 6-8).\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 7,\n      \"quote\": \"This distillation token is employed in a similar fashion as the class token, except that on output of the network its objective is to reproduce the (hard) label predicted by the teacher, instead of true label.\"\n    },\n    {\n      \"claim\": \"DeiT adds the two classifiers’ softmax outputs at inference (2012.12877v2 pages 8-9).\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 8,\n      \"quote\": \"Yet our referent method is the late fusion of these two separate heads, for which we add the softmax output by the two classifiers to make the prediction.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.952,
+      "indexed_chunks": {
+        "2010.11929v2.pdf": 20,
+        "2012.12877v2.pdf": 16
+      }
+    },
+    "explanation": "In the Vision Transformer (ViT), Eq. (1) places the class token before the patch embeddings, and Eq. (4) uses its layer-normalized final encoder state as the image representation (2010.11929v2 pages 3-4, 2010.11929v2 pages 15-16). In the Data-efficient Image Transformer (DeiT), Figure 2 distinguishes the true label used by the class branch from the teacher’s predicted class used by the distillation branch (2012.12877v2 pages 6-8). At inference, the two classifiers’ softmax outputs are added to make the prediction (2012.12877v2 pages 8-9).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "answer": "ResNet adds the identity shortcut and residual output element-wise. Each DenseNet layer concatenates the block input and all earlier layer outputs in that block, preserving those feature maps for direct reuse.",
+  "explanation": "The ResNet identity block computes F(x) + x by adding corresponding elements [1]. DenseNet concatenates x₀ through xℓ₋₁ for layer ℓ, with x₀ representing the block input [2, 3]. Concatenation keeps earlier feature maps separately accessible to later layers in the block, enabling direct feature reuse [4].",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "The ResNet identity shortcut and residual output are combined by element-wise addition.",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The operation F + x is performed by a shortcut\nconnection and element-wise addition."
+    },
+    {
+      "claim": "DenseNet layer ℓ receives the concatenated feature maps x₀ through xℓ₋₁.",
+      "paper": "1608.06993v5.pdf",
+      "page": 3,
+      "quote": "where [x0, x1, . . . , xℓ−1] refers to the concatenation of the\nfeature-maps produced in layers 0, . . . , ℓ−1."
+    },
+    {
+      "claim": "The first set of feature maps in the concatenation comes from the dense block's input.",
+      "paper": "1608.06993v5.pdf",
+      "page": 8,
+      "quote": "The ﬁrst row\nencodes weights connected to the input layer of the dense block."
+    },
+    {
+      "claim": "Concatenation gives later DenseNet layers access to earlier feature maps for reuse.",
+      "paper": "1608.06993v5.pdf",
+      "page": 7,
+      "quote": "As a direct consequence of the in-\nput concatenation, the feature-maps learned by any of the\nDenseNet layers can be accessed by all subsequent layers.\nThis encourages feature reuse throughout the network"
+    }
+  ],
+  "confidence": 1
+}

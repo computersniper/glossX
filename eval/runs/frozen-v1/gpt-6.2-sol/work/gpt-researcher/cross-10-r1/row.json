@@ -1,0 +1,61 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-10",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 1,
+  "output": {
+    "answer": "ViT prepends a learnable class token whose final encoder state represents the image for classification. DeiT trains the class branch on the ground-truth label and the distillation branch on the teacher’s hard predicted label. At inference, late fusion adds the two heads’ softmax outputs class by class.",
+    "citations": [
+      {
+        "claim": "ViT prepends a learnable class token to the patch sequence.",
+        "paper": "2010.11929v2.pdf",
+        "page": 3,
+        "quote": "Similar to BERT’s [class] token, we prepend a learnable embedding to the sequence of embed-\nded patches"
+      },
+      {
+        "claim": "The class token’s final encoder state represents the image and feeds the classification head.",
+        "paper": "2010.11929v2.pdf",
+        "page": 3,
+        "quote": "whose state at the output of the Transformer encoder (z0\nL) serves as the\nimage representation y (Eq. 4). Both during pre-training and ﬁne-tuning, a classiﬁcation head is at-\ntached to z0\nL."
+      },
+      {
+        "claim": "DeiT trains the class branch on the true label and the distillation branch on the teacher’s hard predicted label.",
+        "paper": "2012.12877v2.pdf",
+        "page": 7,
+        "quote": "This distillation token is employed in a similar fashion as the class token, ex-\ncept that on output of the network its objective is to reproduce the (hard) label\npredicted by the teacher, instead of true label."
+      },
+      {
+        "claim": "DeiT’s late fusion adds the two heads’ softmax outputs to make the prediction.",
+        "paper": "2012.12877v2.pdf",
+        "page": 8,
+        "quote": "method is the late fusion of these two separate heads, for which we add the\nsoftmax output by the two classiﬁers to make the prediction."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 50.63660037500085,
+    "tokens_in": 58765,
+    "tokens_out": 1088,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ViT prepends a learnable class token whose final encoder state represents the image for classification. DeiT trains the class branch on the ground-truth label and the distillation branch on the teacher’s hard predicted label. At inference, late fusion adds the two heads’ softmax outputs class by class.\",\n  \"explanation\": \"Figure 2 identifies the branch targets by contrasting the distillation token’s teacher label with the class token’s true label. The fusion description specifies addition after each head’s softmax. The quotes were checked against the supplied page excerpts.\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"ViT prepends a learnable class token to the patch sequence.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 3,\n      \"quote\": \"Similar to BERT’s [class] token, we prepend a learnable embedding to the sequence of embed-\\nded patches\"\n    },\n    {\n      \"claim\": \"The class token’s final encoder state represents the image and feeds the classification head.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 3,\n      \"quote\": \"whose state at the output of the Transformer encoder (z0\\nL) serves as the\\nimage representation y (Eq. 4). Both during pre-training and ﬁne-tuning, a classiﬁcation head is at-\\ntached to z0\\nL.\"\n    },\n    {\n      \"claim\": \"DeiT trains the class branch on the true label and the distillation branch on the teacher’s hard predicted label.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 7,\n      \"quote\": \"This distillation token is employed in a similar fashion as the class token, ex-\\ncept that on output of the network its objective is to reproduce the (hard) label\\npredicted by the teacher, instead of true label.\"\n    },\n    {\n      \"claim\": \"DeiT’s late fusion adds the two heads’ softmax outputs to make the prediction.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 8,\n      \"quote\": \"method is the late fusion of these two separate heads, for which we add the\\nsoftmax output by the two classiﬁers to make the prediction.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.165
+    },
+    "explanation": "Figure 2 identifies the branch targets by contrasting the distillation token’s teacher label with the class token’s true label. The fusion description specifies addition after each head’s softmax. The quotes were checked against the supplied page excerpts.",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 4,
+    "located": 4,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

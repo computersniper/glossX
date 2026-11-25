@@ -1,0 +1,371 @@
+{
+ "id": "c3ddfc0081b041e7ae7e0e92be65b2f3",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhat features are used to represent the salience and relative authority of entities?\n\nPapers:\n- D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "3191d6ff6abc"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795577697.7220721,
+ "finished_at": 1795577876.8658304,
+ "plan": {
+  "sub_questions": [
+   "Which features does the paper use to represent entity salience and relative authority?",
+   "How does the paper define each feature, and which page contains the verbatim supporting text?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhat features are used to represent the salience and relative authority of entities?\n\nPapers:\n- D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "salience relative authority of entities features",
+     "paper_ids": [
+      "3191d6ff6abc"
+     ],
+     "k": 8
+    },
+    "purpose": "Find the passage that names the features and capture its page number and exact wording.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "entity salience relative authority feature definitions feature table ranking",
+     "paper_ids": [
+      "3191d6ff6abc"
+     ],
+     "k": 8
+    },
+    "purpose": "Locate feature definitions and any table entries needed to verify that the list is complete.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "r1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "relative entity frequency three properties paragraph position salience definition equation",
+     "k": 4
+    },
+    "purpose": "Retrieve the passage that lists all three properties of relative entity frequency and its 1-based page number.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "relative authority prior authority of an entity computed estimated co-occurring entities definition equation",
+     "k": 4
+    },
+    "purpose": "Retrieve the definition of relative authority and the passage explaining how prior entity authority is computed, with page numbers.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r3",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "computed features feature table salience mention frequency entity position relative entity frequency relative authority baseline definitions",
+     "k": 4
+    },
+    "purpose": "Verify the complete feature list and retrieve page-numbered wording for the baseline definitions.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   }
+  ]
+ },
+ "result": {
+  "answer": "显著性用相对实体频率和基线特征（位置、出现频率、词性结构）；相对权威性用先验权威性高于目标实体的共现实体比例。",
+  "claims": [],
+  "rejected_claims": [],
+  "citations": [],
+  "sub_questions": [
+   "Which features does the paper use to represent entity salience and relative authority?",
+   "How does the paper define each feature, and which page contains the verbatim supporting text?"
+  ],
+  "stop_reason": "max_rounds",
+  "rounds": 2
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The user asks for the features described in one specified paper, a direct lookup in that source.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 6,
+  "max_steps": 16,
+  "llm_calls": 6,
+  "max_llm_calls": 40,
+  "tokens_est": 23069,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795577697.7497473,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795577714.031642,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The user asks for the features described in one specified paper, a direct lookup in that source."
+  },
+  {
+   "ts": 1795577714.038032,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577714.038032,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577714.0542765,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577714.0542765,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795577734.510785,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "2 sub-question(s), 2 step(s)"
+  },
+  {
+   "ts": 1795577734.510785,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577734.510785,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the passage that names the features and capture its page number and exact wording.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577734.5181446,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577734.5181446,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577734.5181446,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Locate feature definitions and any table entries needed to verify that the list is complete.",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577734.5181446,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577734.526702,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795577774.0045085,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "5 claim(s) over 20 evidence span(s) (2 unanswered)"
+  },
+  {
+   "ts": 1795577774.0045085,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 5 claim(s)"
+  },
+  {
+   "ts": 1795577801.670796,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "5 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795577801.670796,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795577833.8511975,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "replan (round 2): The visible excerpts do not establish the third property of relative entity frequency or how the paper computes prior entity authority. Targeted searches can retrieve the definitions and their page numbers for verbatim citation."
+  },
+  {
+   "ts": 1795577833.8583064,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8583064,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Retrieve the passage that lists all three properties of relative entity frequency and its 1-based page number.",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8603146,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8623219,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8623219,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Retrieve the definition of relative authority and the passage explaining how prior entity authority is computed, with page numbers.",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8643298,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8643298,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8643298,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Verify the complete feature list and retrieve page-numbered wording for the baseline definitions.",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8683422,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577833.8683422,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 2: writing grounded answer"
+  },
+  {
+   "ts": 1795577876.8658304,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "0 claim(s) over 23 evidence span(s)"
+  },
+  {
+   "ts": 1795577876.8658304,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 0 claim(s)"
+  },
+  {
+   "ts": 1795577876.8658304,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "no cited claims to check"
+  },
+  {
+   "ts": 1795577876.8658304,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "reached max rounds (2); stopping"
+  },
+  {
+   "ts": 1795577876.8658304,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=max_rounds, 0 claim(s), 0 citation(s)"
+  }
+ ]
+}

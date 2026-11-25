@@ -1,0 +1,58 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-composition-05",
+  "suite": "D",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "No. Pooled accuracy is 32% for A and 83% for B. The 50/50 standardized A-minus-B difference is +5 percentage points.",
+    "citations": [
+      {
+        "claim": "[1] A’s stratum totals and accuracies yield 95/100 easy, 225/900 hard, and 32% pooled accuracy.",
+        "paper": "D-research-composition-05-02-source_2.pdf",
+        "page": 1,
+        "quote": "Method A results. Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25%\ncorrect."
+      },
+      {
+        "claim": "[2] B’s stratum totals and accuracies yield 810/900 easy, 20/100 hard, and 83% pooled accuracy. The pooled comparison did not adjust for difficulty.",
+        "paper": "D-research-composition-05-03-source_3.pdf",
+        "page": 1,
+        "quote": "Method B results. Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20%\ncorrect. The pooled headline did not adjust for case difficulty."
+      },
+      {
+        "claim": "[3] The audit compares accuracy at a common mixture with equal weight for each difficulty stratum.",
+        "paper": "D-research-composition-05-01-source_1.pdf",
+        "page": 1,
+        "quote": "Audit protocol. Accuracy must be compared on the same easy/hard mixture. For the standardized\ncomparison assign weight 0.5 to each stratum."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 52.86523058297462,
+    "tokens_in": 48721,
+    "tokens_out": 1025,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"No. Pooled accuracy is 32% for A and 83% for B. The 50/50 standardized A-minus-B difference is +5 percentage points.\",\n  \"explanation\": \"A answered 95 of 100 easy cases and 225 of 900 hard cases correctly (100 × 0.95 = 95 and 900 × 0.25 = 225), giving pooled accuracy of (95 + 225)/(100 + 900) = 32% [1]. B answered 810 of 900 easy cases and 20 of 100 hard cases correctly (900 × 0.90 = 810 and 100 × 0.20 = 20), giving pooled accuracy of (810 + 20)/(900 + 100) = 83% [2]. Easy cases made up 100/1,000 = 10% of A’s cases and 900/1,000 = 90% of B’s cases, so B’s pooled score placed more weight on the stratum where both methods scored higher [1, 2]. Using the prescribed 50/50 mixture, A scores 0.5 × (95/100) + 0.5 × (225/900) = 60%, and B scores 0.5 × (810/900) + 0.5 × (20/100) = 55%, giving A minus B = 60% − 55% = +5 percentage points [1–3]. A also scores higher in each stratum, so B’s pooled lead under the unequal case mixes does not establish that B is better on comparable populations [1–3].\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"[1] A’s stratum totals and accuracies yield 95/100 easy, 225/900 hard, and 32% pooled accuracy.\",\n      \"paper\": \"D-research-composition-05-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Method A results. Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25%\\ncorrect.\"\n    },\n    {\n      \"claim\": \"[2] B’s stratum totals and accuracies yield 810/900 easy, 20/100 hard, and 83% pooled accuracy. The pooled comparison did not adjust for difficulty.\",\n      \"paper\": \"D-research-composition-05-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Method B results. Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20%\\ncorrect. The pooled headline did not adjust for case difficulty.\"\n    },\n    {\n      \"claim\": \"[3] The audit compares accuracy at a common mixture with equal weight for each difficulty stratum.\",\n      \"paper\": \"D-research-composition-05-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Audit protocol. Accuracy must be compared on the same easy/hard mixture. For the standardized\\ncomparison assign weight 0.5 to each stratum.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "phase": "complete",
+      "indexing_s": 0.009
+    },
+    "explanation": "A answered 95 of 100 easy cases and 225 of 900 hard cases correctly (100 × 0.95 = 95 and 900 × 0.25 = 225), giving pooled accuracy of (95 + 225)/(100 + 900) = 32% [1]. B answered 810 of 900 easy cases and 20 of 100 hard cases correctly (900 × 0.90 = 810 and 100 × 0.20 = 20), giving pooled accuracy of (810 + 20)/(900 + 100) = 83% [2]. Easy cases made up 100/1,000 = 10% of A’s cases and 900/1,000 = 90% of B’s cases, so B’s pooled score placed more weight on the stratum where both methods scored higher [1, 2]. Using the prescribed 50/50 mixture, A scores 0.5 × (95/100) + 0.5 × (225/900) = 60%, and B scores 0.5 × (810/900) + 0.5 × (20/100) = 55%, giving A minus B = 60% − 55% = +5 percentage points [1–3]. A also scores higher in each stratum, so B’s pooled lead under the unequal case mixes does not establish that B is better on comparable populations [1–3].",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.46511627906976744,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

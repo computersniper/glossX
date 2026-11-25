@@ -1,0 +1,71 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-07",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 1,
+  "output": {
+    "answer": "ResNet adds the identity shortcut and residual output element-wise. DenseNet concatenates the outputs of all preceding layers in the dense block. Addition merges corresponding channels, whereas concatenation preserves the preceding outputs in separate channels.",
+    "citations": [
+      {
+        "claim": "The ResNet identity shortcut carries the input directly to the addition.",
+        "paper": "1512.03385v1.pdf",
+        "page": 2,
+        "quote": "the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers."
+      },
+      {
+        "claim": "ResNet merges corresponding entries by element-wise addition.",
+        "paper": "1512.03385v1.pdf",
+        "page": 3,
+        "quote": "The operation F + x is performed by a shortcut connection and element-wise addition."
+      },
+      {
+        "claim": "The ResNet identity addition requires equal dimensions.",
+        "paper": "1512.03385v1.pdf",
+        "page": 3,
+        "quote": "The dimensions of x and F must be equal in Eqn.(1)."
+      },
+      {
+        "claim": "DenseNet concatenation preserves the incoming feature maps in separate channels.",
+        "paper": "1608.06993v5.pdf",
+        "page": 2,
+        "quote": "we never combine features through summation before they are passed into a layer; instead, we combine features by concatenating them."
+      },
+      {
+        "claim": "A DenseNet layer receives the feature maps of all preceding layers in the dense block.",
+        "paper": "1608.06993v5.pdf",
+        "page": 2,
+        "quote": "Hence, the 𝓁th layer has 𝓁 inputs, consisting of the feature-maps of all preceding convolutional blocks."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 189.13805912499083,
+    "tokens_in": 602860,
+    "tokens_out": 3093,
+    "tool_calls": 7,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ResNet adds the identity shortcut and residual output element-wise. DenseNet concatenates the outputs of all preceding layers in the dense block. Addition merges corresponding channels, whereas concatenation preserves the preceding outputs in separate channels.\",\n  \"explanation\": \"In an original ResNet identity block, the shortcut carries the input x directly to the addition, which computes F(x,{Wi}) + x and requires the two tensors to have equal dimensions (1512.03385v1 pages 3-3, 1512.03385v1 pages 1-2). Within a DenseNet dense block, each layer receives the concatenated feature maps of all preceding layers (1608.06993v5 pages 2-2). The architectural consequence is that ResNet produces one summed value at each corresponding position, while DenseNet exposes the earlier feature maps to the receiving layer in separate channels (1512.03385v1 pages 3-3, 1608.06993v5 pages 2-2).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The ResNet identity shortcut carries the input directly to the addition.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 2,\n      \"quote\": \"the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers.\"\n    },\n    {\n      \"claim\": \"ResNet merges corresponding entries by element-wise addition.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 3,\n      \"quote\": \"The operation F + x is performed by a shortcut connection and element-wise addition.\"\n    },\n    {\n      \"claim\": \"The ResNet identity addition requires equal dimensions.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 3,\n      \"quote\": \"The dimensions of x and F must be equal in Eqn.(1).\"\n    },\n    {\n      \"claim\": \"DenseNet concatenation preserves the incoming feature maps in separate channels.\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 2,\n      \"quote\": \"we never combine features through summation before they are passed into a layer; instead, we combine features by concatenating them.\"\n    },\n    {\n      \"claim\": \"A DenseNet layer receives the feature maps of all preceding layers in the dense block.\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 2,\n      \"quote\": \"Hence, the 𝓁th layer has 𝓁 inputs, consisting of the feature-maps of all preceding convolutional blocks.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.663,
+      "indexed_chunks": {
+        "1512.03385v1.pdf": 18,
+        "1608.06993v5.pdf": 13
+      }
+    },
+    "explanation": "In an original ResNet identity block, the shortcut carries the input x directly to the addition, which computes F(x,{Wi}) + x and requires the two tensors to have equal dimensions (1512.03385v1 pages 3-3, 1512.03385v1 pages 1-2). Within a DenseNet dense block, each layer receives the concatenated feature maps of all preceding layers (1608.06993v5 pages 2-2). The architectural consequence is that ResNet produces one summed value at each corresponding position, while DenseNet exposes the earlier feature maps to the receiving layer in separate channels (1512.03385v1 pages 3-3, 1608.06993v5 pages 2-2).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 5,
+    "located": 5,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

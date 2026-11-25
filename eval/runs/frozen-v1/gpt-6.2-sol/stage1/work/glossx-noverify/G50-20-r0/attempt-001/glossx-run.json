@@ -1,0 +1,252 @@
+{
+ "id": "7cd903ba5c044349aa4c9af75d98041e",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhich model architecture implements the separate fertility predictor?\n\nPapers:\n- paper-1805.08241-G50-20-clean.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "eaf431f6a054"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795560447.9728673,
+ "finished_at": 1795560521.573831,
+ "plan": {
+  "sub_questions": [
+   "What architecture does the paper specify for the separate fertility predictor?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhich model architecture implements the separate fertility predictor?\n\nPapers:\n- paper-1805.08241-G50-20-clean.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "separate fertility predictor",
+     "paper_ids": [
+      "eaf431f6a054"
+     ],
+     "k": 6
+    },
+    "purpose": "Find the predictor description and capture a verbatim quote with its 1-based page number.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "predicting fertilities model architecture",
+     "paper_ids": [
+      "eaf431f6a054"
+     ],
+     "k": 6
+    },
+    "purpose": "Find implementation details that identify the architecture used by the fertility predictor.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   }
+  ]
+ },
+ "result": {
+  "answer": "双向 LSTM（bi-LSTM）标注器",
+  "claims": [
+   {
+    "text": "独立的 fertility 预测器采用双向 LSTM 标注器。",
+    "span_ids": [
+     "eaf431f6a054#2"
+    ],
+    "verdict": "partial",
+    "confidence": 0.0,
+    "note": "verifier disabled (ablation)"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "eaf431f6a054#2",
+    "paper_id": "eaf431f6a054",
+    "title": "Sparse and Constrained Attention for Neural Machine Translation",
+    "page": 1,
+    "bbox": [
+     50.0,
+     104.62,
+     543.99,
+     235.42
+    ],
+    "text": "We experiment with three ways of setting the fertility of the source words: constant, guided, and\npredicted. With constant, we set the fertilities of all source words to a fixed integer value INLINEFORM0\n. With guided, we train a word aligner based on IBM Model 2 (we used fast_align in our experiments,\nBIBREF17 ) and, for each word in the vocabulary, we set the fertilities to the maximal observed value in\nthe training data (or 1 if no alignment was observed). With the predicted strategy, we train a separate\nfertility predictor model using a bi-LSTM tagger. At training time, we provide as supervision the fertility\nestimated by fast_align. Since our model works with fertility upper bounds and the word aligner may\nmiss some word pairs, we found it beneficial to add a constant to this number (1 in our experiments). At\ntest time, we use the expected fertilities according to our model."
+   }
+  ],
+  "sub_questions": [
+   "What architecture does the paper specify for the separate fertility predictor?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The question asks for a direct lookup of which architecture implements the separate fertility predictor in the specified paper.",
+  "confidence": 0.98,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 3,
+  "max_steps": 16,
+  "llm_calls": 4,
+  "max_llm_calls": 40,
+  "tokens_est": 8697,
+  "max_tokens_est": 400000
+ },
+ "ablate": [
+  "verify"
+ ],
+ "trace": [
+  {
+   "ts": 1795560448.0028722,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795560464.040697,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The question asks for a direct lookup of which architecture implements the separate fertility predictor in the specified paper."
+  },
+  {
+   "ts": 1795560464.040697,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560464.040697,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560464.040697,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560464.040697,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "1 sub-question(s), 2 step(s)"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the predictor description and capture a verbatim quote with its 1-based page number.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "1 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find implementation details that identify the architecture used by the fertility predictor.",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795560482.328696,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795560504.8911536,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "1 claim(s) over 8 evidence span(s)"
+  },
+  {
+   "ts": 1795560504.8911536,
+   "phase": "verify",
+   "status": "info",
+   "detail": "verifier disabled (ablation); 1 claim(s) kept unchecked"
+  },
+  {
+   "ts": 1795560504.8911536,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795560521.573831,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "stop: The draft answers the only sub-question. Page 1 of paper-1805.08241-G50-20-clean.pdf directly supports the answer with the phrase “fertility predictor model using a bi-LSTM tagger.”"
+  },
+  {
+   "ts": 1795560521.573831,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 1 claim(s), 1 citation(s)"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-leakage-03",
+  "suite": "D",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "No. 11 of 100 held-out patients overlapped with training (11%). Unseen-patient accuracy cannot be recovered. Rerun with a patient-disjoint split before feature fitting, fit normalization and the model on training records only, and report held-out accuracy.",
+    "citations": [
+      {
+        "claim": "Generalization is defined as performance on patients absent from training.",
+        "paper": "D-research-leakage-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Generalization means performance on patients absent from training."
+      },
+      {
+        "claim": "The denominator is 100 unique held-out patients.",
+        "paper": "D-research-leakage-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "The held-out set contains exactly 100 unique patients."
+      },
+      {
+        "claim": "Exactly 11 held-out patients also occur in training.",
+        "paper": "D-research-leakage-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "Exactly 11 of the held-out patient identifiers also occur in training. The remaining held-out patients do not occur in training."
+      },
+      {
+        "claim": "The reported held-out accuracy was 86%.",
+        "paper": "D-research-leakage-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "The aggregate held-out accuracy was 86%."
+      },
+      {
+        "claim": "Feature normalization used both training and held-out records.",
+        "paper": "D-research-leakage-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "Feature normalization was fitted on the union of training and held-out records before the split."
+      },
+      {
+        "claim": "Only aggregate accuracy is available.",
+        "paper": "D-research-leakage-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "Only the aggregate score is available."
+      },
+      {
+        "claim": "No per-patient predictions were retained.",
+        "paper": "D-research-leakage-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "No per-patient predictions were retained."
+      },
+      {
+        "claim": "The rerun must split by patient identifier before fitting features.",
+        "paper": "D-research-leakage-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Split assignment must happen by patient identifier before feature fitting."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 77.88047575001838,
+    "tokens_in": 129801,
+    "tokens_out": 1833,
+    "tool_calls": 6,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"No. 11 of 100 held-out patients overlapped with training (11%). Unseen-patient accuracy cannot be recovered. Rerun with a patient-disjoint split before feature fitting, fit normalization and the model on training records only, and report held-out accuracy.\",\n  \"explanation\": \"The reported 86% aggregate accuracy is invalid as an estimate of performance on patients absent from training. The held-out set included patients seen in training, and normalization was fitted on both sets (D-research-leakage-03-01-source_1 pages 1-1, D-research-leakage-03-02-source_2 pages 1-1, D-research-leakage-03-03-source_3 pages 1-1). The patient-level contamination rate was 11 distinct overlapping patients divided by 100 unique held-out patients, or 11% (D-research-leakage-03-02-source_2 pages 1-1, D-research-leakage-03-01-source_1 pages 1-1). Only aggregate accuracy is available and no per-patient predictions were retained, so accuracy for the 89 nonoverlapping patients cannot be recovered. Even a subgroup score from the original run would reflect normalization fitted on held-out records (D-research-leakage-03-02-source_2 pages 1-1, D-research-leakage-03-01-source_1 pages 1-1, D-research-leakage-03-03-source_3 pages 1-1). For the minimal valid rerun, assign all records for each patient to one partition before feature fitting. Fit normalization on training records, apply it unchanged to held-out records, retrain on the training partition, and compute accuracy on the patient-disjoint held-out partition (D-research-leakage-03-01-source_1 pages 1-1, D-research-leakage-03-03-source_3 pages 1-1).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"Generalization is defined as performance on patients absent from training.\",\n      \"paper\": \"D-research-leakage-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Generalization means performance on patients absent from training.\"\n    },\n    {\n      \"claim\": \"The denominator is 100 unique held-out patients.\",\n      \"paper\": \"D-research-leakage-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"The held-out set contains exactly 100 unique patients.\"\n    },\n    {\n      \"claim\": \"Exactly 11 held-out patients also occur in training.\",\n      \"paper\": \"D-research-leakage-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Exactly 11 of the held-out patient identifiers also occur in training. The remaining held-out patients do not occur in training.\"\n    },\n    {\n      \"claim\": \"The reported held-out accuracy was 86%.\",\n      \"paper\": \"D-research-leakage-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"The aggregate held-out accuracy was 86%.\"\n    },\n    {\n      \"claim\": \"Feature normalization used both training and held-out records.\",\n      \"paper\": \"D-research-leakage-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Feature normalization was fitted on the union of training and held-out records before the split.\"\n    },\n    {\n      \"claim\": \"Only aggregate accuracy is available.\",\n      \"paper\": \"D-research-leakage-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Only the aggregate score is available.\"\n    },\n    {\n      \"claim\": \"No per-patient predictions were retained.\",\n      \"paper\": \"D-research-leakage-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"No per-patient predictions were retained.\"\n    },\n    {\n      \"claim\": \"The rerun must split by patient identifier before fitting features.\",\n      \"paper\": \"D-research-leakage-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Split assignment must happen by patient identifier before feature fitting.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.217,
+      "indexed_chunks": {
+        "D-research-leakage-03-01-source_1.pdf": 1,
+        "D-research-leakage-03-02-source_2.pdf": 1,
+        "D-research-leakage-03-03-source_3.pdf": 1
+      }
+    },
+    "explanation": "The reported 86% aggregate accuracy is invalid as an estimate of performance on patients absent from training. The held-out set included patients seen in training, and normalization was fitted on both sets (D-research-leakage-03-01-source_1 pages 1-1, D-research-leakage-03-02-source_2 pages 1-1, D-research-leakage-03-03-source_3 pages 1-1). The patient-level contamination rate was 11 distinct overlapping patients divided by 100 unique held-out patients, or 11% (D-research-leakage-03-02-source_2 pages 1-1, D-research-leakage-03-01-source_1 pages 1-1). Only aggregate accuracy is available and no per-patient predictions were retained, so accuracy for the 89 nonoverlapping patients cannot be recovered. Even a subgroup score from the original run would reflect normalization fitted on held-out records (D-research-leakage-03-02-source_2 pages 1-1, D-research-leakage-03-01-source_1 pages 1-1, D-research-leakage-03-03-source_3 pages 1-1). For the minimal valid rerun, assign all records for each patient to one partition before feature fitting. Fit normalization on training records, apply it unchanged to held-out records, retrain on the training partition, and compute accuracy on the patient-disjoint held-out partition (D-research-leakage-03-01-source_1 pages 1-1, D-research-leakage-03-03-source_3 pages 1-1).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.29999999999999993,
+    "em": 0.0,
+    "citations": 8,
+    "located": 8,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

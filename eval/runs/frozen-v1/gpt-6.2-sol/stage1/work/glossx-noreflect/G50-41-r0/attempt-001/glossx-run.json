@@ -1,0 +1,213 @@
+{
+ "id": "b19add3bf30e41a883575cf22672248c",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhich embeddings are used to initialize the non-static embeddings of the CNN?\n\nPapers:\n- paper-1909.02027-G50-41-clean.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "603f65105728"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795598852.1207435,
+ "finished_at": 1795598939.563301,
+ "plan": {
+  "sub_questions": [
+   "Which pretrained embeddings does the paper specify for initializing the CNN's non-static embeddings?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhich embeddings are used to initialize the non-static embeddings of the CNN?\n\nPapers:\n- paper-1909.02027-G50-41-clean.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "CNN non-static embeddings initialized",
+     "paper_ids": [
+      "603f65105728"
+     ],
+     "k": 6
+    },
+    "purpose": "Find the passage that names the embeddings used for initialization and capture its verbatim wording and 1-based page.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   }
+  ]
+ },
+ "result": {
+  "answer": "GloVe 词嵌入\n\n`paper-1909.02027-G50-41-clean.pdf` 第 2 页原文：“CNN: A convolutional neural network with non-static word embeddings initialized with GloVe BIBREF6.” [S:603f65105728#3]",
+  "claims": [
+   {
+    "text": "CNN 的非静态词嵌入使用 GloVe 词嵌入初始化。",
+    "span_ids": [
+     "603f65105728#3"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "引文明确指出，CNN 的非静态词嵌入使用 GloVe 初始化。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "603f65105728#3",
+    "paper_id": "603f65105728",
+    "title": "An Evaluation Dataset for Intent Classification and Out-of-Scope",
+    "page": 1,
+    "bbox": [
+     50.0,
+     25.02,
+     540.37,
+     312.42
+    ],
+    "text": "Research extract  /  QASPER dev  /  arXiv 1909.02027\nAn Evaluation Dataset for Intent Classification and Out-of-Scope\nPrediction\nSelected passages\nTo quantify the challenges that our new dataset presents, we evaluated the performance of a range of\nclassifier models and out-of-scope prediction schemes.\nSVM: A linear support vector machine with bag-of-words sentence representations.\nMLP: A multi-layer perceptron with USE embeddings BIBREF4 as input.\nFastText: A shallow neural network that averages embeddings of n-grams BIBREF5.\nCNN: A convolutional neural network with non-static word embeddings initialized with GloVe BIBREF6.\nBERT: A neural network that is trained to predict elided words in text and then fine-tuned on our data\nBIBREF1.\nPlatforms: Several platforms exist for the development of task-oriented agents. We consider Google's\nDialogFlow and Rasa NLU with spacy-sklearn."
+   }
+  ],
+  "sub_questions": [
+   "Which pretrained embeddings does the paper specify for initializing the CNN's non-static embeddings?"
+  ],
+  "stop_reason": "max_rounds",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The question asks for a direct lookup in one specified paper without asserting which embeddings were used.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 2,
+  "max_steps": 16,
+  "llm_calls": 4,
+  "max_llm_calls": 40,
+  "tokens_est": 5999,
+  "max_tokens_est": 400000
+ },
+ "ablate": [
+  "reflect"
+ ],
+ "trace": [
+  {
+   "ts": 1795598852.1530716,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795598870.7729008,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The question asks for a direct lookup in one specified paper without asserting which embeddings were used."
+  },
+  {
+   "ts": 1795598870.7729008,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795598870.7729008,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795598870.777155,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "7 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795598870.7781453,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795598893.9842737,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "1 sub-question(s), 1 step(s)"
+  },
+  {
+   "ts": 1795598893.9842737,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795598893.9842737,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the passage that names the embeddings used for initialization and capture its verbatim wording and 1-based page.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795598893.9852633,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "1 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795598893.9852633,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795598918.894502,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "1 claim(s) over 7 evidence span(s)"
+  },
+  {
+   "ts": 1795598918.894502,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 1 claim(s)"
+  },
+  {
+   "ts": 1795598939.563301,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "1 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795598939.563301,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "reached max rounds (1); stopping"
+  },
+  {
+   "ts": 1795598939.563301,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=max_rounds, 1 claim(s), 1 citation(s)"
+  }
+ ]
+}

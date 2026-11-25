@@ -1,0 +1,75 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-leakage-03",
+  "suite": "D",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "No. 11 patients overlap (11%). Corrected accuracy: unanswerable from the aggregate. Rerun with a patient-disjoint split, training-only feature fitting and model development, and fresh scoring on the held-out patients.",
+    "citations": [
+      {
+        "claim": "[1] Unseen-patient generalization requires patients absent from training.",
+        "paper": "D-research-leakage-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Generalization means performance on patients absent from training."
+      },
+      {
+        "claim": "[2] The denominator is 100 distinct held-out patients.",
+        "paper": "D-research-leakage-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "The held-out\nset contains exactly 100 unique patients."
+      },
+      {
+        "claim": "[3] The numerator is 11 distinct held-out patients who also appear in training.",
+        "paper": "D-research-leakage-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "Exactly 11 of the held-out patient identifiers also occur in training."
+      },
+      {
+        "claim": "[4] The reported 86% is available only in aggregate, and feature normalization used both sets.",
+        "paper": "D-research-leakage-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "The aggregate held-out accuracy was 86%. Feature normalization was fitted on\nthe union of training and held-out records before the split. Only the aggregate score is available."
+      },
+      {
+        "claim": "[5] No per-patient predictions are available to recover accuracy for the nonoverlapping patients.",
+        "paper": "D-research-leakage-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "No per-patient predictions were retained."
+      },
+      {
+        "claim": "[6] The rerun must split by patient identifier before feature fitting.",
+        "paper": "D-research-leakage-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Split assignment must happen by patient identifier before\nfeature fitting."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 58.179426833987236,
+    "tokens_in": 48767,
+    "tokens_out": 1110,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"No. 11 patients overlap (11%). Corrected accuracy: unanswerable from the aggregate. Rerun with a patient-disjoint split, training-only feature fitting and model development, and fresh scoring on the held-out patients.\",\n  \"explanation\": \"The reported 86% is invalid as an unseen-patient estimate because 11 of 100 distinct held-out patients also appeared in training (11 ÷ 100 × 100% = 11%) and normalization used held-out records [1–4]. The aggregate cannot isolate accuracy for the nonoverlapping patients because no per-patient predictions were retained, and even a score for that subset would still reflect normalization fitted with held-out data [4–5]. For a valid rerun, assign all records by patient ID before any fitting and verify zero overlap. Refit normalization and any other learned preprocessing on training data, retrain the model, and repeat any tuning or selection using only development patients. Freeze the pipeline, generate fresh predictions on the held-out patients, and recompute accuracy [1,4,6].\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"[1] Unseen-patient generalization requires patients absent from training.\",\n      \"paper\": \"D-research-leakage-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Generalization means performance on patients absent from training.\"\n    },\n    {\n      \"claim\": \"[2] The denominator is 100 distinct held-out patients.\",\n      \"paper\": \"D-research-leakage-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"The held-out\\nset contains exactly 100 unique patients.\"\n    },\n    {\n      \"claim\": \"[3] The numerator is 11 distinct held-out patients who also appear in training.\",\n      \"paper\": \"D-research-leakage-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Exactly 11 of the held-out patient identifiers also occur in training.\"\n    },\n    {\n      \"claim\": \"[4] The reported 86% is available only in aggregate, and feature normalization used both sets.\",\n      \"paper\": \"D-research-leakage-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"The aggregate held-out accuracy was 86%. Feature normalization was fitted on\\nthe union of training and held-out records before the split. Only the aggregate score is available.\"\n    },\n    {\n      \"claim\": \"[5] No per-patient predictions are available to recover accuracy for the nonoverlapping patients.\",\n      \"paper\": \"D-research-leakage-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"No per-patient predictions were retained.\"\n    },\n    {\n      \"claim\": \"[6] The rerun must split by patient identifier before feature fitting.\",\n      \"paper\": \"D-research-leakage-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Split assignment must happen by patient identifier before\\nfeature fitting.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.009
+    },
+    "explanation": "The reported 86% is invalid as an unseen-patient estimate because 11 of 100 distinct held-out patients also appeared in training (11 ÷ 100 × 100% = 11%) and normalization used held-out records [1–4]. The aggregate cannot isolate accuracy for the nonoverlapping patients because no per-patient predictions were retained, and even a score for that subset would still reflect normalization fitted with held-out data [4–5]. For a valid rerun, assign all records by patient ID before any fitting and verify zero overlap. Refit normalization and any other learned preprocessing on training data, retrain the model, and repeat any tuning or selection using only development patients. Freeze the pipeline, generate fresh predictions on the held-out patients, and recompute accuracy [1,4,6].",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.34615384615384615,
+    "em": 0.0,
+    "citations": 6,
+    "located": 6,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "SF-H05",
+  "suite": "scifact",
+  "kind": "claim",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "The claim is refuted. SnapCaptions provides obfuscated visual descriptors from a pretrained network, and evaluated GTD models receive only images at test time (paper-1802.07862 pages 1-2, paper-1912.08960 pages 1-2).",
+    "citations": [
+      {
+        "claim": "SnapCaptions makes obfuscated pretrained visual descriptors available as its visual data (paper-1802.07862 pages 1-2).",
+        "paper": "paper-1802.07862.pdf",
+        "page": 2,
+        "quote": "do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available)."
+      },
+      {
+        "claim": "Evaluated GTD models receive only images at test time (paper-1912.08960 pages 1-2).",
+        "paper": "paper-1912.08960.pdf",
+        "page": 2,
+        "quote": "At test time, only the test images are available to the evaluated models."
+      },
+      {
+        "claim": "The GTD study samples ten reference captions per test instance for metric comparison (paper-1912.08960 pages 1-2).",
+        "paper": "paper-1912.08960.pdf",
+        "page": 2,
+        "quote": "For each test instance, we sample ten reference captions of the same distribution as the training captions to enable the comparison of our proposed metrics to BLEU and SPICE."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 80.04552912499639,
+    "tokens_in": 113433,
+    "tokens_out": 1324,
+    "tool_calls": 6,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"The claim is refuted. SnapCaptions provides obfuscated visual descriptors from a pretrained network, and evaluated GTD models receive only images at test time (paper-1802.07862 pages 1-2, paper-1912.08960 pages 1-2).\",\n  \"explanation\": \"The GTD paper reports sampling ten reference captions per test instance to compare its proposed metrics with BLEU and SPICE. The image-only test protocol rules out supplying one reference caption to the model and reserving the other nine for scoring (paper-1912.08960 pages 1-2).\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"SnapCaptions makes obfuscated pretrained visual descriptors available as its visual data (paper-1802.07862 pages 1-2).\",\n      \"paper\": \"paper-1802.07862.pdf\",\n      \"page\": 2,\n      \"quote\": \"do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available).\"\n    },\n    {\n      \"claim\": \"Evaluated GTD models receive only images at test time (paper-1912.08960 pages 1-2).\",\n      \"paper\": \"paper-1912.08960.pdf\",\n      \"page\": 2,\n      \"quote\": \"At test time, only the test images are available to the evaluated models.\"\n    },\n    {\n      \"claim\": \"The GTD study samples ten reference captions per test instance for metric comparison (paper-1912.08960 pages 1-2).\",\n      \"paper\": \"paper-1912.08960.pdf\",\n      \"page\": 2,\n      \"quote\": \"For each test instance, we sample ten reference captions of the same distribution as the training captions to enable the comparison of our proposed metrics to BLEU and SPICE.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "native_status": "success",
+      "indexing_s": 0.156,
+      "indexed_chunks": {
+        "paper-1802.07862.pdf": 1,
+        "paper-1912.08960.pdf": 1
+      }
+    },
+    "explanation": "The GTD paper reports sampling ten reference captions per test instance to compare its proposed metrics with BLEU and SPICE. The image-only test protocol rules out supplying one reference caption to the model and reserving the other nine for scoring (paper-1912.08960 pages 1-2).",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "pred_label": "REFUTED",
+    "gold_label": "REFUTED",
+    "label_correct": true,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

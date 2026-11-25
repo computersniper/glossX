@@ -1,0 +1,92 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-leakage-04",
+  "suite": "D",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "No. 12 of 100 held-out patients (12%) also appear in training. A corrected score is unrecoverable. Split by patient ID, fit normalization and the model on training data only, and recompute accuracy on held-out patients.",
+    "citations": [
+      {
+        "claim": "Generalization is evaluated on patients absent from training.",
+        "paper": "D-research-leakage-04-01-source_1.pdf",
+        "page": 1,
+        "quote": "Generalization means performance on patients absent from training."
+      },
+      {
+        "claim": "The denominator for patient contamination is 100 unique held-out patients.",
+        "paper": "D-research-leakage-04-01-source_1.pdf",
+        "page": 1,
+        "quote": "The held-out set contains exactly 100 unique patients."
+      },
+      {
+        "claim": "Exactly 12 held-out patients appear in training, so 12% overlap and the remaining 88 patients are unseen.",
+        "paper": "D-research-leakage-04-02-source_2.pdf",
+        "page": 1,
+        "quote": "Exactly 12 of the held-out patient identifiers also occur in training. The remaining held-out patients do not occur in training."
+      },
+      {
+        "claim": "The reported 87% is aggregate held-out accuracy.",
+        "paper": "D-research-leakage-04-03-source_3.pdf",
+        "page": 1,
+        "quote": "The aggregate held-out accuracy was 87%."
+      },
+      {
+        "claim": "Normalization leaked held-out information, so a valid rerun must fit normalization on training records alone.",
+        "paper": "D-research-leakage-04-03-source_3.pdf",
+        "page": 1,
+        "quote": "Feature normalization was fitted on the union of training and held-out records before the split."
+      },
+      {
+        "claim": "The aggregate score is the only available result, so it cannot identify unseen-patient accuracy.",
+        "paper": "D-research-leakage-04-03-source_3.pdf",
+        "page": 1,
+        "quote": "Only the aggregate score is available."
+      },
+      {
+        "claim": "Per-patient predictions are unavailable for rescoring.",
+        "paper": "D-research-leakage-04-02-source_2.pdf",
+        "page": 1,
+        "quote": "No per-patient predictions were retained."
+      },
+      {
+        "claim": "The patient-disjoint rerun assigns patients to partitions before feature fitting.",
+        "paper": "D-research-leakage-04-01-source_1.pdf",
+        "page": 1,
+        "quote": "Split assignment must happen by patient identifier before feature fitting."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 77.38634500000626,
+    "tokens_in": 128900,
+    "tokens_out": 1754,
+    "tool_calls": 4,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"No. 12 of 100 held-out patients (12%) also appear in training. A corrected score is unrecoverable. Split by patient ID, fit normalization and the model on training data only, and recompute accuracy on held-out patients.\",\n  \"explanation\": \"The protocol defines generalization as performance on patients absent from training. The audit found that 12 of the 100 unique held-out patients also appeared in training, leaving 88 unseen patients and yielding 12% patient contamination (D-research-leakage-04-01-source_1 pages 1-1, D-research-leakage-04-02-source_2 pages 1-1). The reported 87% accuracy includes overlapping patients, and normalization was fitted on both training and held-out records before the split, exposing preprocessing to data from the unseen patients as well (D-research-leakage-04-02-source_2 pages 1-1, D-research-leakage-04-03-source_3 pages 1-1). The 12% measures patient overlap and cannot be subtracted from accuracy. With only the aggregate score and no retained per-patient predictions, accuracy on the 88 unseen patients cannot be isolated, and filtering the original results would leave the preprocessing leakage in place (D-research-leakage-04-01-source_1 pages 1-1, D-research-leakage-04-02-source_2 pages 1-1, D-research-leakage-04-03-source_3 pages 1-1). For the minimal rerun, assign all records for each patient to a single partition before feature fitting, fit normalization on training records alone, apply it unchanged to the held-out records, retrain the model on the training partition, and compute accuracy on the patient-disjoint held-out partition (D-research-leakage-04-01-source_1 pages 1-1, D-research-leakage-04-03-source_3 pages 1-1).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"Generalization is evaluated on patients absent from training.\",\n      \"paper\": \"D-research-leakage-04-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Generalization means performance on patients absent from training.\"\n    },\n    {\n      \"claim\": \"The denominator for patient contamination is 100 unique held-out patients.\",\n      \"paper\": \"D-research-leakage-04-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"The held-out set contains exactly 100 unique patients.\"\n    },\n    {\n      \"claim\": \"Exactly 12 held-out patients appear in training, so 12% overlap and the remaining 88 patients are unseen.\",\n      \"paper\": \"D-research-leakage-04-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Exactly 12 of the held-out patient identifiers also occur in training. The remaining held-out patients do not occur in training.\"\n    },\n    {\n      \"claim\": \"The reported 87% is aggregate held-out accuracy.\",\n      \"paper\": \"D-research-leakage-04-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"The aggregate held-out accuracy was 87%.\"\n    },\n    {\n      \"claim\": \"Normalization leaked held-out information, so a valid rerun must fit normalization on training records alone.\",\n      \"paper\": \"D-research-leakage-04-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Feature normalization was fitted on the union of training and held-out records before the split.\"\n    },\n    {\n      \"claim\": \"The aggregate score is the only available result, so it cannot identify unseen-patient accuracy.\",\n      \"paper\": \"D-research-leakage-04-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Only the aggregate score is available.\"\n    },\n    {\n      \"claim\": \"Per-patient predictions are unavailable for rescoring.\",\n      \"paper\": \"D-research-leakage-04-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"No per-patient predictions were retained.\"\n    },\n    {\n      \"claim\": \"The patient-disjoint rerun assigns patients to partitions before feature fitting.\",\n      \"paper\": \"D-research-leakage-04-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Split assignment must happen by patient identifier before feature fitting.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.217,
+      "indexed_chunks": {
+        "D-research-leakage-04-01-source_1.pdf": 1,
+        "D-research-leakage-04-02-source_2.pdf": 1,
+        "D-research-leakage-04-03-source_3.pdf": 1
+      }
+    },
+    "explanation": "The protocol defines generalization as performance on patients absent from training. The audit found that 12 of the 100 unique held-out patients also appeared in training, leaving 88 unseen patients and yielding 12% patient contamination (D-research-leakage-04-01-source_1 pages 1-1, D-research-leakage-04-02-source_2 pages 1-1). The reported 87% accuracy includes overlapping patients, and normalization was fitted on both training and held-out records before the split, exposing preprocessing to data from the unseen patients as well (D-research-leakage-04-02-source_2 pages 1-1, D-research-leakage-04-03-source_3 pages 1-1). The 12% measures patient overlap and cannot be subtracted from accuracy. With only the aggregate score and no retained per-patient predictions, accuracy on the 88 unseen patients cannot be isolated, and filtering the original results would leave the preprocessing leakage in place (D-research-leakage-04-01-source_1 pages 1-1, D-research-leakage-04-02-source_2 pages 1-1, D-research-leakage-04-03-source_3 pages 1-1). For the minimal rerun, assign all records for each patient to a single partition before feature fitting, fit normalization on training records alone, apply it unchanged to the held-out records, retrain the model on the training partition, and compute accuracy on the patient-disjoint held-out partition (D-research-leakage-04-01-source_1 pages 1-1, D-research-leakage-04-03-source_3 pages 1-1).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.47457627118644075,
+    "em": 0.0,
+    "citations": 8,
+    "located": 8,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "answer": "ResNet ILSVRC’15 六模型集成，ImageNet 测试集 top-5 错误率 3.57%。DenseNet-201 单模型，ImageNet 验证集单裁剪 6.34%、十裁剪 5.54%。不能据此判定同条件下谁更优。",
+  "explanation": "ResNet 第 4.1 节和表 5 的 3.57% 来自六个不同深度的模型组成的竞赛集成，其中有两个 152 层模型，成绩由测试服务器报告。[ResNet 原文](https://arxiv.org/pdf/1512.03385v1#page=7) DenseNet 第 4.1 节和表 3 的两项成绩来自同一个 DenseNet-201 模型在验证集上的评估，裁剪尺寸均为 $224\\times224$。[DenseNet 原文](https://arxiv.org/pdf/1608.06993v5#page=6) 数据划分和推理设置均有差异，因此这三个数字无法单独说明哪种架构在相同条件下更优。工作区文件无法读取，引文和页码依据 arXiv 上对应版本的 PDF 核对。",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "ResNet 集成在测试集上的 top-5 错误率为 3.57%。",
+      "paper": "1512.03385v1.pdf",
+      "page": 7,
+      "quote": "3.57% top-5 error on the test set"
+    },
+    {
+      "claim": "ResNet 集成由六个不同深度的模型组成。",
+      "paper": "1512.03385v1.pdf",
+      "page": 7,
+      "quote": "six models of different depth"
+    },
+    {
+      "claim": "提交的集成包含两个 152 层模型。",
+      "paper": "1512.03385v1.pdf",
+      "page": 7,
+      "quote": "two 152-layer ones"
+    },
+    {
+      "claim": "表 5 的测试集成绩由测试服务器报告。",
+      "paper": "1512.03385v1.pdf",
+      "page": 6,
+      "quote": "reported by the test server"
+    },
+    {
+      "claim": "DenseNet-201 在表 3 中的 top-5 错误率依次为 6.34% 和 5.54%。",
+      "paper": "1608.06993v5.pdf",
+      "page": 6,
+      "quote": "DenseNet-201 22.58 / 21.46 6.34 / 5.54"
+    },
+    {
+      "claim": "表 3 在 ImageNet 验证集上按单裁剪、十裁剪的顺序报告结果。",
+      "paper": "1608.06993v5.pdf",
+      "page": 6,
+      "quote": "ImageNet validation set, with single-crop / 10-crop testing."
+    },
+    {
+      "claim": "DenseNet 两种评估方式的裁剪尺寸均为 224×224。",
+      "paper": "1608.06993v5.pdf",
+      "page": 5,
+      "quote": "apply a single-crop or 10-crop with size 224×224"
+    }
+  ],
+  "confidence": 0.99
+}
