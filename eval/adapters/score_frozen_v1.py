@@ -267,11 +267,23 @@ def crosspaper_score(row: dict[str, Any]) -> float | None:
     return None
 
 
+KNOWN_MODELS = {m for m, _ in MODEL_GROUPS}
+
+
+def infer_model_from_path(p: Path) -> str:
+    for parent in p.parents:
+        if parent.name in KNOWN_MODELS:
+            return parent.name
+    if "pr21" in p.parts:
+        return "gpt-6.2-sol"
+    return p.parent.name
+
+
 def load_all_runs(runs_dir: Path, files: list[Path] | None = None) -> list[dict[str, Any]]:
-    paths = files if files else sorted(runs_dir.glob("*/results-*.jsonl"))
+    paths = files if files else sorted(runs_dir.rglob("results-*.jsonl"))
     rows = []
     for p in paths:
-        model_hint = p.parent.name
+        model_hint = infer_model_from_path(p)
         for line in p.read_text(encoding="utf-8").splitlines():
             if not line.strip() or line.lstrip().startswith("//"):
                 continue
@@ -293,8 +305,8 @@ def rescore_rows(rows: list[dict[str, Any]], tasks: dict[str, Task], paper_text)
         valid_fields = set(Output.__dataclass_fields__)
         out = Output(**{k: v for k, v in out_d.items() if k in valid_fields})
         fresh = score(t, out, paper_text)
-        # Preserve prior rubric/judge fields if already present
-        for keep in ("rubric", "score", "points", "support_rate", "partial_rate", "judge_failed"):
+        # Preserve prior rubric/judge/rescore fields if already present
+        for keep in ("rubric", "score", "points", "support_rate", "partial_rate", "judge_failed", "answer_source"):
             if keep in prev and keep not in fresh:
                 fresh[keep] = prev[keep]
         r["scores"] = fresh
