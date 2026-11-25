@@ -1,0 +1,80 @@
+[
+  {
+    "type": "agent_action",
+    "at": 1795580201.1467872,
+    "action": {
+      "role": "assistant",
+      "content": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f3b54d0a27d74fbdb0f5",
+          "type": "function",
+          "function": {
+            "arguments": "{\"query\": \"paper-1909.02027-G50-41-variant.pdf (arXiv:1909.02027). Search only for this listed paper.\", \"min_year\": null, \"max_year\": null}",
+            "name": "paper_search"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795580201.152988,
+    "reward": 0.0,
+    "done": false,
+    "truncated": false
+  },
+  {
+    "type": "agent_action",
+    "at": 1795580209.520971,
+    "action": {
+      "role": "assistant",
+      "content": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_aee77e9187b64290a9df",
+          "type": "function",
+          "function": {
+            "arguments": "{\"question\": \"In paper-1909.02027-G50-41-variant.pdf, which embeddings are used to initialize the CNN's non-static embeddings? Retrieve the verbatim passage identifying all initialization embeddings and its 1-based PDF page number. Use only this paper.\"}",
+            "name": "gather_evidence"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795580220.6829782,
+    "reward": 0.0,
+    "done": false,
+    "truncated": false
+  },
+  {
+    "type": "agent_action",
+    "at": 1795580234.415435,
+    "action": {
+      "role": "assistant",
+      "content": "{\"answer\":\"GloVe embeddings\",\"explanation\":\"The CNN description on page 2 explicitly names GloVe as the initializer.\",\"verdict\":null,\"citations\":[{\"claim\":\"The CNN’s non-static word embeddings are initialized with GloVe.\",\"paper\":\"paper-1909.02027-G50-41-variant.pdf\",\"page\":2,\"quote\":\"CNN: A convolutional neural network with non-static word embeddings initialized with GloVe BIBREF6.\"}],\"confidence\":0.99}",
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9941f6582c7546779847",
+          "type": "function",
+          "function": {
+            "arguments": "{\"has_successful_answer\": true}",
+            "name": "complete"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795580234.4159942,
+    "reward": 0.0,
+    "done": true,
+    "truncated": false
+  }
+]

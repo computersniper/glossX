@@ -1,0 +1,58 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-multiplicity-05",
+  "suite": "D",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "1 rejection (H1). First two thresholds 0.0125 and 0.016666…. No.",
+    "citations": [
+      {
+        "claim": "The four-hypothesis Holm family at alpha 0.05 yields first and second thresholds of 0.0125 and 0.016666…, with rejection stopping at the first failure.",
+        "paper": "D-research-multiplicity-05-01-source_1.pdf",
+        "page": 1,
+        "quote": "Four hypotheses form one family. Apply Holm in ascending p-value order:\ncompare p(i) with alpha/(m-i+1), and stop rejecting at the first failure. Family alpha is 0.05."
+      },
+      {
+        "claim": "The first two ordered p-values are 0.0090 for H1 and 0.0190 for H2.",
+        "paper": "D-research-multiplicity-05-02-source_2.pdf",
+        "page": 1,
+        "quote": "Ordered p-values are H1=0.0090, H2=0.0190, H3=0.0320, H4=0.0495."
+      },
+      {
+        "claim": "The draft claims that all four findings survive the registered correction.",
+        "paper": "D-research-multiplicity-05-03-source_3.pdf",
+        "page": 1,
+        "quote": "Every p-value is below 0.05, therefore all four findings survive the registered\nmultiple-comparison correction."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 56.02537374998792,
+    "tokens_in": 48804,
+    "tokens_out": 1016,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"1 rejection (H1). First two thresholds 0.0125 and 0.016666…. No.\",\n  \"explanation\": \"The registered Holm rule gives thresholds of 0.05/4 = 0.0125 and 0.05/3 = 0.016666… (D-research-multiplicity-05-01-source_1.pdf, p. 1: “Four hypotheses form one family.” and “compare p(i) with alpha/(m-i+1), and stop rejecting at the first failure. Family alpha is 0.05.”). H1 passes because 0.0090 ≤ 0.0125, and H2 fails because 0.0190 > 0.016666…, so Holm stops with one rejection (D-research-multiplicity-05-02-source_2.pdf, p. 1: “Ordered p-values are H1=0.0090, H2=0.0190, H3=0.0320, H4=0.0495.”; D-research-multiplicity-05-01-source_1.pdf, p. 1: “stop rejecting at the first failure”). This refutes the draft’s claim of four corrected discoveries (D-research-multiplicity-05-03-source_3.pdf, p. 1: “Every p-value is below 0.05, therefore all four findings survive the registered\\nmultiple-comparison correction.”).\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"The four-hypothesis Holm family at alpha 0.05 yields first and second thresholds of 0.0125 and 0.016666…, with rejection stopping at the first failure.\",\n      \"paper\": \"D-research-multiplicity-05-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Four hypotheses form one family. Apply Holm in ascending p-value order:\\ncompare p(i) with alpha/(m-i+1), and stop rejecting at the first failure. Family alpha is 0.05.\"\n    },\n    {\n      \"claim\": \"The first two ordered p-values are 0.0090 for H1 and 0.0190 for H2.\",\n      \"paper\": \"D-research-multiplicity-05-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Ordered p-values are H1=0.0090, H2=0.0190, H3=0.0320, H4=0.0495.\"\n    },\n    {\n      \"claim\": \"The draft claims that all four findings survive the registered correction.\",\n      \"paper\": \"D-research-multiplicity-05-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Every p-value is below 0.05, therefore all four findings survive the registered\\nmultiple-comparison correction.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "phase": "complete",
+      "indexing_s": 0.009
+    },
+    "explanation": "The registered Holm rule gives thresholds of 0.05/4 = 0.0125 and 0.05/3 = 0.016666… (D-research-multiplicity-05-01-source_1.pdf, p. 1: “Four hypotheses form one family.” and “compare p(i) with alpha/(m-i+1), and stop rejecting at the first failure. Family alpha is 0.05.”). H1 passes because 0.0090 ≤ 0.0125, and H2 fails because 0.0190 > 0.016666…, so Holm stops with one rejection (D-research-multiplicity-05-02-source_2.pdf, p. 1: “Ordered p-values are H1=0.0090, H2=0.0190, H3=0.0320, H4=0.0495.”; D-research-multiplicity-05-01-source_1.pdf, p. 1: “stop rejecting at the first failure”). This refutes the draft’s claim of four corrected discoveries (D-research-multiplicity-05-03-source_3.pdf, p. 1: “Every p-value is below 0.05, therefore all four findings survive the registered\nmultiple-comparison correction.”).",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.18749999999999997,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

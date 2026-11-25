@@ -1,0 +1,63 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-composition-05",
+  "suite": "D",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "No. Pooled accuracy was 32% for A and 83% for B. At a 50/50 easy/hard mixture, A led by 5 percentage points. Case difficulty confounded the pooled comparison.",
+    "citations": [
+      {
+        "claim": "A scored 95% on 100 easy cases and 25% on 900 hard cases, yielding 32% pooled accuracy.",
+        "paper": "D-research-composition-05-02-source_2.pdf",
+        "page": 1,
+        "quote": "Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25% correct."
+      },
+      {
+        "claim": "B scored 90% on 900 easy cases and 20% on 100 hard cases, yielding 83% pooled accuracy.",
+        "paper": "D-research-composition-05-03-source_3.pdf",
+        "page": 1,
+        "quote": "Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20% correct."
+      },
+      {
+        "claim": "The protocol assigns equal weights to the easy and hard strata for the standardized comparison.",
+        "paper": "D-research-composition-05-01-source_1.pdf",
+        "page": 1,
+        "quote": "Accuracy must be compared on the same easy/hard mixture. For the standardized comparison assign weight 0.5 to each stratum."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 73.38427841599332,
+    "tokens_in": 111474,
+    "tokens_out": 1913,
+    "tool_calls": 5,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"No. Pooled accuracy was 32% for A and 83% for B. At a 50/50 easy/hard mixture, A led by 5 percentage points. Case difficulty confounded the pooled comparison.\",\n  \"explanation\": \"Method A correctly classified 95 of 100 easy cases and 225 of 900 hard cases, yielding 320/1,000 = 32% pooled accuracy (D-research-composition-05-02-source_2 pages 1-1). Method B correctly classified 810 of 900 easy cases and 20 of 100 hard cases, yielding 830/1,000 = 83% pooled accuracy (D-research-composition-05-03-source_3 pages 1-1). Applying the protocol’s equal stratum weights gives A an accuracy of (95% + 25%)/2 = 60% and B an accuracy of (90% + 20%)/2 = 55%, for an A-minus-B difference of 5 percentage points (D-research-composition-05-01-source_1 pages 1-1, D-research-composition-05-02-source_2 pages 1-1, D-research-composition-05-03-source_3 pages 1-1). Easy cases made up 90% of B’s evaluation sample and 10% of A’s, so pooling gave B’s higher-accuracy stratum more weight even though A was more accurate in both strata (D-research-composition-05-02-source_2 pages 1-1, D-research-composition-05-03-source_3 pages 1-1).\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"A scored 95% on 100 easy cases and 25% on 900 hard cases, yielding 32% pooled accuracy.\",\n      \"paper\": \"D-research-composition-05-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25% correct.\"\n    },\n    {\n      \"claim\": \"B scored 90% on 900 easy cases and 20% on 100 hard cases, yielding 83% pooled accuracy.\",\n      \"paper\": \"D-research-composition-05-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20% correct.\"\n    },\n    {\n      \"claim\": \"The protocol assigns equal weights to the easy and hard strata for the standardized comparison.\",\n      \"paper\": \"D-research-composition-05-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Accuracy must be compared on the same easy/hard mixture. For the standardized comparison assign weight 0.5 to each stratum.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "native_status": "success",
+      "indexing_s": 0.225,
+      "indexed_chunks": {
+        "D-research-composition-05-01-source_1.pdf": 1,
+        "D-research-composition-05-02-source_2.pdf": 1,
+        "D-research-composition-05-03-source_3.pdf": 1
+      }
+    },
+    "explanation": "Method A correctly classified 95 of 100 easy cases and 225 of 900 hard cases, yielding 320/1,000 = 32% pooled accuracy (D-research-composition-05-02-source_2 pages 1-1). Method B correctly classified 810 of 900 easy cases and 20 of 100 hard cases, yielding 830/1,000 = 83% pooled accuracy (D-research-composition-05-03-source_3 pages 1-1). Applying the protocol’s equal stratum weights gives A an accuracy of (95% + 25%)/2 = 60% and B an accuracy of (90% + 20%)/2 = 55%, for an A-minus-B difference of 5 percentage points (D-research-composition-05-01-source_1 pages 1-1, D-research-composition-05-02-source_2 pages 1-1, D-research-composition-05-03-source_3 pages 1-1). Easy cases made up 90% of B’s evaluation sample and 10% of A’s, so pooling gave B’s higher-accuracy stratum more weight even though A was more accurate in both strata (D-research-composition-05-02-source_2 pages 1-1, D-research-composition-05-03-source_3 pages 1-1).",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.6938775510204083,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -33,8 +33,8 @@
 | 同上 | Codex CLI | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
 | 同上 | GlossX −verify / −reflect | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
 | 同上 | Gloss chat（B0） | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
-| 同上 | PaperQA2 | 未测 | 未测 | 未测 | 未测 | 未测 | kenn1CC |
-| 同上 | GPT Researcher（只用本地文档） | 未测 | 未测 | 未测 | 未测 | 未测 | kenn1CC |
+| 同上 | PaperQA2 | 已测（35/35 成功） | 已测（20/20 成功） | 已测（10/10 成功） | 已测（10/10 成功） | 已测（40/40 成功） | kenn1CC |
+| 同上 | GPT Researcher（只用本地文档） | 已测（35/35 成功） | 已测（20/20 成功） | 已测（10/10 成功） | 已测（10/10 成功） | 已测（40/40 成功） | kenn1CC |
 | `deepseek-flash`（同一个 API） | GlossX | 未测 | 未测 | 未测 | 未测 | 未测 | rosey0126 |
 | 同上 | DSH | 未测 | 未测 | 未测 | 未测 | 未测 | rosey0126 |
 | `gpt-6.2-sol` | GlossX 路由：Route-100 全部 100 条 | — | — | — | — | — | aWslaWms |

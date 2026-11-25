@@ -1,0 +1,71 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-10",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "output": {
+    "answer": "ViT prepends a learnable class token whose final encoder state provides the image representation for classification. DeiT trains the class branch on the ground-truth label and the distillation branch on the teacher’s argmax label. Late fusion adds the two classifiers’ softmax outputs.",
+    "citations": [
+      {
+        "claim": "ViT uses the layer-normalized final state at the class-token position as its image representation.",
+        "paper": "2010.11929v2.pdf",
+        "page": 4,
+        "quote": "y = LN(z_L^0)"
+      },
+      {
+        "claim": "ViT attaches its classification head to the final class-token state.",
+        "paper": "2010.11929v2.pdf",
+        "page": 3,
+        "quote": "attached to z0 L"
+      },
+      {
+        "claim": "DeiT defines the hard teacher target as the class with the highest teacher score.",
+        "paper": "2012.12877v2.pdf",
+        "page": 6,
+        "quote": "yt = argmaxcZt(c)"
+      },
+      {
+        "claim": "DeiT supervises the class branch with the true label and the distillation branch with the hard teacher label.",
+        "paper": "2012.12877v2.pdf",
+        "page": 7,
+        "quote": "This distillation token is employed in a similar fashion as the class token, except that on output of the network its objective is to reproduce the (hard) label predicted by the teacher, instead of true label."
+      },
+      {
+        "claim": "DeiT late fusion adds the two classifiers’ softmax outputs to make the prediction.",
+        "paper": "2012.12877v2.pdf",
+        "page": 8,
+        "quote": "we add the softmax output by the two classifiers to make the prediction."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 148.58850191699457,
+    "tokens_in": 425074,
+    "tokens_out": 3251,
+    "tool_calls": 6,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ViT prepends a learnable class token whose final encoder state provides the image representation for classification. DeiT trains the class branch on the ground-truth label and the distillation branch on the teacher’s argmax label. Late fusion adds the two classifiers’ softmax outputs.\",\n  \"explanation\": \"In the Vision Transformer (ViT), Eq. (1) places the class token before the projected image patches, and Eq. (4) defines the image representation as its layer-normalized final encoder state. The classification head is attached to that token’s final state (2010.11929v2 pages 3-4). In the Data-efficient Image Transformer (DeiT), the class branch uses the ground-truth label, and the distillation branch uses the class with the highest teacher score (2012.12877v2 pages 6-8). At inference, late fusion sums the two classifiers’ softmax outputs class by class to make the prediction (2012.12877v2 pages 8-9).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"ViT uses the layer-normalized final state at the class-token position as its image representation.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 4,\n      \"quote\": \"y = LN(z_L^0)\"\n    },\n    {\n      \"claim\": \"ViT attaches its classification head to the final class-token state.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 3,\n      \"quote\": \"attached to z0 L\"\n    },\n    {\n      \"claim\": \"DeiT defines the hard teacher target as the class with the highest teacher score.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 6,\n      \"quote\": \"yt = argmaxcZt(c)\"\n    },\n    {\n      \"claim\": \"DeiT supervises the class branch with the true label and the distillation branch with the hard teacher label.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 7,\n      \"quote\": \"This distillation token is employed in a similar fashion as the class token, except that on output of the network its objective is to reproduce the (hard) label predicted by the teacher, instead of true label.\"\n    },\n    {\n      \"claim\": \"DeiT late fusion adds the two classifiers’ softmax outputs to make the prediction.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 8,\n      \"quote\": \"we add the softmax output by the two classifiers to make the prediction.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.898,
+      "indexed_chunks": {
+        "2010.11929v2.pdf": 20,
+        "2012.12877v2.pdf": 16
+      }
+    },
+    "explanation": "In the Vision Transformer (ViT), Eq. (1) places the class token before the projected image patches, and Eq. (4) defines the image representation as its layer-normalized final encoder state. The classification head is attached to that token’s final state (2010.11929v2 pages 3-4). In the Data-efficient Image Transformer (DeiT), the class branch uses the ground-truth label, and the distillation branch uses the class with the highest teacher score (2012.12877v2 pages 6-8). At inference, late fusion sums the two classifiers’ softmax outputs class by class to make the prediction (2012.12877v2 pages 8-9).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 5,
+    "located": 5,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

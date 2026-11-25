@@ -1,0 +1,106 @@
+[
+  {
+    "type": "agent_action",
+    "at": 1795578977.148563,
+    "action": {
+      "role": "assistant",
+      "content": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_caf8f592d39e47f68535",
+          "type": "function",
+          "function": {
+            "arguments": "{\"query\": \"arXiv:1912.08960\", \"min_year\": null, \"max_year\": null}",
+            "name": "paper_search"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795578977.150885,
+    "reward": 0.0,
+    "done": false,
+    "truncated": false
+  },
+  {
+    "type": "agent_action",
+    "at": 1795578986.367417,
+    "action": {
+      "role": "assistant",
+      "content": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ef5644e9cced4a03b5c9",
+          "type": "function",
+          "function": {
+            "arguments": "{\"query\": \"1912.08960\", \"min_year\": null, \"max_year\": null}",
+            "name": "paper_search"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795578986.370584,
+    "reward": 0.0,
+    "done": false,
+    "truncated": false
+  },
+  {
+    "type": "agent_action",
+    "at": 1795578995.795734,
+    "action": {
+      "role": "assistant",
+      "content": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_afff9e1e91b54b78a040",
+          "type": "function",
+          "function": {
+            "arguments": "{\"question\": \"In paper-1912.08960.pdf, which optimizer was used for end-to-end training of the captioners? Return the verbatim passage that names the optimizer for this training stage and its 1-based PDF page number.\"}",
+            "name": "gather_evidence"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795579005.965317,
+    "reward": 0.0,
+    "done": false,
+    "truncated": false
+  },
+  {
+    "type": "agent_action",
+    "at": 1795579016.606666,
+    "action": {
+      "role": "assistant",
+      "content": "{\"answer\":\"Adam\",\"explanation\":\"The paper specifies Adam for end-to-end captioner training (paper-1912.08960.pdf, p. 2: ‘We use Adam optimization’).\",\"verdict\":null,\"citations\":[{\"claim\":\"The captioners were trained end-to-end using Adam.\",\"paper\":\"paper-1912.08960.pdf\",\"page\":2,\"quote\":\"We use Adam optimization\"}],\"confidence\":0.99}",
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_136aec6c30e640c4a282",
+          "type": "function",
+          "function": {
+            "arguments": "{\"has_successful_answer\": true}",
+            "name": "complete"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_response",
+    "at": 1795579016.606914,
+    "reward": 0.0,
+    "done": true,
+    "truncated": false
+  }
+]

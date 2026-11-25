@@ -1,0 +1,62 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-multiplicity-03",
+  "suite": "D",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "output": {
+    "answer": "1 rejection (H1). The first two ordered thresholds are 0.0125 and approximately 0.016667. The draft’s claim is unjustified.",
+    "citations": [
+      {
+        "claim": "The prespecified Holm rule yields thresholds of 0.0125 and approximately 0.016667 and stops at the first failure.",
+        "paper": "D-research-multiplicity-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Preregistered analysis. Four hypotheses form one family. Apply Holm in ascending p-value order: compare p(i) with alpha/(m-i+1), and stop rejecting at the first failure. Family alpha is 0.05."
+      },
+      {
+        "claim": "The ordered p-values put H1 below the first threshold and H2 above the second.",
+        "paper": "D-research-multiplicity-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "Results. Ordered p-values are H1=0.0086, H2=0.0186, H3=0.0316, H4=0.0493. All four tests belong to the registered family."
+      },
+      {
+        "claim": "The draft claimed four corrected discoveries without computing the step-down thresholds.",
+        "paper": "D-research-multiplicity-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "Draft interpretation. Every p-value is below 0.05, therefore all four findings survive the registered multiple-comparison correction. The draft did not compute step-down thresholds."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 74.82200566600659,
+    "tokens_in": 129537,
+    "tokens_out": 1500,
+    "tool_calls": 6,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"1 rejection (H1). The first two ordered thresholds are 0.0125 and approximately 0.016667. The draft’s claim is unjustified.\",\n  \"explanation\": \"For the four-hypothesis family, the first two Holm thresholds are 0.05/4 = 0.0125 and 0.05/3 ≈ 0.016667 (D-research-multiplicity-03-01-source_1 pages 1-1). H1 passes at 0.0086, but H2 fails at 0.0186, so the prespecified stopping rule leaves H1 as the sole rejection (D-research-multiplicity-03-01-source_1 pages 1-1, D-research-multiplicity-03-02-source_2 pages 1-1). The draft’s claim of four corrected discoveries relies on comparing each raw p-value with 0.05 and is contradicted by the Holm result (D-research-multiplicity-03-01-source_1 pages 1-1, D-research-multiplicity-03-02-source_2 pages 1-1, D-research-multiplicity-03-03-source_3 pages 1-1).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The prespecified Holm rule yields thresholds of 0.0125 and approximately 0.016667 and stops at the first failure.\",\n      \"paper\": \"D-research-multiplicity-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Preregistered analysis. Four hypotheses form one family. Apply Holm in ascending p-value order: compare p(i) with alpha/(m-i+1), and stop rejecting at the first failure. Family alpha is 0.05.\"\n    },\n    {\n      \"claim\": \"The ordered p-values put H1 below the first threshold and H2 above the second.\",\n      \"paper\": \"D-research-multiplicity-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Results. Ordered p-values are H1=0.0086, H2=0.0186, H3=0.0316, H4=0.0493. All four tests belong to the registered family.\"\n    },\n    {\n      \"claim\": \"The draft claimed four corrected discoveries without computing the step-down thresholds.\",\n      \"paper\": \"D-research-multiplicity-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Draft interpretation. Every p-value is below 0.05, therefore all four findings survive the registered multiple-comparison correction. The draft did not compute step-down thresholds.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.229,
+      "indexed_chunks": {
+        "D-research-multiplicity-03-01-source_1.pdf": 1,
+        "D-research-multiplicity-03-02-source_2.pdf": 1,
+        "D-research-multiplicity-03-03-source_3.pdf": 1
+      }
+    },
+    "explanation": "For the four-hypothesis family, the first two Holm thresholds are 0.05/4 = 0.0125 and 0.05/3 ≈ 0.016667 (D-research-multiplicity-03-01-source_1 pages 1-1). H1 passes at 0.0086, but H2 fails at 0.0186, so the prespecified stopping rule leaves H1 as the sole rejection (D-research-multiplicity-03-01-source_1 pages 1-1, D-research-multiplicity-03-02-source_2 pages 1-1). The draft’s claim of four corrected discoveries relies on comparing each raw p-value with 0.05 and is contradicted by the Holm result (D-research-multiplicity-03-01-source_1 pages 1-1, D-research-multiplicity-03-02-source_2 pages 1-1, D-research-multiplicity-03-03-source_3 pages 1-1).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.2631578947368421,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

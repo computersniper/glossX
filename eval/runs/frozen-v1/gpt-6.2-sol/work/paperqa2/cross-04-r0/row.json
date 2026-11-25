@@ -1,0 +1,59 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-04",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "BERT-Large: 78.7 Exact Match, 81.9 F1. RoBERTa: 86.5 Exact Match, 89.4 F1. RoBERTa gains 7.8 and 7.5 percentage points, respectively. No.",
+    "citations": [
+      {
+        "claim": "The single BERT-Large row lists the development scores first and the test scores second (1810.04805v2 pages 6-7).",
+        "paper": "1810.04805v2.pdf",
+        "page": 7,
+        "quote": "BERTLARGE (Single) 78.7 81.9 80.0 83.1"
+      },
+      {
+        "claim": "The single-model development row for RoBERTa lists the SQuAD 2.0 EM and F1 scores in the final two columns (1907.11692v1 pages 8-9).",
+        "paper": "1907.11692v1.pdf",
+        "page": 9,
+        "quote": "RoBERTa 88.9 94.6 86.5 89.4"
+      },
+      {
+        "claim": "RoBERTa describes a change to masking, so the headline comparison cannot isolate the effect of NSP removal (1907.11692v1 pages 4-5).",
+        "paper": "1907.11692v1.pdf",
+        "page": 4,
+        "quote": "we generate the masking pattern every time we feed a sequence to the model."
+      }
+    ],
+    "confidence": 0.98,
+    "latency_s": 253.88839895802084,
+    "tokens_in": 794643,
+    "tokens_out": 6190,
+    "tool_calls": 8,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"BERT-Large: 78.7 Exact Match, 81.9 F1. RoBERTa: 86.5 Exact Match, 89.4 F1. RoBERTa gains 7.8 and 7.5 percentage points, respectively. No.\",\n  \"explanation\": \"Table 3 of the BERT paper reports 78.7 Exact Match (EM) and 81.9 F1 for single BERT-Large on the SQuAD 2.0 development set. Table 6 of the RoBERTa paper reports 86.5 EM and 89.4 F1 for single RoBERTa on the same split, yielding gains of 7.8 EM and 7.5 F1 percentage points (1810.04805v2 pages 6-7, 1907.11692v1 pages 8-9). The 1-based PDF pages for the two tables are inferred from excerpts spanning pages 6–7 and 8–9, respectively (1810.04805v2 pages 6-7, 1907.11692v1 pages 8-9). The scores alone cannot establish that removing next sentence prediction (NSP) caused the gains. RoBERTa also changed the masking procedure, so the comparison does not isolate NSP removal (1810.04805v2 pages 6-7, 1907.11692v1 pages 8-9, 1907.11692v1 pages 4-5).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The single BERT-Large row lists the development scores first and the test scores second (1810.04805v2 pages 6-7).\",\n      \"paper\": \"1810.04805v2.pdf\",\n      \"page\": 7,\n      \"quote\": \"BERTLARGE (Single) 78.7 81.9 80.0 83.1\"\n    },\n    {\n      \"claim\": \"The single-model development row for RoBERTa lists the SQuAD 2.0 EM and F1 scores in the final two columns (1907.11692v1 pages 8-9).\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 9,\n      \"quote\": \"RoBERTa 88.9 94.6 86.5 89.4\"\n    },\n    {\n      \"claim\": \"RoBERTa describes a change to masking, so the headline comparison cannot isolate the effect of NSP removal (1907.11692v1 pages 4-5).\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"we generate the masking pattern every time we feed a sequence to the model.\"\n    }\n  ],\n  \"confidence\": 0.98\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.922,
+      "indexed_chunks": {
+        "1810.04805v2.pdf": 19,
+        "1907.11692v1.pdf": 15
+      }
+    },
+    "explanation": "Table 3 of the BERT paper reports 78.7 Exact Match (EM) and 81.9 F1 for single BERT-Large on the SQuAD 2.0 development set. Table 6 of the RoBERTa paper reports 86.5 EM and 89.4 F1 for single RoBERTa on the same split, yielding gains of 7.8 EM and 7.5 F1 percentage points (1810.04805v2 pages 6-7, 1907.11692v1 pages 8-9). The 1-based PDF pages for the two tables are inferred from excerpts spanning pages 6–7 and 8–9, respectively (1810.04805v2 pages 6-7, 1907.11692v1 pages 8-9). The scores alone cannot establish that removing next sentence prediction (NSP) caused the gains. RoBERTa also changed the masking procedure, so the comparison does not isolate NSP removal (1810.04805v2 pages 6-7, 1907.11692v1 pages 8-9, 1907.11692v1 pages 4-5).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

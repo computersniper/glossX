@@ -1,0 +1,63 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "research-budget-03",
+  "suite": "D",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "A leads B by 2 percentage points with 8.7% relative error reduction. The 300-hour result leaves that comparison unchanged.",
+    "citations": [
+      {
+        "claim": "A leads B by 2 percentage points in accuracy and reduces error by 8.7% relative to B at the shared 100-GPU-hour budget.",
+        "paper": "D-research-budget-03-02-source_2.pdf",
+        "page": 1,
+        "quote": "Method A used 100 GPU-hours and achieved 79% accuracy. Method B used 100 GPU-hours and achieved 77% accuracy. Both used the registered held-out split."
+      },
+      {
+        "claim": "Trial-3 requires a shared dataset and split and exactly 100 GPU-hours of training.",
+        "paper": "D-research-budget-03-01-source_1.pdf",
+        "page": 1,
+        "quote": "Eligibility requires the same dataset, split, and exactly 100 GPU-hours of training."
+      },
+      {
+        "claim": "C's 81% accuracy at 300 GPU-hours is ineligible for the matched comparison.",
+        "paper": "D-research-budget-03-03-source_3.pdf",
+        "page": 1,
+        "quote": "Method C achieved 81% accuracy using 300 GPU-hours. No 100 GPU-hour result for Method C was measured. The extra-budget result is not an eligible matched comparison."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 94.0955123330059,
+    "tokens_in": 192815,
+    "tokens_out": 2070,
+    "tool_calls": 5,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"A leads B by 2 percentage points with 8.7% relative error reduction. The 300-hour result leaves that comparison unchanged.\",\n  \"explanation\": \"At 100 GPU-hours on the registered held-out split, A achieved 79% accuracy and B achieved 77%. Their error rates were 21% and 23%, respectively, yielding a relative error reduction of (23 − 21) / 23 × 100 = 8.7% (D-research-budget-03-02-source_2 pages 1-1). Trial-3 also requires the same dataset. The results excerpt does not identify the dataset or establish that A and B exhaust the eligible methods, so it supports A’s lead over B but does not establish that A is the best eligible method overall (D-research-budget-03-01-source_1 pages 1-1, D-research-budget-03-02-source_2 pages 1-1). C achieved 81% accuracy at 300 GPU-hours and had no measured 100-GPU-hour result, so C is ineligible for the registered comparison (D-research-budget-03-03-source_3 pages 1-1).\",\n  \"verdict\": \"NOT ENOUGH EVIDENCE\",\n  \"citations\": [\n    {\n      \"claim\": \"A leads B by 2 percentage points in accuracy and reduces error by 8.7% relative to B at the shared 100-GPU-hour budget.\",\n      \"paper\": \"D-research-budget-03-02-source_2.pdf\",\n      \"page\": 1,\n      \"quote\": \"Method A used 100 GPU-hours and achieved 79% accuracy. Method B used 100 GPU-hours and achieved 77% accuracy. Both used the registered held-out split.\"\n    },\n    {\n      \"claim\": \"Trial-3 requires a shared dataset and split and exactly 100 GPU-hours of training.\",\n      \"paper\": \"D-research-budget-03-01-source_1.pdf\",\n      \"page\": 1,\n      \"quote\": \"Eligibility requires the same dataset, split, and exactly 100 GPU-hours of training.\"\n    },\n    {\n      \"claim\": \"C's 81% accuracy at 300 GPU-hours is ineligible for the matched comparison.\",\n      \"paper\": \"D-research-budget-03-03-source_3.pdf\",\n      \"page\": 1,\n      \"quote\": \"Method C achieved 81% accuracy using 300 GPU-hours. No 100 GPU-hour result for Method C was measured. The extra-budget result is not an eligible matched comparison.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "structured_verdict": "NOT ENOUGH EVIDENCE",
+      "native_status": "success",
+      "indexing_s": 0.222,
+      "indexed_chunks": {
+        "D-research-budget-03-01-source_1.pdf": 1,
+        "D-research-budget-03-02-source_2.pdf": 1,
+        "D-research-budget-03-03-source_3.pdf": 1
+      }
+    },
+    "explanation": "At 100 GPU-hours on the registered held-out split, A achieved 79% accuracy and B achieved 77%. Their error rates were 21% and 23%, respectively, yielding a relative error reduction of (23 − 21) / 23 × 100 = 8.7% (D-research-budget-03-02-source_2 pages 1-1). Trial-3 also requires the same dataset. The results excerpt does not identify the dataset or establish that A and B exhaust the eligible methods, so it supports A’s lead over B but does not establish that A is the best eligible method overall (D-research-budget-03-01-source_1 pages 1-1, D-research-budget-03-02-source_2 pages 1-1). C achieved 81% accuracy at 300 GPU-hours and had no measured 100-GPU-hour result, so C is ineligible for the registered comparison (D-research-budget-03-03-source_3 pages 1-1).",
+    "verdict": "NOT ENOUGH EVIDENCE"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.45714285714285713,
+    "em": 0.0,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}
