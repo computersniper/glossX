@@ -1,0 +1,32 @@
+{
+  "answer": "Transformer：束宽 4，长度惩罚 $\\alpha=0.6$。ConvS2S：束宽 5，对数似然除以 $|y|^\\alpha$，在 newstest2015 上调节 $\\alpha$。不能。",
+  "explanation": "Transformer 在第 6.1 节还说明，输出长度上限是输入长度加 50，允许提前终止。 [1706.03762v7.pdf，第 8 页](https://arxiv.org/pdf/1706.03762v7#page=8)\n\nConvS2S 在第 4.3 节给出了英德任务的长度归一化公式和调参集，未给出选定的 $\\alpha$ 数值。 [1705.03122v3.pdf，第 5 页](https://arxiv.org/pdf/1705.03122v3#page=5)\n\n两篇论文使用的束宽分别为 4 和 5。束宽会影响搜索保留哪些候选，因此即使只考虑这一项解码差异，也无法从已发表的 BLEU 差距中单独识别用注意力替代卷积的效果。 [1706.03762v7.pdf，第 8 页](https://arxiv.org/pdf/1706.03762v7#page=8)；[1705.03122v3.pdf，第 5 页](https://arxiv.org/pdf/1705.03122v3#page=5)\n\n本地目录无法读取，原文引自 arXiv 上相同版本的两份 PDF。",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "Transformer 的束宽为 4，长度惩罚参数为 $\\alpha=0.6$。",
+      "paper": "1706.03762v7.pdf",
+      "page": 8,
+      "quote": "beam size of 4 and length penalty α = 0.6"
+    },
+    {
+      "claim": "Transformer 的推理输出长度上限为输入长度加 50，允许提前终止。",
+      "paper": "1706.03762v7.pdf",
+      "page": 8,
+      "quote": "inference to input length + 50, but terminate early when possible"
+    },
+    {
+      "claim": "ConvS2S 的束宽为 5。",
+      "paper": "1705.03122v3.pdf",
+      "page": 5,
+      "quote": "a beam of width 5."
+    },
+    {
+      "claim": "ConvS2S 在 newstest2015 上调节长度归一化参数，并将对数似然除以 $|y|^\\alpha$。",
+      "paper": "1705.03122v3.pdf",
+      "page": 5,
+      "quote": "we tune a length normalization constant on a separate development set (newstest2015) and we normalize log-likelihoods by |y|α"
+    }
+  ],
+  "confidence": 0.99
+}

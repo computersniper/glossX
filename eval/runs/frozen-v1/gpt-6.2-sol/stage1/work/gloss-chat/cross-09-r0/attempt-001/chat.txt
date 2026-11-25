@@ -1,0 +1,50 @@
+{
+  "answer": "ViT-L/16 在 JFT-300M 上预训练、在 ImageNet-1k 上微调，准确率为 87.76% ± 0.03%；非蒸馏 DeiT-B（384×384）仅用 ImageNet-1k 训练，准确率为 83.1%。前者高 4.66 个百分点，差距无法归因于单一设计选择。",
+  "explanation": "两项 ImageNet top-1 结果分别来自 ViT 表 2 和 DeiT 表 3，差值按报告的中心值计算。两项实验同时改变了训练数据、模型规模（3.07 亿对 8600 万参数）和微调分辨率（512×512 对 384×384），因此这组跨论文比较无法估计其中任何单一因素的独立贡献。引用页码按同版本 PDF 核对。[ViT 论文](https://arxiv.org/pdf/2010.11929v2)；[DeiT 论文](https://arxiv.org/pdf/2012.12877v2)",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "ViT 表 2 的 ImageNet 行中，JFT 预训练的 ViT-L/16 为 87.76% ± 0.03%。",
+      "paper": "2010.11929v2.pdf",
+      "page": 6,
+      "quote": "ImageNet 88.55 ± 0.04 87.76 ± 0.03"
+    },
+    {
+      "claim": "ViT 表 2 中 JFT 模型使用 JFT-300M 预训练。",
+      "paper": "2010.11929v2.pdf",
+      "page": 6,
+      "quote": "pre-trained on the JFT-300M dataset"
+    },
+    {
+      "claim": "ViT-L/16 的表 2 ImageNet 结果采用 512 分辨率微调。",
+      "paper": "2010.11929v2.pdf",
+      "page": 5,
+      "quote": "higher resolution: 512 for ViT-L/16"
+    },
+    {
+      "claim": "ViT-Large 有 3.07 亿参数。",
+      "paper": "2010.11929v2.pdf",
+      "page": 5,
+      "quote": "ViT-Large 24 1024 4096 16 307M"
+    },
+    {
+      "claim": "DeiT 表 3 的非蒸馏行在 B↑384 列报告 ImageNet top-1 为 83.1%。",
+      "paper": "2012.12877v2.pdf",
+      "page": 10,
+      "quote": "DeiT– no distillation ✓ ✗ 72.2 79.8 81.8 83.1"
+    },
+    {
+      "claim": "DeiT 仅使用 ImageNet 训练。",
+      "paper": "2012.12877v2.pdf",
+      "page": 1,
+      "quote": "training on Imagenet only"
+    },
+    {
+      "claim": "DeiT-B 有 8600 万参数，所比较的版本使用 384×384 分辨率。",
+      "paper": "2012.12877v2.pdf",
+      "page": 12,
+      "quote": "DeiT-B↑384 86M 3842 85.9 83.1 87.7 72.4"
+    }
+  ],
+  "confidence": 0.99
+}

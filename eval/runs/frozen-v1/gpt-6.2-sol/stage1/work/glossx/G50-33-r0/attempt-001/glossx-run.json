@@ -1,0 +1,564 @@
+{
+ "id": "219038299fcb44bdb7e8e8b1d344d111",
+ "goal": "Decide whether the papers in this directory support the claim. Set the JSON verdict field to SUPPORTED, REFUTED or NOT ENOUGH EVIDENCE; keep the answer concise.\n\nThe adaptation reduced the ASR system's word error rate by two percentage points.\n\nPapers:\n- paper-1904.07904.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For reviews, tutoring and reproduction, answer may contain the requested full response. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "c9b1bf0ac105"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795543684.961387,
+ "finished_at": 1795543842.0169015,
+ "plan": {
+  "sub_questions": [
+   "Which component did adversarial domain adaptation change?",
+   "Which metric does the paper associate with the reported 2% improvement?",
+   "Does the paper report baseline and post-adaptation ASR word error rates on the same test set, and do they differ by two percentage points?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "arXiv 1904.07904 word error rate",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "spoken question answering adversarial domain adaptation ASR WER",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 4
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "evidence[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "arXiv 1904.07904 word error rate",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "evidence[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "spoken question answering adversarial domain adaptation ASR WER",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "c9b1bf0ac105",
+     "question": "Evidence for or against this claim: Decide whether the papers in this directory support the claim. Set the JSON verdict field to SUPPORTED, REFUTED or NOT ENOUGH EVIDENCE; keep the answer concise.\n\nThe adaptation reduced the ASR system's word error rate by two percentage points.\n\nPapers:\n- paper-1904.07904.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For reviews, tutoring and reproduction, answer may contain the requested full response. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "evidence",
+     "read"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "The goal is a claim to check. Start with exactly one line 'Verdict: SUPPORTED', 'Verdict: REFUTED', 'Verdict: MIXED' or 'Verdict: NOT ENOUGH EVIDENCE'. Then list the evidence for and the evidence against, each point cited. Use NOT ENOUGH EVIDENCE whenever the passages do not address the claim; never decide from outside knowledge."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "adversarial domain adaptation domain-invariant features QA model ASR hypotheses fixed recognizer",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 8
+    },
+    "purpose": "Find quotable passages identifying the adapted component and how it uses ASR output.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "s2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "word error rate WER ASR baseline before after adaptation recognition results test set",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 12
+    },
+    "purpose": "Find any comparable ASR word error rates and verify whether their difference is two percentage points.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "s3",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "2% improvement previous best model Exact Match EM F1 results",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 8
+    },
+    "purpose": "Find the verbatim result and metric definition needed to identify what the reported gain measures.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   }
+  ]
+ },
+ "result": {
+  "answer": "Verdict: NOT ENOUGH EVIDENCE",
+  "claims": [],
+  "rejected_claims": [],
+  "citations": [],
+  "sub_questions": [
+   "Which component did adversarial domain adaptation change?",
+   "Which metric does the paper associate with the reported 2% improvement?",
+   "Does the paper report baseline and post-adaptation ASR word error rates on the same test set, and do they differ by two percentage points?"
+  ],
+  "stop_reason": "no_progress",
+  "rounds": 2
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.claim-verification",
+  "loop": "reflexion",
+  "reason": "The request asks whether the specified paper supports the claimed two-percentage-point reduction in word error rate.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 8,
+  "max_steps": 16,
+  "llm_calls": 15,
+  "max_llm_calls": 40,
+  "tokens_est": 22812,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795543684.9821532,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795543700.098023,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.claim-verification, loop=reflexion: The request asks whether the specified paper supports the claimed two-percentage-point reduction in word error rate."
+  },
+  {
+   "ts": 1795543700.098023,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow claim-verification: 7 step(s)"
+  },
+  {
+   "ts": 1795543700.098023,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795543717.8395433,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 2 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795543717.8395433,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795543717.8395433,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795543717.8555932,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795543717.8555932,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795543717.8555932,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795543717.8731837,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795543717.8731837,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795543732.8524778,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 8 candidate(s): 1 accepted (0 to import), 8 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795543732.8548162,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543732.8548162,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543732.858434,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 spans",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543732.858434,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543732.858434,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543732.858434,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 spans",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543732.858434,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795543732.858434,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795543750.8385098,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795543750.8385098,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795543750.8385098,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795543750.8385098,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795543776.9767852,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "0 claim(s) over 2 evidence span(s)"
+  },
+  {
+   "ts": 1795543776.9767852,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 0 claim(s)"
+  },
+  {
+   "ts": 1795543776.9767852,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "no cited claims to check"
+  },
+  {
+   "ts": 1795543776.9767852,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "self-reflection: what went wrong this round"
+  },
+  {
+   "ts": 1795543793.7482836,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "3 lesson(s): Read the methods in paper-1904.07904.pdf to verify which module was adapted. Keep the reported Exact Match gain separate from ASR word error rate. | Search the full paper and results tables for WER, then check whether baseline and post-adaptation rates use the same test set. Compute the percentage-point difference only if both rates are reported. | The draft has no verified claims. Answer each sub-question using verbatim quotes and 1-based page numbers checked against the PDF."
+  },
+  {
+   "ts": 1795543793.7482836,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795543815.6992798,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 3 step(s)"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find quotable passages identifying the adapted component and how it uses ASR output.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find any comparable ASR word error rates and verify whether their difference is two percentage points.",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 spans",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the verbatim result and metric definition needed to identify what the reported gain measures.",
+   "step_id": "s3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "s3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795543815.7003388,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 2: writing grounded answer"
+  },
+  {
+   "ts": 1795543842.0169015,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "0 claim(s) over 3 evidence span(s)"
+  },
+  {
+   "ts": 1795543842.0169015,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 0 claim(s)"
+  },
+  {
+   "ts": 1795543842.0169015,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "no cited claims to check"
+  },
+  {
+   "ts": 1795543842.0169015,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "coverage did not improve (0.00); 1/1 round(s) without progress"
+  },
+  {
+   "ts": 1795543842.0169015,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=no_progress, 0 claim(s), 0 citation(s)"
+  }
+ ]
+}

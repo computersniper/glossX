@@ -32,15 +32,15 @@
 
 | 模型配置 | agent | C35 | Q20 | X10 | I10 | D40 | 负责人 |
 | --- | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| `gpt-6.2-sol` medium | GlossX | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
-| 同上 | Codex CLI | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
-| 同上 | GlossX −verify / −reflect | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
-| 同上 | Gloss chat（B0） | 未测 | 未测 | 未测 | 未测 | 未测 | aWslaWms |
+| `gpt-6.2-sol` medium | GlossX（已测，114/115 成功） | 35/35 | 20/20 | 9/10 | 10/10 | 40/40 | aWslaWms |
+| 同上 | Codex CLI（已测，114/115 成功） | 35/35 | 20/20 | 10/10 | 10/10 | 39/40 | aWslaWms |
+| 同上 | GlossX −verify / −reflect（各 65/115 成功，阶段提交） | 各 35/35 | 各 20/20 | 各 10/10 | 待补 | 待补 | aWslaWms |
+| 同上 | Gloss chat（B0，65/115 成功，阶段提交） | 35/35 | 20/20 | 10/10 | 待补 | 待补 | aWslaWms |
 | 同上 | PaperQA2 | 已测（35/35 成功） | 已测（20/20 成功） | 已测（10/10 成功） | 已测（10/10 成功） | 已测（40/40 成功） | kenn1CC |
 | 同上 | GPT Researcher（只用本地文档） | 已测（35/35 成功） | 已测（20/20 成功） | 已测（10/10 成功） | 已测（10/10 成功） | 已测（40/40 成功） | kenn1CC |
 | `deepseek-flash`（同一个 API） | GlossX | v1.1 重跑中（v1.0 结果已存档） | 同左 | 同左 | 同左 | 同左 | rosey0126 |
 | 同上 | DSH | 已测（35/35 成功） | 已测（20/20 成功） | 已测（10/10 成功） | 已测（10/10 成功） | 已测（40/40 成功） | rosey0126 |
-| `gpt-6.2-sol` | GlossX 路由：Route-100 全部 100 条 | — | — | — | — | — | aWslaWms |
+| `gpt-6.2-sol` | GlossX 路由：已测，100/100 成功，99 条路由正确 | — | — | — | — | — | aWslaWms |
 
 - PaperQA2 和 GPT Researcher 不在 `glossx_eval.run` 里。请用 kenn1CC 之前的适配脚本跑，但题面要用 `glossx_eval.task_prompt()` 生成的同一份题面，输出也要转成同样的 JSONL 结构，并且用同一套 `run.score` 打分。适配脚本请一起提交。
 - 跑完一格，就在 PR 里把这一格改成“已测（n/115 成功）”。

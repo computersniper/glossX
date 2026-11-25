@@ -1,0 +1,257 @@
+{
+ "id": "3c6046d1144e4233993b74a1900ea97f",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhat form does the answer from the QA module take after it receives the ASR hypotheses and question?\n\nPapers:\n- paper-1904.07904.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "c9b1bf0ac105"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795594707.558746,
+ "finished_at": 1795594824.7108748,
+ "plan": {
+  "sub_questions": [
+   "What does the paper say the QA module returns after receiving the ASR hypotheses and the question?",
+   "Which page and verbatim passage specify the form of that output?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhat form does the answer from the QA module take after it receives the ASR hypotheses and question?\n\nPapers:\n- paper-1904.07904.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "QA module ASR hypotheses question answer output",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 6
+    },
+    "purpose": "Find the system description that connects the QA module's inputs to its output and capture the page and exact wording.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "answer span start end positions passage transcript",
+     "paper_ids": [
+      "c9b1bf0ac105"
+     ],
+     "k": 6
+    },
+    "purpose": "Find any model description that specifies how the returned answer is represented.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   }
+  ]
+ },
+ "result": {
+  "answer": "文本答案\n\n`paper-1904.07904.pdf` 第 2 页原文：“Given the ASR hypotheses of a spoken document and a question, the question answering module can output a text answer.” [S:c9b1bf0ac105#1]",
+  "claims": [
+   {
+    "text": "问答模块在收到口语文档的自动语音识别假设和问题后，可以输出文本答案。",
+    "span_ids": [
+     "c9b1bf0ac105#1"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "引文明示，问答模块接收口语文档的自动语音识别假设和问题后，可以输出文本答案。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "c9b1bf0ac105#1",
+    "paper_id": "c9b1bf0ac105",
+    "title": "Mitigating the Impact of Speech Recognition Errors on Spoken Question Answering by Adversarial Domain Adaptation",
+    "page": 1,
+    "bbox": [
+     50.0,
+     25.02,
+     543.47,
+     232.42
+    ],
+    "text": "Research extract  /  QASPER dev  /  arXiv 1904.07904\nMitigating the Impact of Speech Recognition Errors on Spoken\nQuestion Answering by Adversarial Domain Adaptation\nSelected passages\nIn this task, when the machine is given a spoken document, it needs to find the answer of a question\nfrom the spoken document. SQA can be solved by the concatenation of an ASR module and a question\nanswering module. Given the ASR hypotheses of a spoken document and a question, the question\nanswering module can output a text answer.\nThe most intuitive way to evaluate the text answer is to directly compute the Exact Match (EM) and\nMacro-averaged F1 scores (F1) between the predicted text answer and the ground-truth text answer.\nWe used the standard evaluation script from SQuAD BIBREF1 to evaluate the performance."
+   }
+  ],
+  "sub_questions": [
+   "What does the paper say the QA module returns after receiving the ASR hypotheses and the question?",
+   "Which page and verbatim passage specify the form of that output?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The user asks for a specific detail about the QA module’s output in the referenced paper.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 3,
+  "max_steps": 16,
+  "llm_calls": 5,
+  "max_llm_calls": 40,
+  "tokens_est": 9097,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795594707.5627854,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795594724.3377395,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The user asks for a specific detail about the QA module’s output in the referenced paper."
+  },
+  {
+   "ts": 1795594724.3377395,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594724.3377395,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594724.341739,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594724.341739,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795594755.6861556,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "2 sub-question(s), 2 step(s)"
+  },
+  {
+   "ts": 1795594755.687379,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594755.687379,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the system description that connects the QA module's inputs to its output and capture the page and exact wording.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594755.687379,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594755.687379,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594755.687379,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find any model description that specifies how the returned answer is represented.",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594755.6884072,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 spans",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795594755.6884072,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795594779.2766876,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "1 claim(s) over 4 evidence span(s)"
+  },
+  {
+   "ts": 1795594779.2766876,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 1 claim(s)"
+  },
+  {
+   "ts": 1795594799.7411327,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "1 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795594799.7411327,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795594824.7108748,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "stop: The draft correctly identifies the output as a text answer. Page 1 of paper-1904.07904.pdf directly supports it: “Given the ASR hypotheses of a spoken document and a question, the question answering module can output a text answer.”"
+  },
+  {
+   "ts": 1795594824.7108748,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 1 claim(s), 1 citation(s)"
+  }
+ ]
+}

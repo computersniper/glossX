@@ -1,0 +1,751 @@
+{
+ "id": "a0f2309347964e4abf0d8bc7bd4821ab",
+ "goal": "Answer the question using only the papers in this directory.\n\nReproduce the arithmetic-mean comparison across the registered three seeds. Report mean accuracy for A and B, the mean paired difference A minus B in percentage points, and A's maximum. Audit the draft that compares A's best seed with B's mean to claim superiority.\n\nPapers:\n- D-research-replication-03-01-source_1.pdf\n- D-research-replication-03-02-source_2.pdf\n- D-research-replication-03-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "287561d70b5e",
+  "929ab2ba066d",
+  "103f0a610e1d"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795581252.5878177,
+ "finished_at": 1795581398.2153819,
+ "plan": {
+  "sub_questions": [
+   "Which three seeds were registered, and what accuracy did A and B report for each?",
+   "Across those seeds, what are A’s and B’s arithmetic mean accuracies, the mean paired A-minus-B difference in percentage points, and A’s maximum accuracy?",
+   "How does the draft justify its superiority claim using A’s best seed and B’s mean, and does the registered mean-to-mean comparison support that claim?",
+   "Which file names, 1-based pages, and verbatim quotes support the inputs and the audit?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "registered three seeds per-seed accuracy A B",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "arithmetic mean paired difference percentage points maximum accuracy",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[2]",
+    "capability": "library.search",
+    "args": {
+     "query": "draft superiority claim best seed versus mean",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 5
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "287561d70b5e",
+     "question": "Answer the question using only the papers in this directory.\n\nReproduce the arithmetic-mean comparison across the registered three seeds. Report mean accuracy for A and B, the mean paired difference A minus B in percentage points, and A's maximum. Audit the draft that compares A's best seed with B's mean to claim superiority.\n\nPapers:\n- D-research-replication-03-01-source_1.pdf\n- D-research-replication-03-02-source_2.pdf\n- D-research-replication-03-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[1]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "929ab2ba066d",
+     "question": "Answer the question using only the papers in this directory.\n\nReproduce the arithmetic-mean comparison across the registered three seeds. Report mean accuracy for A and B, the mean paired difference A minus B in percentage points, and A's maximum. Audit the draft that compares A's best seed with B's mean to claim superiority.\n\nPapers:\n- D-research-replication-03-01-source_1.pdf\n- D-research-replication-03-02-source_2.pdf\n- D-research-replication-03-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[2]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "103f0a610e1d",
+     "question": "Answer the question using only the papers in this directory.\n\nReproduce the arithmetic-mean comparison across the registered three seeds. Report mean accuracy for A and B, the mean paired difference A minus B in percentage points, and A's maximum. Audit the draft that compares A's best seed with B's mean to claim superiority.\n\nPapers:\n- D-research-replication-03-01-source_1.pdf\n- D-research-replication-03-02-source_2.pdf\n- D-research-replication-03-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "passages[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Which three seeds were registered, and what accuracy did A and B report for each?",
+     "paper_ids": [
+      "287561d70b5e",
+      "929ab2ba066d",
+      "103f0a610e1d"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Across those seeds, what are A’s and B’s arithmetic mean accuracies, the mean paired A-minus-B difference in percentage points, and A’s maximum accuracy?",
+     "paper_ids": [
+      "287561d70b5e",
+      "929ab2ba066d",
+      "103f0a610e1d"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[2]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "How does the draft justify its superiority claim using A’s best seed and B’s mean, and does the registered mean-to-mean comparison support that claim?",
+     "paper_ids": [
+      "287561d70b5e",
+      "929ab2ba066d",
+      "103f0a610e1d"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[3]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Which file names, 1-based pages, and verbatim quotes support the inputs and the audit?",
+     "paper_ids": [
+      "287561d70b5e",
+      "929ab2ba066d",
+      "103f0a610e1d"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "read",
+     "passages"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "Answer the question directly in the first sentence. Then compare what each paper says, naming the paper for every point, and state where the papers agree, disagree or report numbers that are not comparable. If one hop of the question is not answered by the evidence, say which."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   }
+  ]
+ },
+ "result": {
+  "answer": "{\"answer\":\"A、B 的平均准确率均为 74%，平均配对差（A−B）为 0 个百分点，A 的最高准确率为 75%。注册比较不支持 A 优于 B。\",\"explanation\":\"D-research-replication-03-01-source_1.pdf 第 1 页规定，对全部三个种子按种子配对，并以算术平均准确率为比较指标。 [S:287561d70b5e#2]\\n\\nD-research-replication-03-02-source_2.pdf 第 1 页记录了全部三次运行：种子 1 的 A/B 准确率为 73%/73%，种子 2 为 75%/74%，种子 3 为 74%/75%。A 和 B 的准确率之和均为 222%，各除以 3 得 74%。三个配对差依次为 0、+1、−1 个百分点，平均为 0 个百分点。A 的最高准确率为种子 2 的 75%。 [S:929ab2ba066d#2]\\n\\nD-research-replication-03-03-source_3.pdf 第 1 页把 A 的最佳种子结果 75% 与 B 的均值比较，并将其描述为无偏的配对均值比较。代入运行日志算出的 B 均值 74%，这种做法给出 1 个百分点的表面优势。按注册方案对两者都取三种子均值，差值为 0 个百分点，因此注册比较不支持草稿的优越性主张。 [S:103f0a610e1d#2] [S:929ab2ba066d#2] [S:287561d70b5e#2]\",\"verdict\":null,\"citations\":[{\"claim\":\"注册方案要求使用全部三个种子，按种子配对，并以算术平均准确率为估计量。 [S:287561d70b5e#2]\",\"paper\":\"D-research-replication-03-01-source_1.pdf\",\"page\":1,\"quote\":\"Registered replication protocol. Use all three seeds, with seed-wise A and B results paired. Report arithmetic mean accuracy across seeds. A maximum over seeds is not the prespecified estimator.\"},{\"claim\":\"运行日志给出了种子 1、2、3 的 A/B 准确率，可据此复算均值、配对差和 A 的最大值。 [S:929ab2ba066d#2]\",\"paper\":\"D-research-replication-03-02-source_2.pdf\",\"page\":1,\"quote\":\"Run log. Seed 1: A=73, B=73. Seed 2: A=75, B=74. Seed 3: A=74, B=75. Values are accuracies in percent. No runs were dropped.\"},{\"claim\":\"草稿用 A 的最佳种子结果 75% 比较 B 的均值，并称这是无偏的配对均值比较。 [S:103f0a610e1d#2]\",\"paper\":\"D-research-replication-03-03-source_3.pdf\",\"page\":1,\"quote\":\"Draft comparison. A's reported result is its best seed, 75%, while B's reported result is its mean. The draft describes this as an unbiased paired mean comparison.\"}],\"confidence\":1}",
+  "claims": [
+   {
+    "text": "注册方案要求纳入全部三个种子。",
+    "span_ids": [
+     "287561d70b5e#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "注册方案明确要求纳入全部三个种子。"
+   },
+   {
+    "text": "注册方案要求将 A 和 B 的结果按种子配对。",
+    "span_ids": [
+     "287561d70b5e#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "注册方案明确要求按种子配对 A 和 B 的结果。"
+   },
+   {
+    "text": "注册方案指定跨种子的算术平均准确率为估计量。",
+    "span_ids": [
+     "287561d70b5e#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "注册方案指定报告跨种子的算术平均准确率。"
+   },
+   {
+    "text": "种子 1 的 A/B 准确率为 73%/73%。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "日志记录种子 1 的 A 和 B 准确率均为 73%。"
+   },
+   {
+    "text": "种子 2 的 A/B 准确率为 75%/74%。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "日志记录种子 2 的 A/B 准确率为 75%/74%。"
+   },
+   {
+    "text": "种子 3 的 A/B 准确率为 74%/75%。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "日志记录种子 3 的 A/B 准确率为 74%/75%。"
+   },
+   {
+    "text": "A 的三种子算术平均准确率为 74%。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "A 的三个准确率 73%、75%、74% 的算术平均值为 74%。"
+   },
+   {
+    "text": "B 的三种子算术平均准确率为 74%。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "B 的三个准确率 73%、74%、75% 的算术平均值为 74%。"
+   },
+   {
+    "text": "三个种子的 A−B 平均配对差为 0 个百分点。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "三个种子的 A−B 差值为 0、1、−1 个百分点，平均为 0 个百分点。"
+   },
+   {
+    "text": "A 的最高准确率为种子 2 的 75%。",
+    "span_ids": [
+     "929ab2ba066d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "A 在种子 2 的准确率为 75%，高于另外两个种子。"
+   },
+   {
+    "text": "草稿将 A 的最佳种子准确率 75% 与 B 的平均准确率比较。",
+    "span_ids": [
+     "103f0a610e1d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "草稿用 A 的最佳种子准确率 75% 和 B 的平均准确率进行比较。"
+   },
+   {
+    "text": "草稿将其比较称为无偏的配对均值比较。",
+    "span_ids": [
+     "103f0a610e1d#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "草稿明确将该比较描述为无偏的配对均值比较。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "287561d70b5e#2",
+    "paper_id": "287561d70b5e",
+    "title": "research-replication-03 - source_1.md",
+    "page": 0,
+    "bbox": [
+     54.0,
+     66.36,
+     526.43,
+     240.85
+    ],
+    "text": "research-replication-03\nLegacy source filename: source_1.md. Stratum: replication.\nRendered evaluation source. This is not an original publication PDF. Question and gold are stored separately from this source\ndocument.\nControlled research case research-replication-03\nSynthetic evaluation material; not a real publication.\nPage 1\nRegistered replication protocol. Use all three seeds, with seed-wise A and B results paired. Report\narithmetic mean accuracy across seeds. A maximum over seeds is not the prespecified estimator."
+   },
+   {
+    "id": "929ab2ba066d#2",
+    "paper_id": "929ab2ba066d",
+    "title": "research-replication-03 - source_2.md",
+    "page": 0,
+    "bbox": [
+     54.0,
+     66.36,
+     526.43,
+     240.85
+    ],
+    "text": "research-replication-03\nLegacy source filename: source_2.md. Stratum: replication.\nRendered evaluation source. This is not an original publication PDF. Question and gold are stored separately from this source\ndocument.\nControlled research case research-replication-03\nSynthetic evaluation material; not a real publication.\nPage 1\nRun log. Seed 1: A=73, B=73. Seed 2: A=75, B=74. Seed 3: A=74, B=75. Values are accuracies in\npercent. No runs were dropped."
+   },
+   {
+    "id": "103f0a610e1d#2",
+    "paper_id": "103f0a610e1d",
+    "title": "research-replication-03 - source_3.md",
+    "page": 0,
+    "bbox": [
+     54.0,
+     66.36,
+     541.26,
+     240.85
+    ],
+    "text": "research-replication-03\nLegacy source filename: source_3.md. Stratum: replication.\nRendered evaluation source. This is not an original publication PDF. Question and gold are stored separately from this source\ndocument.\nControlled research case research-replication-03\nSynthetic evaluation material; not a real publication.\nPage 1\nDraft comparison. A's reported result is its best seed, 75%, while B's reported result is its mean. The draft\ndescribes this as an unbiased paired mean comparison."
+   }
+  ],
+  "sub_questions": [
+   "Which three seeds were registered, and what accuracy did A and B report for each?",
+   "Across those seeds, what are A’s and B’s arithmetic mean accuracies, the mean paired A-minus-B difference in percentage points, and A’s maximum accuracy?",
+   "How does the draft justify its superiority claim using A’s best seed and B’s mean, and does the registered mean-to-mean comparison support that claim?",
+   "Which file names, 1-based pages, and verbatim quotes support the inputs and the audit?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.cross-paper-qa",
+  "loop": "plan-execute-verify",
+  "reason": "The primary goal is to calculate and audit a specific comparison using reported seed results from the three specified papers.",
+  "confidence": 0.91,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 10,
+  "max_steps": 16,
+  "llm_calls": 15,
+  "max_llm_calls": 40,
+  "tokens_est": 19226,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795581252.6062376,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795581268.8982053,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.cross-paper-qa, loop=plan-execute-verify: The primary goal is to calculate and audit a specific comparison using reported seed results from the three specified papers."
+  },
+  {
+   "ts": 1795581268.8982053,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow cross-paper-qa: 7 step(s)"
+  },
+  {
+   "ts": 1795581268.8982053,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795581286.1572936,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "4 sub-question(s), 3 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795581286.1572936,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1572936,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1707249,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1707249,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1707249,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1722305,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "0 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1722305,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.1722305,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.191877,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 papers",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795581286.191877,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795581303.2672822,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 8 candidate(s): 3 accepted (0 to import), 8 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795581303.2727618,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581303.2727618,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581303.285008,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581303.285008,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581303.3004944,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[2]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581303.3004944,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[2]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581303.3004944,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.3004944,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.3004944,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[3]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[3]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581303.314793,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[3]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795581325.9434245,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581326.348096,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 findings",
+   "step_id": "read[2]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581328.9741905,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 findings",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795581328.9741905,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795581328.9793375,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795581328.9793375,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795581372.7881927,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "12 claim(s) over 4 evidence span(s)"
+  },
+  {
+   "ts": 1795581372.7881927,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 12 claim(s)"
+  },
+  {
+   "ts": 1795581398.2153819,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "12 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795581398.2153819,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "coverage 1.00 >= 0.8; stopping"
+  },
+  {
+   "ts": 1795581398.2153819,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 12 claim(s), 3 citation(s)"
+  }
+ ]
+}
