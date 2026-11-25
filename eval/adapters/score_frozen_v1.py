@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import math
+import os
 import random
 import statistics
 import sys
@@ -96,7 +97,7 @@ def call_openai_bridge(base_url: str, model: str, system_prompt: str, user_promp
     req = urllib.request.Request(
         url,
         data=body,
-        headers={"Content-Type": "application/json", "Authorization": "Bearer local-benchmark"},
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ.get("JUDGE_API_KEY", "local-benchmark")},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
