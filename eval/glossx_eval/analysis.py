@@ -29,9 +29,9 @@ PARTS = (("C35.jsonl", "Claim"), ("Q20.jsonl", "ShortQA"), ("x10.jsonl", "CrossP
          ("I10.jsonl", "Injection"), ("d-deepseek.jsonl", "Research"))
 DISPLAY = {"glossx": "GlossX", "codex": "Codex CLI", "paperqa2": "PaperQA2", "gpt-researcher": "GPT Res.",
            "gpt_researcher": "GPT Res.", "glossx-noverify": "$-$verify", "glossx-noreflect": "$-$reflect",
-           "gloss-chat": "Gloss chat", "dsh": "DSH"}
+           "gloss-chat": "Gloss chat", "glossx-ds": "GlossX (DS)", "dsh": "DSH (DS)"}
 ORDER = ["glossx", "codex", "paperqa2", "gpt-researcher", "gpt_researcher", "glossx-noverify",
-         "glossx-noreflect", "gloss-chat", "dsh"]
+         "glossx-noreflect", "gloss-chat", "glossx-ds", "dsh"]
 LABELS = ("SUPPORTED", "REFUTED", "NOT ENOUGH EVIDENCE")
 SHORT_WF = {None: "generic", "workflow.literature-review": "review", "workflow.cross-paper-qa": "cross-QA",
             "workflow.claim-verification": "claim", "workflow.tutoring": "tutor",
@@ -63,7 +63,11 @@ def item_index(items_dir: Path) -> dict[str, dict]:
 
 
 def system_key(row: dict) -> str:
-    return row.get("system") or "?"
+    """Systems are compared within a base model; GlossX on DeepSeek gets its own key."""
+    system = row.get("system") or "?"
+    if system == "glossx" and "deepseek" in str(row.get("model") or ""):
+        return "glossx-ds"
+    return system
 
 
 def model_of(row: dict, path_model: str | None) -> str:
@@ -80,6 +84,8 @@ def item_score(row: dict) -> float:
             return float(s[key])
     if "label_correct" in s:
         return float(bool(s["label_correct"]))
+    if isinstance(s.get("answer_correct"), (int, float)):  # judged for meaning, any language
+        return float(s["answer_correct"])
     if isinstance(s.get("f1"), (int, float)):
         return float(s["f1"])
     if "route_correct" in s:
