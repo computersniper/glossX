@@ -2,7 +2,7 @@
 
 目的：报告里的每个数字都来自**同一套题、同一版 GlossX、同一份题面和评分脚本**。每个系统都要跑完整套题，不能出现“A 系统只测了第 1 批题、B 系统只测了第 2 批题”这种情况。之前 #10、#11、#12 各自的结果只能算开发期诊断，不能和 frozen-v1 的结果放进同一张表。
 
-报告草稿：[`report/GlossX_Final_Report_draft.pdf`](../report/GlossX_Final_Report_draft.pdf)（LaTeX 源文件在 `report/latex/`）。每个位置由谁负责，见 [`eval/RESULTS_TODO.md`](RESULTS_TODO.md)。
+最终报告：[`submission/GlossX_Final_Report.pdf`](../submission/GlossX_Final_Report.pdf)（LaTeX 源文件在 `report/latex/`）。
 
 ## 1. 冻结的代码版本
 
