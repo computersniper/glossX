@@ -1,0 +1,433 @@
+{
+ "id": "262ff991a2164ae7895a093b02910dd3",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhat dataset is used?\n\nPapers:\n- D-qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab-01-1804.07789.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "6fd85739efe9"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795576898.4443908,
+ "finished_at": 1795577103.1623054,
+ "plan": {
+  "sub_questions": [
+   "Which dataset or datasets did the authors actually use?",
+   "Which verbatim passages and 1-based PDF pages establish that use?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhat dataset is used?\n\nPapers:\n- D-qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab-01-1804.07789.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "dataset datasets data corpus benchmark experimental setup",
+     "paper_ids": [
+      "6fd85739efe9"
+     ],
+     "k": 10
+    },
+    "purpose": "Find passages that name the datasets used in the study and provide page numbers and verbatim text for citation.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "trained on evaluated on test set training data experiments data collection",
+     "paper_ids": [
+      "6fd85739efe9"
+     ],
+     "k": 8
+    },
+    "purpose": "Verify which data the authors used for training or evaluation and distinguish those datasets from ones mentioned only in related work.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "r1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Experimental setup Datasets WikiBio English French German biography datasets",
+     "paper_ids": [
+      "6fd85739efe9"
+     ],
+     "k": 3
+    },
+    "purpose": "Find the dataset section that names the datasets and describes their use. Capture the verbatim text and PDF page locations.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "results on the French and German biography datasets BLEU ROUGE performance",
+     "paper_ids": [
+      "6fd85739efe9"
+     ],
+     "k": 2
+    },
+    "purpose": "Find a results passage or table caption that directly establishes experimental use of the French and German datasets, with its PDF page location.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   }
+  ]
+ },
+ "result": {
+  "answer": "{\"answer\":\"英语 WikiBio 数据集、法语维基百科传记数据集和德语维基百科传记数据集\",\"explanation\":\"第 2 页明确指出作者使用了英语 WikiBio 进行实验。[S:6fd85739efe9#14] 第 5 页说明，作者从相应的维基百科条目中提取信息框和首句，构建了法语和德语传记数据集。[S:6fd85739efe9#40] 第 8 页确认，作者在这两个新数据集上都评估了模型。[S:6fd85739efe9#61]\",\"verdict\":null,\"citations\":[{\"claim\":\"作者使用英语 WikiBio 数据集进行实验。[S:6fd85739efe9#14]\",\"paper\":\"D-qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab-01-1804.07789.pdf\",\"page\":2,\"quote\":\"We experiment with the WikiBio dataset\"},{\"claim\":\"法语和德语传记数据集取自维基百科条目的信息框和首句。[S:6fd85739efe9#40]\",\"paper\":\"D-qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab-01-1804.07789.pdf\",\"page\":5,\"quote\":\"Specifically, we extracted the infoboxes and the first sentence from the corresponding Wikipedia article.\"},{\"claim\":\"作者在法语和德语数据集上都评估了模型。[S:6fd85739efe9#61]\",\"paper\":\"D-qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab-01-1804.07789.pdf\",\"page\":8,\"quote\":\"We also introduce datasets for French and German and demonstrate that our model gives state of the art results on these datasets.\"}],\"confidence\":0.99}",
+  "claims": [
+   {
+    "text": "作者使用英语 WikiBio 数据集进行实验。",
+    "span_ids": [
+     "6fd85739efe9#14"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "引文明确说明作者使用 WikiBio 进行实验，并指出该数据集为英语。"
+   },
+   {
+    "text": "作者在法语传记数据集上评估了模型。",
+    "span_ids": [
+     "6fd85739efe9#61"
+    ],
+    "verdict": "partial",
+    "confidence": 0.98,
+    "note": "引文报告了模型在法语数据集上的表现，但未明确该数据集是传记数据集。"
+   },
+   {
+    "text": "作者在德语传记数据集上评估了模型。",
+    "span_ids": [
+     "6fd85739efe9#61"
+    ],
+    "verdict": "partial",
+    "confidence": 0.98,
+    "note": "引文报告了模型在德语数据集上的表现，但未明确该数据集是传记数据集。"
+   },
+   {
+    "text": "法语传记数据集由维基百科条目的信息框和首句构成。",
+    "span_ids": [
+     "6fd85739efe9#40"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "引文明确说明法语传记数据集由对应维基百科条目的信息框和首句构成。"
+   },
+   {
+    "text": "德语传记数据集由维基百科条目的信息框和首句构成。",
+    "span_ids": [
+     "6fd85739efe9#40"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "引文明确说明德语传记数据集由对应维基百科条目的信息框和首句构成。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "6fd85739efe9#14",
+    "paper_id": "6fd85739efe9",
+    "title": "qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab - 1804.07789.md",
+    "page": 1,
+    "bbox": [
+     54.0,
+     488.35,
+     541.23,
+     614.08
+    ],
+    "text": "[s0-p3] We experiment with the WikiBio dataset BIBREF0 which contains around 700K {infobox,\ndescription} pairs and has a vocabulary of around 400K words. We show that the proposed model gives a\nrelative improvement of 21% and 20% as compared to current state of the art models BIBREF0 ,\nBIBREF9 on this dataset. The proposed model also gives a relative improvement of 10% as compared to\nthe basic seq2seq model. Further, we introduce new datasets for French and German on the same lines\nas the English WikiBio dataset. Even on these two datasets, our model outperforms the state of the art\nmethods mentioned above.\nRelated work"
+   },
+   {
+    "id": "6fd85739efe9#61",
+    "paper_id": "6fd85739efe9",
+    "title": "qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab - 1804.07789.md",
+    "page": 7,
+    "bbox": [
+     54.0,
+     480.58,
+     538.96,
+     617.85
+    ],
+    "text": "Conclusion\n[s15-p0] We present a model for generating natural language descriptions from structured data. To\naddress specific characteristics of the problem we propose neural components for fused bifocal attention\nand gated orthogonalization to address stay on and never look back behavior while decoding. Our final\nmodel outperforms an existing state of the art model on a large scale WikiBio dataset by 21%. We also\nintroduce datasets for French and German and demonstrate that our model gives state of the art results\non these datasets. Finally, we perform experiments with an out-of-domain model and show that if such a\nmodel is fine-tuned with small amounts of in domain data then it can give an improved performance on\nthe target domain."
+   },
+   {
+    "id": "6fd85739efe9#40",
+    "paper_id": "6fd85739efe9",
+    "title": "qasper-6cd25c637c6b772ce29e8ee81571e8694549c5ab - 1804.07789.md",
+    "page": 4,
+    "bbox": [
+     54.0,
+     604.35,
+     533.75,
+     734.85
+    ],
+    "text": "[s6-p1] We also introduce two new biography datasets, one in French and one in German. These\ndatasets were created and pre-processed using the same procedure as outlined in lebret2016neural.\nSpecifically, we extracted the infoboxes and the first sentence from the corresponding Wikipedia article.\nAs with the English dataset, we split the French and German datasets randomly into train (80%), test\n(10%) and valid (10%). The French and German datasets extracted by us has been made publicly\navailable. The number of examples was 170K and 50K and the vocabulary size was 297K and 143K for\nFrench and German respectively. Although in this work we focus only on generating descriptions in one\nlanguage, we hope that this dataset will also be useful for developing models which jointly learn to\ngenerate descriptions from structured data in multiple languages."
+   }
+  ],
+  "sub_questions": [
+   "Which dataset or datasets did the authors actually use?",
+   "Which verbatim passages and 1-based PDF pages establish that use?"
+  ],
+  "stop_reason": "max_rounds",
+  "rounds": 2
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The question asks which dataset a specific paper used without asserting a dataset to verify.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 5,
+  "max_steps": 16,
+  "llm_calls": 7,
+  "max_llm_calls": 40,
+  "tokens_est": 21916,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795576898.4681354,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795576923.9891562,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The question asks which dataset a specific paper used without asserting a dataset to verify."
+  },
+  {
+   "ts": 1795576923.9891562,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576923.9891562,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576924.000875,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576924.000875,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795576951.4842372,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "2 sub-question(s), 2 step(s)"
+  },
+  {
+   "ts": 1795576951.4842372,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576951.4842372,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find passages that name the datasets used in the study and provide page numbers and verbatim text for citation.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576951.4842372,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "10 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576951.4842372,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576951.4842372,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Verify which data the authors used for training or evaluation and distinguish those datasets from ones mentioned only in related work.",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576951.4987912,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795576951.5005248,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795576986.4717336,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "5 claim(s) over 20 evidence span(s)"
+  },
+  {
+   "ts": 1795576986.4717336,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 5 claim(s)"
+  },
+  {
+   "ts": 1795577012.0735295,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "3 supported, 2 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795577012.0735295,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795577039.5699952,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "replan (round 2): The visible excerpts are truncated, and the draft only partially supports experimental use of the French and German datasets. The dataset descriptions and results passages are needed to establish which datasets the authors used and supply verbatim quotes with 1-based PDF page numbers."
+  },
+  {
+   "ts": 1795577039.5699952,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577039.5699952,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the dataset section that names the datasets and describes their use. Capture the verbatim text and PDF page locations.",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577039.5715456,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577039.5715456,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577039.5715456,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find a results passage or table caption that directly establishes experimental use of the French and German datasets, with its PDF page location.",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577039.5761032,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 spans",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795577039.5761032,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 2: writing grounded answer"
+  },
+  {
+   "ts": 1795577081.5889027,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "5 claim(s) over 20 evidence span(s)"
+  },
+  {
+   "ts": 1795577081.5889027,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 5 claim(s)"
+  },
+  {
+   "ts": 1795577103.1623054,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "3 supported, 2 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795577103.1623054,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "replan added no new evidence spans"
+  },
+  {
+   "ts": 1795577103.1623054,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "reached max rounds (2); stopping"
+  },
+  {
+   "ts": 1795577103.1623054,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=max_rounds, 5 claim(s), 3 citation(s)"
+  }
+ ]
+}

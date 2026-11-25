@@ -1,0 +1,829 @@
+{
+ "id": "eba420638e8642c5bdb3d4d6dd2fe0cd",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhat ImageNet top-5 error does the original ResNet paper report for its ILSVRC'15 ensemble, and what single-crop and 10-crop top-5 errors does DenseNet report for DenseNet-201? Identify the data split and model/evaluation setup for each. Can these numbers establish a like-for-like head-to-head advantage?\n\nPapers:\n- 1512.03385v1.pdf\n- 1608.06993v5.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "5e6d8be1bb2c",
+  "c95febad0c8f"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795572325.1311553,
+ "finished_at": 1795572612.7554812,
+ "plan": {
+  "sub_questions": [
+   "What ImageNet top-5 error does ResNet report for its ILSVRC'15 ensemble, and what data split, model composition, and evaluation protocol does it use?",
+   "What ImageNet top-5 errors does DenseNet report for DenseNet-201 with single-crop and 10-crop evaluation, and what data split and model configuration does each result use?",
+   "Do the reported data splits, model setups, and evaluation protocols support a like-for-like head-to-head advantage?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "1512.03385v1 ImageNet ILSVRC ensemble top-5 test evaluation",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "1608.06993v5 ImageNet DenseNet-201 top-5 single-crop 10-crop validation",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 5
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "5e6d8be1bb2c",
+     "question": "Answer the question using only the papers in this directory.\n\nWhat ImageNet top-5 error does the original ResNet paper report for its ILSVRC'15 ensemble, and what single-crop and 10-crop top-5 errors does DenseNet report for DenseNet-201? Identify the data split and model/evaluation setup for each. Can these numbers establish a like-for-like head-to-head advantage?\n\nPapers:\n- 1512.03385v1.pdf\n- 1608.06993v5.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[1]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "c95febad0c8f",
+     "question": "Answer the question using only the papers in this directory.\n\nWhat ImageNet top-5 error does the original ResNet paper report for its ILSVRC'15 ensemble, and what single-crop and 10-crop top-5 errors does DenseNet report for DenseNet-201? Identify the data split and model/evaluation setup for each. Can these numbers establish a like-for-like head-to-head advantage?\n\nPapers:\n- 1512.03385v1.pdf\n- 1608.06993v5.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "passages[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "What ImageNet top-5 error does ResNet report for its ILSVRC'15 ensemble, and what data split, model composition, and evaluation protocol does it use?",
+     "paper_ids": [
+      "5e6d8be1bb2c",
+      "c95febad0c8f"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "What ImageNet top-5 errors does DenseNet report for DenseNet-201 with single-crop and 10-crop evaluation, and what data split and model configuration does each result use?",
+     "paper_ids": [
+      "5e6d8be1bb2c",
+      "c95febad0c8f"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[2]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Do the reported data splits, model setups, and evaluation protocols support a like-for-like head-to-head advantage?",
+     "paper_ids": [
+      "5e6d8be1bb2c",
+      "c95febad0c8f"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "read",
+     "passages"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "Answer the question directly in the first sentence. Then compare what each paper says, naming the paper for every point, and state where the papers agree, disagree or report numbers that are not comparable. If one hop of the question is not answered by the evidence, say which."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   },
+   {
+    "id": "r1",
+    "capability": "paper.search_spans",
+    "args": {
+     "paper_ids": [
+      "5e6d8be1bb2c"
+     ],
+     "query": "ImageNet classification Table 5 ILSVRC 2015 submission ensemble six models of different depth two 152-layer 3.57 combine predictions scores",
+     "k": 6
+    },
+    "purpose": "Retrieve the full ensemble paragraph and check whether it specifies the other members' depths or how model predictions were combined.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r2",
+    "capability": "paper.search_spans",
+    "args": {
+     "paper_ids": [
+      "5e6d8be1bb2c"
+     ],
+     "query": "ImageNet classification for testing standard 10-crop comparison studies for best results fully-convolutional average scores multiple scales ILSVRC submission Table 5",
+     "k": 8
+    },
+    "purpose": "Find the evaluation protocol and verify which crop, scale, and score-averaging details the paper explicitly ties to the classification submission.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r3",
+    "capability": "paper.search_spans",
+    "args": {
+     "paper_ids": [
+      "c95febad0c8f"
+     ],
+     "query": "ImageNet ILSVRC 2012 validation 50000 DenseNet-201 DenseNet-BC Table 1 growth rate k=32 224x224 Table 3 single-crop 10-crop",
+     "k": 8
+    },
+    "purpose": "Retrieve verbatim page evidence for the model configuration and crop setup shared by the two DenseNet-201 validation results.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   }
+  ]
+ },
+ "result": {
+  "answer": "ResNet 的 ILSVRC’15 六模型集成在 ImageNet 测试集上的 top-5 错误率为 3.57%；单个 DenseNet-201 在验证集上单裁剪为 6.34%、10 裁剪为 5.54%；这三项结果不能确立同等条件下的优势。 [S:5e6d8be1bb2c#53] [S:5e6d8be1bb2c#62] [S:c95febad0c8f#48] [S:c95febad0c8f#66]\n\n- **ResNet**：`1512.03385v1.pdf` 第 6 页表 5 说明，3.57% 由 ImageNet 测试服务器报告：“The top-5 error is on the test set of ImageNet and reported by the test server.” [S:5e6d8be1bb2c#53] 第 7 页说明，提交时集成了六个深度不一的模型，其中两个为 152 层：“combine six models of different depth to form an ensemble (only with two 152-layer ones at the time of submitting).” [S:5e6d8be1bb2c#62] 第 4 页说明，对比实验采用“the standard 10-crop testing”，追求最佳结果时采用全卷积推理，并“average the scores at multiple scales”，短边尺度为 224、256、384、480、640；所给表 5 摘录未单独确认该次提交的推理细节。 [S:5e6d8be1bb2c#28] [S:5e6d8be1bb2c#29] [S:5e6d8be1bb2c#53]\n- **DenseNet**：`1608.06993v5.pdf` 第 6 页表 3 的原文是“DenseNet-201 22.58 / 21.46 6.34 / 5.54”，表注将两列指标标为“top-1 and top-5 error rates on the ImageNet validation set”，顺序为单裁剪、10 裁剪。 [S:c95febad0c8f#48] 第 5 页将数据集标为“ILSVRC 2012 classiﬁcation dataset”，并说明测试时“apply a single-crop or 10-crop with size 224×224 at test time.” [S:c95febad0c8f#46] 两项结果使用同一 DenseNet-BC 配置，第 7 页称其为“a DenseNet-201 with 20M parameters model”，第 4 页表 1 注明“The growth rate for all the networks is k = 32.” [S:c95febad0c8f#48] [S:c95febad0c8f#66] [S:c95febad0c8f#34]\n- **可比性**：两篇论文都报告 top-5 错误率，但 ResNet 的 3.57% 来自测试集上的六模型集成，DenseNet 的两项数值来自验证集上的单模型裁剪评估，数据划分、模型数量和推理设置均未对齐。 [S:5e6d8be1bb2c#53] [S:5e6d8be1bb2c#62] [S:5e6d8be1bb2c#29] [S:c95febad0c8f#48] [S:c95febad0c8f#66]",
+  "claims": [
+   {
+    "text": "ResNet 的 ILSVRC’15 分类集成在 ImageNet 测试集上的 top-5 错误率为 3.57%，由测试服务器报告。 [S:5e6d8be1bb2c#53]",
+    "span_ids": [
+     "5e6d8be1bb2c#53"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "表 5 列出该集成的 top-5 错误率为 3.57%，并注明结果由 ImageNet 测试服务器报告。"
+   },
+   {
+    "text": "ResNet 的 ILSVRC’15 提交集成了六个深度不一的模型，其中两个为 152 层。 [S:5e6d8be1bb2c#62]",
+    "span_ids": [
+     "5e6d8be1bb2c#62"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文明确说明集成包含六个不同深度的模型，提交时其中两个为 152 层。"
+   },
+   {
+    "text": "ResNet 论文的 ImageNet 对比实验采用标准 10 裁剪测试。 [S:5e6d8be1bb2c#28]",
+    "span_ids": [
+     "5e6d8be1bb2c#28"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文明示 ImageNet 对比实验采用标准 10 裁剪测试。"
+   },
+   {
+    "text": "ResNet 论文为取得最佳结果采用全卷积推理，并在图像短边为 224、256、384、480、640 的尺度上平均得分。 [S:5e6d8be1bb2c#29]",
+    "span_ids": [
+     "5e6d8be1bb2c#29"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文明示为取得最佳结果采用全卷积形式，并对所列五种短边尺度的得分取平均。"
+   },
+   {
+    "text": "DenseNet-201 在 ImageNet 验证集上的单裁剪 top-5 错误率为 6.34%。 [S:c95febad0c8f#48]",
+    "span_ids": [
+     "c95febad0c8f#48"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "表 3 中 DenseNet-201 的首个 top-5 数值为 6.34%，对应验证集单裁剪测试。"
+   },
+   {
+    "text": "DenseNet-201 在 ImageNet 验证集上的 10 裁剪 top-5 错误率为 5.54%。 [S:c95febad0c8f#48]",
+    "span_ids": [
+     "c95febad0c8f#48"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "表 3 中 DenseNet-201 的第二个 top-5 数值为 5.54%，对应验证集 10 裁剪测试。"
+   },
+   {
+    "text": "DenseNet 论文的 ILSVRC 2012 分类评估对单裁剪和 10 裁剪均使用 224×224 像素的裁剪尺寸。 [S:c95febad0c8f#46]",
+    "span_ids": [
+     "c95febad0c8f#46"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文说明测试时单裁剪和 10 裁剪的尺寸均为 224×224。"
+   },
+   {
+    "text": "DenseNet 论文的 ImageNet 实验使用 DenseNet-BC 网络。 [S:c95febad0c8f#66]",
+    "span_ids": [
+     "c95febad0c8f#66"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "原文说明用 DenseNet-BC 替换 ResNet，并报告在 ImageNet 上的验证误差。"
+   },
+   {
+    "text": "DenseNet-201 约有 2000 万个参数。 [S:c95febad0c8f#66]",
+    "span_ids": [
+     "c95febad0c8f#66"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "原文给出的 DenseNet-201 参数量为 20M，即约 2000 万。"
+   },
+   {
+    "text": "DenseNet 论文列出的 ImageNet 网络使用增长率 k = 32。 [S:c95febad0c8f#34]",
+    "span_ids": [
+     "c95febad0c8f#34"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "表 1 注明所列 ImageNet 网络的增长率均为 k = 32。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "5e6d8be1bb2c#53",
+    "paper_id": "5e6d8be1bb2c",
+    "title": "arXiv:1512.03385v1  [cs.CV]  10 Dec 2015",
+    "page": 5,
+    "bbox": [
+     50.11,
+     427.93,
+     286.36,
+     538.07
+    ],
+    "text": "method\ntop-5 err. (test)\nVGG [41] (ILSVRC’14)\n7.32\nGoogLeNet [44] (ILSVRC’14)\n6.66\nVGG [41] (v5)\n6.8\nPReLU-net [13]\n4.94\nBN-inception [16]\n4.82\nResNet (ILSVRC’15)\n3.57\nTable 5. Error rates (%) of ensembles. The top-5 error is on the\ntest set of ImageNet and reported by the test server."
+   },
+   {
+    "id": "5e6d8be1bb2c#62",
+    "paper_id": "5e6d8be1bb2c",
+    "title": "arXiv:1512.03385v1  [cs.CV]  10 Dec 2015",
+    "page": 6,
+    "bbox": [
+     50.11,
+     261.0,
+     286.37,
+     400.09
+    ],
+    "text": "Comparisons with State-of-the-art Methods. In Table 4\nwe compare with the previous best single-model results.\nOur baseline 34-layer ResNets have achieved very compet-\nitive accuracy. Our 152-layer ResNet has a single-model\ntop-5 validation error of 4.49%. This single-model result\noutperforms all previous ensemble results (Table 5). We\ncombine six models of different depth to form an ensemble\n(only with two 152-layer ones at the time of submitting).\nThis leads to 3.57% top-5 error on the test set (Table 5).\nThis entry won the 1st place in ILSVRC 2015.\n4.2. CIFAR-10 and Analysis"
+   },
+   {
+    "id": "5e6d8be1bb2c#28",
+    "paper_id": "5e6d8be1bb2c",
+    "title": "arXiv:1512.03385v1  [cs.CV]  10 Dec 2015",
+    "page": 3,
+    "bbox": [
+     308.86,
+     254.93,
+     545.12,
+     487.24
+    ],
+    "text": "Our implementation for ImageNet follows the practice\nin [21, 41]. The image is resized with its shorter side ran-\ndomly sampled in [256, 480] for scale augmentation [41].\nA 224×224 crop is randomly sampled from an image or its\nhorizontal ﬂip, with the per-pixel mean subtracted [21]. The\nstandard color augmentation in [21] is used. We adopt batch\nnormalization (BN) [16] right after each convolution and\nbefore activation, following [16]. We initialize the weights\nas in [13] and train all plain/residual nets from scratch. We\nuse SGD with a mini-batch size of 256. The learning rate\nstarts from 0.1 and is divided by 10 when the error plateaus,\nand the models are trained for up to 60 × 104 iterations. We\nuse a weight decay of 0.0001 and a momentum of 0.9. We\ndo not use dropout [14], following the practice in [16].\nIn testing, for comparison studies we adopt the standard\n10-crop testing [21]. F"
+   },
+   {
+    "id": "5e6d8be1bb2c#29",
+    "paper_id": "5e6d8be1bb2c",
+    "title": "arXiv:1512.03385v1  [cs.CV]  10 Dec 2015",
+    "page": 3,
+    "bbox": [
+     308.86,
+     254.93,
+     545.12,
+     487.24
+    ],
+    "text": "or best results, we adopt the fully-\nconvolutional form as in [41, 13], and average the scores\nat multiple scales (images are resized such that the shorter\nside is in {224, 256, 384, 480, 640})."
+   },
+   {
+    "id": "c95febad0c8f#48",
+    "paper_id": "c95febad0c8f",
+    "title": "arXiv:1608.06993v5  [cs.CV]  28 Jan 2018",
+    "page": 5,
+    "bbox": [
+     50.11,
+     91.35,
+     223.37,
+     212.17
+    ],
+    "text": "Model\ntop-1\ntop-5\nDenseNet-121 25.02 / 23.61 7.71 / 6.66\nDenseNet-169 23.80 / 22.08 6.85 / 5.92\nDenseNet-201 22.58 / 21.46 6.34 / 5.54\nDenseNet-264 22.15 / 20.80 6.12 / 5.29\nTable 3: The top-1 and top-5 error rates on the\nImageNet validation set, with single-crop / 10-\ncrop testing."
+   },
+   {
+    "id": "c95febad0c8f#46",
+    "paper_id": "c95febad0c8f",
+    "title": "arXiv:1608.06993v5  [cs.CV]  28 Jan 2018",
+    "page": 4,
+    "bbox": [
+     308.86,
+     408.32,
+     545.12,
+     513.84
+    ],
+    "text": "ImageNet.\nThe ILSVRC 2012 classiﬁcation dataset [2]\nconsists 1.2 million images for training, and 50,000 for val-\nidation, from 1, 000 classes. We adopt the same data aug-\nmentation scheme for training images as in [8, 11, 12], and\napply a single-crop or 10-crop with size 224×224 at test\ntime. Following [11, 12, 13], we report classiﬁcation errors\non the validation set.\n4.2. Training"
+   },
+   {
+    "id": "c95febad0c8f#66",
+    "paper_id": "c95febad0c8f",
+    "title": "arXiv:1608.06993v5  [cs.CV]  28 Jan 2018",
+    "page": 6,
+    "bbox": [
+     50.11,
+     242.21,
+     286.37,
+     516.2
+    ],
+    "text": "We simply replace the ResNet model with the DenseNet-\nBC network, and keep all the experiment settings exactly\nthe same as those used for ResNet.\nWe report the single-crop and 10-crop validation errors\nof DenseNets on ImageNet in Table 3.\nFigure 3 shows\nthe single-crop top-1 validation errors of DenseNets and\nResNets as a function of the number of parameters (left) and\nFLOPs (right). The results presented in the ﬁgure reveal that\nDenseNets perform on par with the state-of-the-art ResNets,\nwhilst requiring signiﬁcantly fewer parameters and compu-\ntation to achieve comparable performance. For example, a\nDenseNet-201 with 20M parameters model yields similar\nvalidation error as a 101-layer ResNet with more than 40M\nparameters. Similar trends can be observed from the right\npanel, which plots the validation error as a function of the\nnumber of FLOPs: a DenseNet that requires as much com-\nputat"
+   },
+   {
+    "id": "c95febad0c8f#34",
+    "paper_id": "c95febad0c8f",
+    "title": "arXiv:1608.06993v5  [cs.CV]  28 Jan 2018",
+    "page": 3,
+    "bbox": [
+     50.11,
+     253.05,
+     545.11,
+     299.4
+    ],
+    "text": "1 × 1\n7 × 7 global average pool\n1000D fully-connected, softmax\nTable 1: DenseNet architectures for ImageNet. The growth rate for all the networks is k = 32. Note that each “conv” layer shown in the\ntable corresponds the sequence BN-ReLU-Conv."
+   }
+  ],
+  "sub_questions": [
+   "What ImageNet top-5 error does ResNet report for its ILSVRC'15 ensemble, and what data split, model composition, and evaluation protocol does it use?",
+   "What ImageNet top-5 errors does DenseNet report for DenseNet-201 with single-crop and 10-crop evaluation, and what data split and model configuration does each result use?",
+   "Do the reported data splits, model setups, and evaluation protocols support a like-for-like head-to-head advantage?"
+  ],
+  "stop_reason": "max_rounds",
+  "rounds": 2
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.cross-paper-qa",
+  "loop": "plan-execute-verify",
+  "reason": "The question compares specific results and evaluation setups across two explicitly identified papers.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 10,
+  "max_steps": 16,
+  "llm_calls": 14,
+  "max_llm_calls": 40,
+  "tokens_est": 42549,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795572325.1571178,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795572344.8912678,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.cross-paper-qa, loop=plan-execute-verify: The question compares specific results and evaluation setups across two explicitly identified papers."
+  },
+  {
+   "ts": 1795572344.8912678,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow cross-paper-qa: 7 step(s)"
+  },
+  {
+   "ts": 1795572344.8912678,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795572371.0179627,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 2 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795572371.0179627,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795572371.0179627,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795572371.0332835,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795572371.0332835,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795572371.0332835,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795572371.0453255,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795572371.0453255,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795572391.9693606,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 5 candidate(s): 2 accepted (0 to import), 5 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795572391.9693606,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795572391.9693606,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795572392.007944,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795572392.007944,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795572392.0344877,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0344877,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0344877,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0344877,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0344877,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0448196,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0448196,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0448196,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572392.0568542,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572416.5901003,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795572416.94723,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 findings",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795572416.94723,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795572416.94723,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795572416.94723,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795572466.6684046,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "10 claim(s) over 14 evidence span(s) (2 unanswered)"
+  },
+  {
+   "ts": 1795572466.6684046,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 10 claim(s)"
+  },
+  {
+   "ts": 1795572499.0802257,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "10 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795572499.0802257,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795572527.044831,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "replan (round 2): The tables support all three error rates and their data splits. The draft cites standard 10-crop testing for ResNet's comparison studies, which leaves the ILSVRC’15 submission protocol unverified. Targeted passages can establish which evaluation details the paper attributes to the submission, document the reported ensemble composition, and provide verbatim support for the DenseNet-201 configuration."
+  },
+  {
+   "ts": 1795572527.044831,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.044831,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Retrieve the full ensemble paragraph and check whether it specifies the other members' depths or how model predictions were combined.",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.044831,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.044831,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.044831,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the evaluation protocol and verify which crop, scale, and score-averaging details the paper explicitly ties to the classification submission.",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.0619452,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.0619452,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.0619452,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Retrieve verbatim page evidence for the model configuration and crop setup shared by the two DenseNet-201 validation results.",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.0619452,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795572527.0619452,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 2: writing grounded answer"
+  },
+  {
+   "ts": 1795572577.4365509,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "10 claim(s) over 25 evidence span(s) (1 unanswered)"
+  },
+  {
+   "ts": 1795572577.4365509,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 10 claim(s)"
+  },
+  {
+   "ts": 1795572612.7554812,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "10 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795572612.7554812,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "reached max rounds (2); stopping"
+  },
+  {
+   "ts": 1795572612.7554812,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=max_rounds, 10 claim(s), 8 citation(s)"
+  }
+ ]
+}

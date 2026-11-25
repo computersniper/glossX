@@ -1,0 +1,213 @@
+{
+ "id": "6a3d6ce3b64946d698174c451efbf0c2",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhen all three pre-training tasks were mixed at random, what selection probability was assigned to each?\n\nPapers:\n- paper-2004.01853-G50-25-clean.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "9afb28bfe89d"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795561540.6734707,
+ "finished_at": 1795561615.2307436,
+ "plan": {
+  "sub_questions": [
+   "What selection probability did the paper assign to each of the three pre-training tasks in the random mixture?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhen all three pre-training tasks were mixed at random, what selection probability was assigned to each?\n\nPapers:\n- paper-2004.01853-G50-25-clean.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "all three pre-training tasks mixed at random selection probability",
+     "paper_ids": [
+      "9afb28bfe89d"
+     ],
+     "k": 6
+    },
+    "purpose": "Find the passage that states the probability for each task and capture its verbatim wording and 1-based page for citation.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   }
+  ]
+ },
+ "result": {
+  "answer": "每项 1/3",
+  "claims": [
+   {
+    "text": "随机混合三项预训练任务时，每项任务的选取概率均为 1/3。",
+    "span_ids": [
+     "9afb28bfe89d#4"
+    ],
+    "verdict": "partial",
+    "confidence": 0.0,
+    "note": "verifier disabled (ablation)"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "9afb28bfe89d#4",
+    "paper_id": "9afb28bfe89d",
+    "title": "STEP: Sequence-to-Sequence Transformer Pre-training for",
+    "page": 1,
+    "bbox": [
+     50.0,
+     221.62,
+     539.24,
+     352.42
+    ],
+    "text": "Among all three pre-training tasks, SR works slightly better than the other two tasks (i.e., NSG and\nMDG). We also tried to randomly use all the three tasks during training with 1/3 probability each\n(indicated as ALL). Interesting, we observed that, in general, All outperforms all three tasks when\nemploying unlabeled documents of training splits of CNNDM or NYT, which might be due to limited\nnumber of unlabeled documents of the training splits. After adding more data (i.e., GIAG-CM) to\npre-training, SR consistently achieves highest ROUGE-2 on both CNNDM and NYT. We conclude that\nSR is the most effective task for pre-training since sentence reordering task requires comprehensively\nunderstanding a document in a wide coverage, going beyond individual words and sentences, which is\nhighly close to the essense of abstractive document summarization."
+   }
+  ],
+  "sub_questions": [
+   "What selection probability did the paper assign to each of the three pre-training tasks in the random mixture?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The user asks for the reported probabilities in a specific paper without proposing a value to verify.",
+  "confidence": 0.93,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 2,
+  "max_steps": 16,
+  "llm_calls": 4,
+  "max_llm_calls": 40,
+  "tokens_est": 8305,
+  "max_tokens_est": 400000
+ },
+ "ablate": [
+  "verify"
+ ],
+ "trace": [
+  {
+   "ts": 1795561540.6886487,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795561559.3961976,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The user asks for the reported probabilities in a specific paper without proposing a value to verify."
+  },
+  {
+   "ts": 1795561559.3961976,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795561559.3961976,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795561559.4103987,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "8 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795561559.4103987,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795561577.7512803,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "1 sub-question(s), 1 step(s)"
+  },
+  {
+   "ts": 1795561577.7512803,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795561577.7512803,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the passage that states the probability for each task and capture its verbatim wording and 1-based page for citation.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795561577.7512803,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "5 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795561577.7512803,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795561599.7684054,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "1 claim(s) over 8 evidence span(s)"
+  },
+  {
+   "ts": 1795561599.7684054,
+   "phase": "verify",
+   "status": "info",
+   "detail": "verifier disabled (ablation); 1 claim(s) kept unchecked"
+  },
+  {
+   "ts": 1795561599.7684054,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795561615.2307436,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "stop: The draft answers the only sub-question. Page 1 of paper-2004.01853-G50-25-clean.pdf directly supports the answer with the phrase \"with 1/3 probability each\"."
+  },
+  {
+   "ts": 1795561615.2307436,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 1 claim(s), 1 citation(s)"
+  }
+ ]
+}

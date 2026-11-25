@@ -1,0 +1,503 @@
+{
+ "id": "ed73b7192e0a49359e82c804757c1281",
+ "goal": "Decide whether the papers in this directory support the claim. Set the JSON verdict field to SUPPORTED, REFUTED or NOT ENOUGH EVIDENCE; keep the answer concise.\n\nThe SnapCaptions dataset provides obfuscated pretrained visual descriptors as its available visual data. In the GTD captioning experiments, one of the ten test reference captions is supplied to the evaluated model alongside the image, with the remaining nine used only to compute comparison metrics.\n\nPapers:\n- paper-1802.07862.pdf\n- paper-1912.08960.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For reviews, tutoring and reproduction, answer may contain the requested full response. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "16ada0840b39",
+  "838d6b6a325f"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795556780.6723588,
+ "finished_at": 1795556894.141514,
+ "plan": {
+  "sub_questions": [
+   "What visual data does SnapCaptions make available, and how are any pretrained image descriptors obfuscated?",
+   "What inputs do the evaluated GTD captioning models receive at test time?",
+   "How many test reference captions are there, and which are used as model inputs or for metric computation?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "1802.07862 SnapCaptions obfuscated pretrained visual descriptors",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "1912.08960 Going Beneath the Surface GTD ten reference captions test evaluation",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 4
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "evidence[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "1802.07862 SnapCaptions obfuscated pretrained visual descriptors",
+     "paper_ids": [
+      "16ada0840b39",
+      "838d6b6a325f"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "evidence[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "1912.08960 Going Beneath the Surface GTD ten reference captions test evaluation",
+     "paper_ids": [
+      "16ada0840b39",
+      "838d6b6a325f"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "16ada0840b39",
+     "question": "Evidence for or against this claim: Decide whether the papers in this directory support the claim. Set the JSON verdict field to SUPPORTED, REFUTED or NOT ENOUGH EVIDENCE; keep the answer concise.\n\nThe SnapCaptions dataset provides obfuscated pretrained visual descriptors as its available visual data. In the GTD captioning experiments, one of the ten test reference captions is supplied to the evaluated model alongside the image, with the remaining nine used only to compute comparison metrics.\n\nPapers:\n- paper-1802.07862.pdf\n- paper-1912.08960.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For reviews, tutoring and reproduction, answer may contain the requested full response. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[1]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "838d6b6a325f",
+     "question": "Evidence for or against this claim: Decide whether the papers in this directory support the claim. Set the JSON verdict field to SUPPORTED, REFUTED or NOT ENOUGH EVIDENCE; keep the answer concise.\n\nThe SnapCaptions dataset provides obfuscated pretrained visual descriptors as its available visual data. In the GTD captioning experiments, one of the ten test reference captions is supplied to the evaluated model alongside the image, with the remaining nine used only to compute comparison metrics.\n\nPapers:\n- paper-1802.07862.pdf\n- paper-1912.08960.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For reviews, tutoring and reproduction, answer may contain the requested full response. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "evidence",
+     "read"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "The goal is a claim to check. Start with exactly one line 'Verdict: SUPPORTED', 'Verdict: REFUTED', 'Verdict: MIXED' or 'Verdict: NOT ENOUGH EVIDENCE'. Then list the evidence for and the evidence against, each point cited. Use NOT ENOUGH EVIDENCE whenever the passages do not address the claim; never decide from outside knowledge."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   }
+  ]
+ },
+ "result": {
+  "answer": "Verdict: REFUTED",
+  "claims": [
+   {
+    "text": "SnapCaptions 提供的视觉数据是从预训练 InceptionNet 提取并经混淆的视觉描述特征。",
+    "span_ids": [
+     "16ada0840b39#4"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "证据明确说明，提供的视觉描述特征提取自预训练的 InceptionNet，并经过混淆处理。"
+   },
+   {
+    "text": "SnapCaptions 不提供原始图像。",
+    "span_ids": [
+     "16ada0840b39#4"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "证据明确说明数据集不包含原始图像。"
+   },
+   {
+    "text": "GTD 评测模型在测试时只接收图像。",
+    "span_ids": [
+     "838d6b6a325f#4"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "证据明确说明，被评测模型在测试时只能获取测试图像。"
+   },
+   {
+    "text": "GTD 为每个测试样本抽取十条参考描述，用于将所提指标与 BLEU 和 SPICE 比较。",
+    "span_ids": [
+     "838d6b6a325f#4"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "证据明确说明，每个测试样本抽取十条参考描述，用于将所提指标与 BLEU 和 SPICE 比较。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "16ada0840b39#4",
+    "paper_id": "16ada0840b39",
+    "title": "Multimodal Named Entity Recognition for Short Social Media Posts",
+    "page": 1,
+    "bbox": [
+     50.0,
+     176.62,
+     547.61,
+     382.42
+    ],
+    "text": "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs\nwhere named entities in captions are manually labeled by expert human annotators (entity types: PER,\nLOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and\ncrowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public\ncrowd-sourced stories are “New York Story” or “Thanksgiving Story”, which comprise snaps that are\naggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017,\nand do not contain raw images or other associated information (only textual captions and obfuscated\nvisual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset\ninto train (70%), validation (15%), and test sets (15%). The captions data have average length of 30.7\ncharacte"
+   },
+   {
+    "id": "838d6b6a325f#4",
+    "paper_id": "838d6b6a325f",
+    "title": "Going Beneath the Surface: Evaluating Image Captioning for Grammaticality, Truthfulness and Diversity",
+    "page": 1,
+    "bbox": [
+     50.0,
+     124.62,
+     539.25,
+     240.42
+    ],
+    "text": "Each dataset variant consists of around 200k training instances and 4,096 validation instances, plus\n4,096 test instances. Each training instance consists of an image and a reference caption. At test time,\nonly the test images are available to the evaluated models. Underlying world models are kept from the\nmodels and are used for later GTD evaluation. For each test instance, we sample ten reference\ncaptions of the same distribution as the training captions to enable the comparison of our proposed\nmetrics to BLEU and SPICE. We fine-tune our model hyperparameters based on the performance on\nthe validation set. All reported results are measured on the test split with the parameters yielding the\nbest validation performance."
+   }
+  ],
+  "sub_questions": [
+   "What visual data does SnapCaptions make available, and how are any pretrained image descriptors obfuscated?",
+   "What inputs do the evaluated GTD captioning models receive at test time?",
+   "How many test reference captions are there, and which are used as model inputs or for metric computation?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.claim-verification",
+  "loop": "reflexion",
+  "reason": "The request asks whether a specific claim about the dataset and evaluation protocol is supported by the papers in the referenced directory.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 6,
+  "max_steps": 16,
+  "llm_calls": 11,
+  "max_llm_calls": 40,
+  "tokens_est": 14147,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795556780.7044768,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795556795.3324425,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.claim-verification, loop=reflexion: The request asks whether a specific claim about the dataset and evaluation protocol is supported by the papers in the referenced directory."
+  },
+  {
+   "ts": 1795556795.3324425,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow claim-verification: 7 step(s)"
+  },
+  {
+   "ts": 1795556795.3360028,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795556812.335246,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 2 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795556812.335246,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795556812.335246,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795556812.3474185,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "0 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795556812.3494246,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795556812.3494246,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795556812.357332,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795556812.357332,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795556828.5467243,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 5 candidate(s): 2 accepted (0 to import), 5 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795556828.5589616,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795556828.5589616,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795556828.5680013,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795556828.5680013,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795556828.5680013,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795556828.5680013,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795556828.5700085,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795556828.5700085,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795556828.5772681,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795556828.5772681,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795556845.196797,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "1 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795556847.1439927,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 findings",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795556847.1439927,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795556847.1439927,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795556847.1439927,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795556876.3310778,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "4 claim(s) over 10 evidence span(s) (1 unanswered)"
+  },
+  {
+   "ts": 1795556876.3310778,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 4 claim(s)"
+  },
+  {
+   "ts": 1795556894.141514,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "4 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795556894.141514,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "coverage 1.00 >= 0.9; stopping"
+  },
+  {
+   "ts": 1795556894.141514,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 4 claim(s), 2 citation(s)"
+  }
+ ]
+}
