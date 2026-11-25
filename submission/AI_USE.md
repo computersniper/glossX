@@ -7,6 +7,7 @@
 | Claude Code (claude.ai projects and local CLI) | Anthropic Claude (Opus / Sonnet families) | Writing and refactoring backend, frontend, desktop and mobile code; unit tests; evaluation harness (`eval/`); reliability scenarios; README and report drafts; debugging CI |
 | Codex CLI | OpenAI GPT models (`gpt-5.6-sol`, `gpt-6.1-sol`, `gpt-6.2-sol`) | Code changes and reviews in team members' branches; also the *system under test* and the Codex baseline in the evaluation |
 | DeepSeek API | `deepseek-flash` | Base model in the DeepSeek / DSH pilot (system under test, not authoring) |
+| LLM judges (evaluation only) | Claude Opus 5.5; `gpt-6.2-sol`; Gemini 4 Neon | Scoring, not authoring: meaning of QA answers (Claude Opus 5.5), citation support and CrossPaper rubric (`gpt-6.2-sol`; Gemini 4 Neon for the `deepseek-flash` group and the ablation CrossPaper cells), with fixed prompts in `eval/` |
 
 All reported numbers come from running the code. The team reviewed the AI-written code and text, checked
 results against the saved outputs, and is responsible for every claim. Model calls made *by GlossX itself*
@@ -17,8 +18,7 @@ the shared Claude project, in time order, copied verbatim (Chinese originals kep
 not included, as allowed by the guideline. No credentials or personal data appear in them.
 
 Missing records (declared): prompts given in local Claude Code / Codex CLI sessions on members' own
-computers, and the prompts other members used for PRs #10, #11 and #12, are not in this file. Members:
-add yours under "Other members" before submission, or state that they are unavailable.
+computers, and the prompts other members used for their pull requests, are not in this file.
 
 ## Cai Jiechao — Claude project "glossX"
 
@@ -68,8 +68,28 @@ add yours under "Other members" before submission, or state that they are unavai
 - 我有搭档 提交的pr的一些结果 / 还有这是我们之前的proposal
 - 不是重写 是之前的只是一个proposal 但是现在要最终的
 
+### 2026-11-24 – 11-25 · unified evaluation, scoring and report
+- 什么意思我没明白 我要他们怎么做呢
+- (decision) 改评分器,所有agent同规则
+- 合并，然后最新的结果如何 呢 我和他们另外两个正在跑的 有什么要指示的
+- 更新到pdf中 也评论
+- 这怎么dsh全方面比glossX厉害呢 / 他提交的时候就是说glossX厉害吗 / 你把这个给他的pr回复下
+- 你和他说可以改还有优化glossX / 同时学习一些dsh的架构 优化glossX 你研究一下然后告诉他
+- 他优化了一下 你看看 / (decision) 合并,并通知大家用 v1.1
+- kenn1CC 又有提交了 你看看 / 可以的，同时更新论文 / 怎么没有加上glossX的
+- 这个旧版对比这两个的 结果如何我看看 / 那所以glossX对比其他的 好在哪里
+- 诶他传上来的 没有glossX配上gpt-6.2的吗 / 没事v1.0和1.1都是同一个算
+- 我直接照着中文翻译成英文可以吗 / 能不能评测改成 中英文都支持 / 你写个新脚本那样 然后我要实验agent做 我有api
+- rosey0126 又有最新的提交了 你看看 / 那如果不安零分算 还能高多少，把这部分加到论文上，然后你和我说说这三个pr是什么
+- 效果看下来我们的glossX如何，如果效果好就合并 效果不好就不合并 / (decision) 先不合并
+- 当前中文的问题还在吗 / 那你给他们评论一下 要他们改好 / 不用要他们重跑 / 是哪些有问题 我和他们说翻译成英文 / 就是会影响评分的 我去改 / 接下来你把这个 才是要和他们评论的任务 重新回复
+- 他在做了 其他的呢 / 用原题面重跑 scifact-507 这一道题 这题有什么问题 就按照平均分吧 / 那现在还缺什么
+- deepseek不是rosey0126负责的吗 / 你自己算 或者开个子thread算 / 这是谁在做的 和他们说了吗 / 你交给实验agent做
+- 还有你看看 awslawms 好像提交了 / 你看看最新的 实验agent 还有另外几个搭档也都有更新
+- 直接当作gpt6.2-sol，因为gemini4比6.2厉害的 (declined by Claude: the report names the judge actually used) / 那就按照第一个吧 / 1 先不做 2 是他 3 可以
+
 ## Other members
 
-- Cai Zhuorui: _add prompts or state unavailable_
-- Sun Zhiwei: _add prompts or state unavailable_
-- Zhang Guanyi: _add prompts or state unavailable_
+- Cai Zhuorui: not included in this file (see Missing records above).
+- Sun Zhiwei: not included in this file (see Missing records above).
+- Zhang Guanyi: not included in this file (see Missing records above).

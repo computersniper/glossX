@@ -23,7 +23,7 @@ printf 'Group 35 GlossX\ncommit %s\nbranch %s\nbuilt %s\n' "$commit" "$(git rev-
   > "$tmp/GlossX/submission/VERSION.txt"
 # refuse to ship anything that looks like a secret
 if grep -rIlE '(sk-[A-Za-z0-9]{20,}|ANTHROPIC_API_KEY=.+|OPENAI_API_KEY=.+|BEGIN (RSA|OPENSSH) PRIVATE KEY)' "$tmp/GlossX" \
-     --exclude-dir=node_modules | grep -v -e 'tests/' -e '\.md$' ; then
+     --exclude-dir=node_modules | grep -v -e 'tests/' -e '\.md$' -e 'scripts/make_submission.sh$' ; then
   echo "possible credential found above; aborting" >&2; rm -rf "$tmp"; exit 1
 fi
 out="$PWD/dist/Group35_GlossX_submission.zip"
