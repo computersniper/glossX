@@ -1,0 +1,38 @@
+{
+  "answer": "SQuAD 2.0 开发集单模型：BERT-Large 的 EM 为 78.7%、F1 为 81.9%；RoBERTa 的 EM 为 86.5%、F1 为 89.4%。RoBERTa 分别高 7.8 和 7.5 个百分点。仅凭这些分数无法认定提升源于移除 NSP。",
+  "explanation": "本地文件读取不可用，页码和引文均按 arXiv 上指定版本的 PDF 核对。差值以 BERT 原论文表 3 和 RoBERTa 原论文表 6 的开发集成绩计算。RoBERTa 表 6 转引的 BERT-Large 成绩为 79.0% EM 和 81.8% F1，与 BERT 原论文表 3 的数值不同。[BERT 表 3](https://arxiv.org/pdf/1810.04805v2#page=7)；[RoBERTa 表 6](https://arxiv.org/pdf/1907.11692v1#page=9)\n\nRoBERTa 同时改变了预训练时长、批量大小和数据量，因此两篇论文的分数差无法单独估计移除 NSP 的效果。[RoBERTa 第 1 节](https://arxiv.org/pdf/1907.11692v1#page=1)",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "BERT 原论文表 3 报告，单模型 BERT-Large 在 SQuAD 2.0 开发集上的 EM 为 78.7%，F1 为 81.9%。",
+      "paper": "1810.04805v2.pdf",
+      "page": 7,
+      "quote": "BERTLARGE (Single) 78.7 81.9 80.0 83.1"
+    },
+    {
+      "claim": "RoBERTa 原论文表 6 报告，单模型 RoBERTa 在 SQuAD 2.0 开发集上的 EM 为 86.5%，F1 为 89.4%。",
+      "paper": "1907.11692v1.pdf",
+      "page": 9,
+      "quote": "RoBERTa 88.9 94.6 86.5 89.4"
+    },
+    {
+      "claim": "RoBERTa 表 6 所列的 BERT-Large 开发集成绩为 79.0% EM 和 81.8% F1。",
+      "paper": "1907.11692v1.pdf",
+      "page": 9,
+      "quote": "BERTLARGE 84.1 90.9 79.0 81.8"
+    },
+    {
+      "claim": "RoBERTa 的预训练还采用了更长的训练时间、更大的批量和更多的数据。",
+      "paper": "1907.11692v1.pdf",
+      "page": 1,
+      "quote": "training the model longer, with bigger batches, over more data"
+    },
+    {
+      "claim": "RoBERTa 的预训练配置移除了 NSP 损失。",
+      "paper": "1907.11692v1.pdf",
+      "page": 6,
+      "quote": "FULL-SENTENCES without NSP loss"
+    }
+  ],
+  "confidence": 0.99
+}

@@ -1,0 +1,661 @@
+{
+ "id": "5254ef6352ce4bb1bf5efa9b12a703b4",
+ "goal": "Answer the question using only the papers in this directory.\n\nCompare the final pretraining recipes of BERT and RoBERTa. Which one uses next sentence prediction? When is the masking pattern chosen in the original BERT implementation versus RoBERTa? Name the language-model objective that both retain.\n\nPapers:\n- 1810.04805v2.pdf\n- 1907.11692v1.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "1226daeed298",
+  "3f528aecb908"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795599656.2551591,
+ "finished_at": 1795599934.1854873,
+ "plan": {
+  "sub_questions": [
+   "Does each model's final pretraining recipe include next sentence prediction?",
+   "When is the masking pattern chosen in the original BERT implementation, and when is it chosen in RoBERTa?",
+   "Which language-model objective do both recipes retain?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "BERT RoBERTa next sentence prediction training objective",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "RoBERTa static dynamic masking BERT data preprocessing",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[2]",
+    "capability": "library.search",
+    "args": {
+     "query": "BERT RoBERTa masked language modeling MLM",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 5
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "1226daeed298",
+     "question": "Answer the question using only the papers in this directory.\n\nCompare the final pretraining recipes of BERT and RoBERTa. Which one uses next sentence prediction? When is the masking pattern chosen in the original BERT implementation versus RoBERTa? Name the language-model objective that both retain.\n\nPapers:\n- 1810.04805v2.pdf\n- 1907.11692v1.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[1]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "3f528aecb908",
+     "question": "Answer the question using only the papers in this directory.\n\nCompare the final pretraining recipes of BERT and RoBERTa. Which one uses next sentence prediction? When is the masking pattern chosen in the original BERT implementation versus RoBERTa? Name the language-model objective that both retain.\n\nPapers:\n- 1810.04805v2.pdf\n- 1907.11692v1.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "passages[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Does each model's final pretraining recipe include next sentence prediction?",
+     "paper_ids": [
+      "1226daeed298",
+      "3f528aecb908"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "When is the masking pattern chosen in the original BERT implementation, and when is it chosen in RoBERTa?",
+     "paper_ids": [
+      "1226daeed298",
+      "3f528aecb908"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "passages[2]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Which language-model objective do both recipes retain?",
+     "paper_ids": [
+      "1226daeed298",
+      "3f528aecb908"
+     ],
+     "k": 4
+    },
+    "purpose": "workflow step passages",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "passages"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "read",
+     "passages"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "Answer the question directly in the first sentence. Then compare what each paper says, naming the paper for every point, and state where the papers agree, disagree or report numbers that are not comparable. If one hop of the question is not answered by the evidence, say which."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   },
+   {
+    "id": "r1",
+    "capability": "paper.search_spans",
+    "args": {
+     "paper_ids": [
+      "1226daeed298"
+     ],
+     "query": "Section 3.1 Pre-training BERT Task #1 Masked LM Task #2 Next Sentence Prediction jointly pre-train",
+     "k": 3
+    },
+    "purpose": "Find BERT’s direct description of NSP and MLM as pretraining objectives.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r2",
+    "capability": "paper.search_spans",
+    "args": {
+     "paper_ids": [
+      "3f528aecb908"
+     ],
+     "query": "RoBERTa abstract removing the next sentence prediction objective dynamically changing the masking pattern applied to the training data",
+     "k": 3
+    },
+    "purpose": "Find a quotation confirming that the final RoBERTa recipe removes NSP and adopts dynamic masking.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   },
+   {
+    "id": "r3",
+    "capability": "paper.search_spans",
+    "args": {
+     "paper_ids": [
+      "3f528aecb908"
+     ],
+     "query": "RoBERTa masked language model objective MLM final pretraining recipe Section 5 masked language model pretraining",
+     "k": 4
+    },
+    "purpose": "Find a quotation tying masked language modeling to RoBERTa’s final pretraining recipe.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 2
+   }
+  ]
+ },
+ "result": {
+  "answer": "只有 BERT 使用下一句预测（NSP）。原版 BERT 在数据预处理时选定掩码，RoBERTa 在每次将序列送入模型时生成掩码。两者都保留掩码语言建模（MLM）目标。",
+  "claims": [],
+  "rejected_claims": [],
+  "citations": [],
+  "sub_questions": [
+   "Does each model's final pretraining recipe include next sentence prediction?",
+   "When is the masking pattern chosen in the original BERT implementation, and when is it chosen in RoBERTa?",
+   "Which language-model objective do both recipes retain?"
+  ],
+  "stop_reason": "max_rounds",
+  "rounds": 2
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.cross-paper-qa",
+  "loop": "plan-execute-verify",
+  "reason": "The request compares specific pretraining choices across the two papers identified in the directory.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 11,
+  "max_steps": 16,
+  "llm_calls": 15,
+  "max_llm_calls": 40,
+  "tokens_est": 32574,
+  "max_tokens_est": 400000
+ },
+ "ablate": [
+  "verify"
+ ],
+ "trace": [
+  {
+   "ts": 1795599656.2929976,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795599678.5080326,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.cross-paper-qa, loop=plan-execute-verify: The request compares specific pretraining choices across the two papers identified in the directory."
+  },
+  {
+   "ts": 1795599678.5080326,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow cross-paper-qa: 7 step(s)"
+  },
+  {
+   "ts": 1795599678.5090287,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795599711.346879,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 3 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795599711.347881,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.347881,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.3668783,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.3678794,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.3678794,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.385731,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.3867328,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.3867328,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.4071584,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 papers",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795599711.4071584,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795599740.9486742,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 8 candidate(s): 2 accepted (0 to import), 8 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795599740.9496727,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795599740.9496727,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795599741.0019991,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795599741.0019991,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795599741.042153,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.042153,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.054781,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.0557797,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.0557797,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.0686681,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.0696654,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.0696654,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step passages",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599741.0816464,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "passages[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599779.6929102,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "1 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795599805.8125324,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 findings",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795599805.8125324,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795599805.8125324,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795599805.8125324,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795599863.4280531,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "6 claim(s) over 12 evidence span(s)"
+  },
+  {
+   "ts": 1795599863.4280531,
+   "phase": "verify",
+   "status": "info",
+   "detail": "verifier disabled (ablation); 6 claim(s) kept unchecked"
+  },
+  {
+   "ts": 1795599863.4280531,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795599896.720662,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "replan (round 2): The draft addresses all three sub-questions. The visible excerpts support both masking timings and BERT’s use of MLM. Direct quotations are still needed for BERT’s inclusion of NSP and for the final RoBERTa recipe’s removal of NSP, adoption of dynamic masking, and retention of MLM."
+  },
+  {
+   "ts": 1795599896.7216604,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7216604,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find BERT’s direct description of NSP and MLM as pretraining objectives.",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.726656,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "r1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.726656,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7276585,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find a quotation confirming that the final RoBERTa recipe removes NSP and adopts dynamic masking.",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7306561,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 spans",
+   "step_id": "r2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7306561,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7306561,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find a quotation tying masked language modeling to RoBERTa’s final pretraining recipe.",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7336557,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "4 spans",
+   "step_id": "r3",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795599896.7346573,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 2: writing grounded answer"
+  },
+  {
+   "ts": 1795599934.1854873,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "0 claim(s) over 18 evidence span(s)"
+  },
+  {
+   "ts": 1795599934.1854873,
+   "phase": "verify",
+   "status": "info",
+   "detail": "verifier disabled (ablation); 0 claim(s) kept unchecked"
+  },
+  {
+   "ts": 1795599934.1854873,
+   "phase": "reflect",
+   "status": "info",
+   "detail": "reached max rounds (2); stopping"
+  },
+  {
+   "ts": 1795599934.1854873,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=max_rounds, 0 claim(s), 0 citation(s)"
+  }
+ ]
+}

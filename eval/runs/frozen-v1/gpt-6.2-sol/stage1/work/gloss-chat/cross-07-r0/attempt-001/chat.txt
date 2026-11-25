@@ -1,0 +1,32 @@
+{
+  "answer": "ResNet 恒等块将输入与残差逐元素相加。DenseNet 每层沿通道拼接块输入与块内此前所有层的输出。因此，ResNet 的相加保持通道数，DenseNet 的拼接使后续层的输入通道数逐层增长。",
+  "explanation": "ResNet 第 3.2 节式（1）要求恒等捷径与残差分支形状相同，因此相加后的通道数与任一分支相同。DenseNet 第 3 节式（2）将 $x_0,\\ldots,x_{\\ell-1}$ 拼接为第 $\\ell$ 层的输入。若块输入有 $k_0$ 个通道且每层新增 $k$ 个通道，则第 $\\ell$ 层的输入有 $k_0+k(\\ell-1)$ 个通道。当前环境无法读取本地文件，页码与引文均核自同版本的 arXiv PDF。[ResNet 原文](https://arxiv.org/pdf/1512.03385v1#page=3) [DenseNet 原文](https://arxiv.org/pdf/1608.06993v5#page=3)",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "ResNet 恒等块用逐元素加法合并捷径与残差分支。",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The operation F + x is performed by a shortcut connection and element-wise addition."
+    },
+    {
+      "claim": "ResNet 恒等块的两支维度相同，相加后的通道数不变。",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The dimensions of x and F must be equal in Eqn.(1)."
+    },
+    {
+      "claim": "DenseNet 第 $\\ell$ 层拼接块输入和此前各层的输出。",
+      "paper": "1608.06993v5.pdf",
+      "page": 3,
+      "quote": "where [x₀, x₁, . . . , xℓ−₁] refers to the concatenation of the feature-maps produced in layers 0, . . . , ℓ−1."
+    },
+    {
+      "claim": "DenseNet 每层新增 $k$ 个通道时，后续层的输入通道数逐层增长。",
+      "paper": "1608.06993v5.pdf",
+      "page": 3,
+      "quote": "k₀ + k × (ℓ−1) input feature-maps"
+    }
+  ],
+  "confidence": 0.99
+}
