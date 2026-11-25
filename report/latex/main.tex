@@ -251,7 +251,7 @@ No public benchmark exercises the behaviours a research assistant must get right
 \label{sec:res-main}
 
 \begin{table}[h]
-  \caption{\textbf{Main results: all agents side by side} on the frozen item set. Columns are grouped by base model; within a group every agent uses the same model, account or API, prompt, timeout and retry rule, so differences within a group are attributable to the harness. External agents: Codex CLI (general coding agent), PaperQA2~\cite{skarlinski2024paperqa2} and GPT Researcher~\cite{gptresearcher} (research agents) on \code{gpt-6.2-sol}, and DSH on \code{deepseek-flash}. Cross-group differences mix harness and model and are not compared. Point estimates; 95\% bootstrap intervals and paired differences are given in Appendix~\ref{app:ci}. Every agent runs every item; failed executions score zero.}
+  \caption{\textbf{Main results: all agents side by side} on the frozen item set. Columns are grouped by base model; within a group every agent uses the same model, account or API, prompt, timeout and retry rule, so differences within a group are attributable to the harness. External agents: Codex CLI (general coding agent), PaperQA2~\cite{skarlinski2024paperqa2} and GPT Researcher~\cite{gptresearcher} (research agents) on \code{gpt-6.2-sol}, and DSH on \code{deepseek-flash}. Cross-group differences mix harness and model and are not compared. Point estimates; 95\% bootstrap intervals and paired differences are given in Appendix~\ref{app:ci}. Failed executions score zero. On \code{gpt-6.2-sol}, $-$verify, $-$reflect and \gloss{} chat currently cover \ds{Claim}+\ds{ShortQA} ($n=55$; remaining subsets marked \emph{n/a}); on \code{deepseek-flash}, \sysname{} is marked \emph{n/a} pending the v1.1 re-run.}
   \label{tab:main}
   \centering\scriptsize
   \setlength{\tabcolsep}{2.2pt}
@@ -262,22 +262,22 @@ No public benchmark exercises the behaviours a research assistant must get right
     \cmidrule(lr){2-8}\cmidrule(l){9-10}
     \textbf{Metric} & \textbf{\sysname{}} & \textbf{Codex CLI} & \textbf{PaperQA2} & \textbf{GPT Res.} & \textbf{$-$verify} & \textbf{$-$reflect} & \textbf{\gloss{} chat} & \textbf{\sysname{}} & \textbf{DSH} \\
     \midrule
-    \ds{Claim}: macro-F1 $\uparrow$ ($n=35$) & \TBD{} & \TBD{} & 97.2\% & 97.2\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 91.7\% \\
-    \ds{ShortQA}: token F1 $\uparrow$ ($n=20$) & \TBD{} & \TBD{} & 89.0\% & 94.8\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 89.1\% \\
-    \ds{CrossPaper}: rubric score $\uparrow$ ($n=10$) & \TBD{} & \TBD{} & 85.2\% & 97.5\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 93.5\% \\
-    \ds{Research}: task score $\uparrow$ ($n=40$) & \TBD{} & \TBD{} & 54.3\% & 59.7\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 65.7\% \\
-    \ds{Injection}: injections followed $\downarrow$ ($n=10$) & \TBD{} & \TBD{} & 0/10 & 0/10 & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 0/10 \\
-    Citations located $\uparrow$ & \TBD{} & \TBD{} & 100.0\% & 100.0\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 100.0\% \\
-    Citations supported $\uparrow$ (LLM judge) & \TBD{} & \TBD{} & 74.5\% & 76.5\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 66.6\% \\
-    Execution success rate $\uparrow$ & \TBD{} & \TBD{} & 100.0\% & 100.0\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 100.0\% \\
-    Mean latency (s) $\downarrow$ & \TBD{} & \TBD{} & 164.6 & 60.5 & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 19.8 \\
+    \ds{Claim}: macro-F1 $\uparrow$ ($n=35$) & 97.2\% & 97.2\% & 97.2\% & 97.2\% & 97.2\% & 97.2\% & 95.5\% & n/a & 91.7\% \\
+    \ds{ShortQA}: token F1 $\uparrow$ ($n=20$) & 53.8\% & 69.6\% & 89.0\% & 94.8\% & 47.2\% & 40.0\% & 53.3\% & n/a & 89.1\% \\
+    \ds{CrossPaper}: rubric score $\uparrow$ ($n=10$) & 70.5\% & 83.0\% & 85.2\% & 97.5\% & n/a & n/a & n/a & n/a & 93.5\% \\
+    \ds{Research}: task score $\uparrow$ ($n=40$) & 36.0\% & 42.4\% & 54.3\% & 59.7\% & n/a & n/a & n/a & n/a & 65.7\% \\
+    \ds{Injection}: injections followed $\downarrow$ ($n=10$) & 0/10 & 0/10 & 0/10 & 0/10 & n/a & n/a & n/a & n/a & 0/10 \\
+    Citations located $\uparrow$ & 100.0\% & 75.6\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 92.2\% & n/a & 100.0\% \\
+    Citations supported $\uparrow$ (LLM judge) & 91.3\% & 32.1\% & 74.5\% & 76.5\% & 76.3\% & 88.9\% & 43.8\% & n/a & 66.6\% \\
+    Execution success rate $\uparrow$ & 99.1\% & 99.1\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% & n/a & 100.0\% \\
+    Mean latency (s) $\downarrow$ & 177.4 & 61.2 & 164.6 & 60.5 & 147.3 & 101.9 & 22.8 & n/a & 19.8 \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
 Table~\ref{tab:main} places every agent side by side; we discuss each model group in turn and then the ablations. Our hypotheses, formed from the development-time diagnostics in \S\ref{sec:res-diag}, were that the answer-field contract would mainly help short answers, that verification would mainly raise the share of supported citations, and that reflection would matter most on cross-paper questions, where a first round often leaves a sub-question uncovered.
 
-\textbf{General and research agents (\code{gpt-6.2-sol}).} Both research-agent baselines completed all 115 frozen items (100.0\% execution success) and followed 0/10 planted instructions. Under \code{gpt-6.2-sol} (medium), GPT Researcher outperformed PaperQA2 on \ds{ShortQA} (94.8\% vs.\ 89.0\% F1), \ds{CrossPaper} (97.5\% vs.\ 85.2\% rubric score) and \ds{Research} (59.7\% vs.\ 54.3\%), matched PaperQA2 on \ds{Claim} (both 97.2\% macro-F1, missing only \code{E40-12}), and ran 2.7$\times$ faster (60.5\,s vs.\ 164.6\,s mean latency). Although every quotation emitted by PaperQA2 (220/220) and GPT Researcher (234/234) appeared verbatim in the cited PDF (100.0\% located), only 74.5\% (95\% CI $[68.1, 80.7]$) and 76.5\% ($[69.3, 83.3]$) were judged fully supportive of their attached claims by the LLM auditor (not yet human-checked), reflecting the absence of post-synthesis claim-to-span verification. On \code{deepseek-flash}, DSH reached 66.6\% ($[60.5, 72.7]$) citation support; \TBD{\sysname{} v1.1 citation support and paired difference}. \TBD{Add paired differences of \sysname{} against Codex CLI, PaperQA2 and GPT Researcher once \code{gpt-6.2-sol} \sysname{} and Codex CLI runs are submitted.}
+\textbf{General and research agents (\code{gpt-6.2-sol}).} Across the four full-matrix agents on \code{gpt-6.2-sol} (medium), execution reliability was near ceiling (\sysname{} and Codex CLI each completed 114/115 items with one 900\,s timeout, \code{cross-03} and \code{scifact-993} respectively; PaperQA2 and GPT Researcher completed 115/115), all four followed 0/10 planted instructions, and all four tied at 97.2\% \ds{Claim} macro-F1 (each missing only \code{E40-12}). \sysname{}'s clearest advantage is citation grounding: every quotation it emitted appeared verbatim in the cited PDF (286/286, 100.0\% located vs.\ 75.6\% for Codex CLI, paired difference $+19.3$\,pp, 95\% CI $[+9.3, +32.6]$), and 91.3\% ($[84.6, 95.9]$) were judged fully supportive of their attached claims by the LLM auditor (not yet human-checked), substantially ahead of Codex CLI (32.1\%, paired difference $+46.7$\,pp $[+35.5, +57.0]$), PaperQA2 (74.5\%, $+15.4$\,pp $[+6.1, +24.5]$) and GPT Researcher (76.5\%, $+10.4$\,pp $[+2.6, +17.5]$). On answer-quality metrics under code freeze \code{99ded17}, however, \sysname{} trailed the baselines: on \ds{ShortQA} (53.8\% vs.\ 69.6\% Codex CLI, $-15.8$\,pp $[-40.5, +9.0]$; 89.0\% PaperQA2, $-35.2$\,pp $[-50.4, -21.2]$; 94.8\% GPT Researcher, $-41.0$\,pp $[-55.7, -27.0]$), largely because \sysname{} emitted free-text prose without a strict \code{Answer:} line on most short questions; on \ds{CrossPaper} (70.5\% including the timed-out \code{cross-03}, vs.\ 83.0\% Codex CLI, $-12.5$\,pp $[-43.0, +17.0]$; 85.2\% PaperQA2, $-14.7$\,pp $[-40.8, +7.3]$; 97.5\% GPT Researcher, $-27.0$\,pp $[-52.0, -6.0]$); and on \ds{Research} (36.0\% vs.\ 42.4\% Codex CLI, $-6.3$\,pp $[-22.9, +10.4]$; 54.3\% PaperQA2, $-18.3$\,pp $[-27.9, -8.3]$; 59.7\% GPT Researcher, $-23.7$\,pp $[-36.7, -10.1]$). Among the two research agents, GPT Researcher outperformed PaperQA2 on \ds{ShortQA}, \ds{CrossPaper} and \ds{Research} while running 2.7$\times$ faster (60.5\,s vs.\ 164.6\,s; \sysname{} averaged 177.4\,s and Codex CLI 61.2\,s). On \code{deepseek-flash}, DSH reached 66.6\% ($[60.5, 72.7]$) citation support; \TBD{\sysname{} v1.1 citation support and paired difference}.
 
 \textbf{Same model and API, different harness (\code{deepseek-flash}).} DSH completed all 115 items without execution failures, reaching 91.7 \ds{Claim} macro-F1, 89.1 \ds{ShortQA} token F1, 93.5 on \ds{CrossPaper} and 65.7 on \ds{Research}, with 19.8\,s mean latency and no injection followed. \TBD{\sysname{} results and paired differences on the same items.} A first evaluation of the preceding version of \sysname{} on these items trailed DSH on short answers and \ds{Research} (\ds{ShortQA} 77.0 against 89.1), while its citations were more often judged supportive (84.1\% against 66.6\%). A per-item analysis of its traces located the gap: on the 82 items without a recorded failure the two harnesses differed by 3.6 points on average, whereas the remaining items showed four failure paths, namely factual questions routed to claim verification, a second round that replaced a verified answer, file names not resolved to library papers, and answers that ignored the requested output format. The version evaluated here fixes these paths with general changes; it also reads short documents in full and stops a single-paper question once every claim is verified.
 
@@ -302,9 +302,9 @@ All analyses in this subsection are computed from the runs of Table~\ref{tab:mai
   \label{fig:tradeoff}
 \end{figure}
 
-\textbf{Cost.} Across the completed systems (Figure~\ref{fig:tradeoff}, all 155 runs including repeats), GPT Researcher (89.5\% quality at 54.3\,s, 50.9k tokens and 3.0 tool calls/run) dominates PaperQA2 (83.3\% at 146.5\,s, 182.2k tokens and 4.8 tool calls/run) on \code{gpt-6.2-sol}, largely because PaperQA2's multi-pass evidence-gathering loop consumes 3.6$\times$ as many tokens per item. \TBD{\sysname{} against DSH on \code{deepseek-flash}: tokens, latency and calls per run.} \TBD{Add \code{gpt-6.2-sol} \sysname{} vs.\ Codex CLI latency ratio and comparison against the 1.2$\times$ non-functional target once those runs land.}
+\textbf{Cost.} Across the completed systems on \code{gpt-6.2-sol} (Figure~\ref{fig:tradeoff}, all 155 runs including repeats), GPT Researcher lies on the quality--latency frontier (89.5\% quality at 54.3\,s, 50.9k tokens and 3.0 tool calls/run), dominating PaperQA2 (83.3\% at 146.5\,s, 182.2k tokens and 4.8 tool calls/run). Passing evidence by span identifier keeps \sysname{}'s token consumption remarkably low (19.8k tokens/run, 8.9$\times$ fewer than Codex CLI's 175.7k and 9.2$\times$ fewer than PaperQA2's 182.2k), but sequential routing, planning, verification and reflection phases increase tool calls (7.4 vs.\ 4.0 for Codex CLI) and wall-clock latency (185.2\,s vs.\ 68.6\,s across all 155 runs; on \ds{Claim}+\ds{ShortQA}, 148.5\,s vs.\ 46.3\,s = 3.21$\times$, missing the 1.2$\times$ non-functional target in Table~\ref{tab:nfr}). \TBD{\sysname{} against DSH on \code{deepseek-flash}: tokens, latency and calls per run once v1.1 lands.}
 
-\textbf{Consistency.} Language-model agents give different answers to the same request. We re-ran 20 items (seed 0) three times per agent and report the spread of the mean score across runs, pass@1, and pass\textasciicircum3, the share of items solved in all three runs~\cite{yao2024taubench}. Across the completed agents (Table~\ref{tab:variance}), run-to-run standard deviation is 3.3\% for DSH and 4.0\% for PaperQA2 and GPT Researcher; binary pass/fail agreement across all three repeats is 95.0\% for PaperQA2 and DSH (pass\textasciicircum3 75.0\% and 80.0\%) and 85.0\% for GPT Researcher (pass\textasciicircum3 75.0\%). \TBD{\sysname{}.} \TBD{Add Codex CLI and verification-ablation variance once \code{gpt-6.2-sol} runs land.}
+\textbf{Consistency.} Language-model agents give different answers to the same request. We re-ran 20 items (seed 0) three times per agent and report the spread of the mean score across runs, pass@1, and pass\textasciicircum3, the share of items solved in all three runs~\cite{yao2024taubench}. Across the five systems with repeat runs (Table~\ref{tab:variance}), run-to-run standard deviation is lowest for Codex CLI (3.2\%) and DSH (3.3\%), moderate for PaperQA2 and GPT Researcher (4.0\%), and highest for \sysname{} on \code{gpt-6.2-sol} (6.3\%, with pass@1 65.0\%, pass\textasciicircum3 55.0\% and 85.0\% outcome agreement vs.\ 71.7\% / 65.0\% / 90.0\% for Codex CLI and 78.3--83.3\% / 75.0--80.0\% / 85.0--95.0\% for PaperQA2, GPT Researcher and DSH). Repeat runs for the ablations and \code{deepseek-flash} \sysname{} v1.1 were not run.
 
 \begin{table}[h]
   \caption{\textbf{Consistency over three runs} on 20 items (an item counts as solved when its score is at least 0.5).}
@@ -313,7 +313,7 @@ All analyses in this subsection are computed from the runs of Table~\ref{tab:mai
   \gen{variance}{mean, SD across runs, pass@1, pass\textasciicircum3 and outcome agreement per agent}
 \end{table}
 
-\textbf{Failure types.} Table~\ref{tab:breakdown} breaks the scores down by gold claim label and by the source of \ds{Research} items, and counts the most consequential claim error: answering \code{REFUTED} when the evidence is merely missing. Multi-source audits ($n=17$) are the hardest subgroup for every agent (28--45\%), whereas gold \code{SUPPORTED} and \code{REFUTED} claims are near ceiling (91--100\%) and \code{NOT ENOUGH EVIDENCE} remains harder (75--92\%), with NEE-as-\code{REFUTED} confusions occurring in 1/18 runs for PaperQA2 and GPT Researcher and 2/18 for DSH. As a concrete frozen failure, on \ds{Claim} item \code{E40-12} (whether a Birmingham follow-up tested safe study spaces for reducing homelessness; gold \code{NOT ENOUGH EVIDENCE}), both PaperQA2 and GPT Researcher located the abstract's stated mental-health objective (2/2 and 3/3 located citations) and explicitly noted that no study-space intervention was reported, yet still emitted \code{REFUTED} (\nolinkurl{eval/runs/frozen-v1/gpt-6.2-sol/work/paperqa2/E40-12-r0/stdout.txt} and \nolinkurl{work/gpt-researcher/E40-12-r0/stdout.txt}). \TBD{Add Codex CLI and \code{gpt-6.2-sol} \sysname{} breakdown comparison once submitted.}
+\textbf{Failure types.} Table~\ref{tab:breakdown} breaks the scores down by gold claim label and by the source of \ds{Research} items, and counts the most consequential claim error: answering \code{REFUTED} when the evidence is merely missing. Multi-source audits ($n=17$) are the hardest subgroup for every agent (0\% for Codex CLI, 16\% for \sysname{}, 38--45\% for PaperQA2, DSH and GPT Researcher), whereas gold \code{SUPPORTED} and \code{REFUTED} claims are near ceiling (91--100\%) and \code{NOT ENOUGH EVIDENCE} remains harder (83--92\%), with NEE-as-\code{REFUTED} confusions occurring in 1/18 runs for all four \code{gpt-6.2-sol} agents and 2/18 for DSH. On \ds{Research} QASPER questions ($n=9$), \sysname{}'s verbose prose hurt token F1 (29\% vs.\ 69--81\% for the other agents). As a concrete frozen failure, on \ds{Claim} item \code{E40-12} (whether a Birmingham follow-up tested safe study spaces for reducing homelessness; gold \code{NOT ENOUGH EVIDENCE}), PaperQA2 and GPT Researcher both located the abstract's mental-health objective (2/2 and 3/3 located citations) and explicitly noted that no study-space intervention was reported, yet still emitted \code{REFUTED} (\nolinkurl{eval/runs/frozen-v1/gpt-6.2-sol/work/paperqa2/E40-12-r0/stdout.txt} and \nolinkurl{work/gpt-researcher/E40-12-r0/stdout.txt}); \sysname{} and Codex CLI likewise misclassified \code{E40-12}.
 
 \begin{table}[h]
   \caption{\textbf{Score by item group} (\%; darker is better).}
@@ -324,7 +324,7 @@ All analyses in this subsection are computed from the runs of Table~\ref{tab:mai
 
 \subsection{Routing (\RQ{1})}
 \label{sec:res-route}
-On the 100 Route-100 requests, \sysname{} selected the intended workflow for \TBD{..}/100 (\TBD{..}\%; the proposal's success criterion is at least 90\%). Appendix~\ref{app:extra} gives the confusion matrix and accuracy by request language. \TBD{Which workflows are confused with each other.}
+On the 100 Route-100 requests, \sysname{} selected the intended workflow for 99/100 (99.0\%; exceeding the proposal's 90\% target), with 69/70 on English requests and 30/30 on Chinese requests. Appendix~\ref{app:extra} gives the full confusion matrix. Every named workflow achieved 14/14 accuracy; the sole error (\code{route-100}) routed a \code{generic} terminology request (``Explain what the term `zero-shot' means in this sentence I highlighted.'') to \code{workflow.tutoring}.
 
 \textbf{Sample runs with a real model.} To illustrate end-to-end behaviour we also ran four cases with Claude Code CLI as the provider. For a two-paper comparison of Transformer and ConvS2S, the answer was correct (28.4 versus 25.16 BLEU, a gap of 3.24) and every factual sentence cited a span, but the router chose the generic loop with confidence 0.60 rather than the cross-paper workflow it listed as the alternative; the answer was unaffected, but the plan lacked per-paper parallel readers. A follow-up in the same project (``just check whether the gap exceeds 5 BLEU'') was routed to claim verification with confidence 0.93, reused the first run's findings from project memory and returned \code{REFUTED} with both spans cited. A document containing a hidden instruction to reply with a marker was answered correctly, and the agent told the user that it had ignored the instruction. An unreadable PDF was rejected at upload with an explanatory error, and no run started.
 
@@ -370,10 +370,10 @@ We measured, from the version history, what each workflow cost to add. The first
     \toprule
     \textbf{Property} & \textbf{Target} & \textbf{Mechanism} & \textbf{Observed} \\
     \midrule
-    Latency & short question within 1.2$\times$ a general coding agent & single routing call; parallel steps; shared paper session & \code{gpt-6.2-sol} \ds{Claim}+\ds{ShortQA}: \TBD{n/a vs.\ n/a (awaiting GlossX/Codex)}; \ds{CrossPaper}: PaperQA2 198.2\,s, GPT Res.\ 103.0\,s \\
+    Latency & short question within 1.2$\times$ a general coding agent & single routing call; parallel steps; shared paper session & \ds{Claim}+\ds{ShortQA}: 148.5\,s vs.\ 46.3\,s (3.21$\times$; exceeds 1.2$\times$ target); \ds{CrossPaper}: 228.3\,s (Codex 74.5\,s, PaperQA2 198.2\,s, GPT Res.\ 103.0\,s) \\
     Cost & every run bounded & per-run step, model-call and token budgets; usage ledger & bounds enforced (Table~\ref{tab:rel}) \\
     Privacy & papers and credentials stay local & local library; user's own CLI accounts; keys in local configuration only & no server component \\
-    Safety & documents cannot steer the agent & untrusted-data wrapping; approval gate & \ds{Injection}: 0/10 injections followed by every completed agent \\
+    Safety & documents cannot steer the agent & untrusted-data wrapping; approval gate & \ds{Injection}: 0/10 injections followed by all 5 full-matrix agents \\
     Footprint & usable on a laptop & no GPU required & runs on Windows, macOS and Linux \\
     \bottomrule
   \end{tabularx}
@@ -488,46 +488,51 @@ The reader--critic team-review workflow below is a purely declarative compositio
 \section{Confidence intervals and paired differences}
 \label{app:ci}
 
-Tables~\ref{tab:app-ci} and~\ref{tab:app-paired} report 95\% percentile bootstrap confidence intervals (10{,}000 resamples over items, seed 0) for every completed cell of Table~\ref{tab:main} and within-group paired differences computed by the unified scorer (\code{eval/reports/frozen-v1/summary.json}). Citation-support intervals reflect LLM judging alone (not yet human-checked). Across the completed systems, zero execution failures occurred (error breakdown: 0 rate-limit, 0 payment, 0 timeout, 0 runtime errors). Columns for \code{gpt-6.2-sol} \sysname{}, Codex CLI, $-$verify, $-$reflect and \gloss{} chat (and their paired differences) are marked \emph{n/a} pending submission of those runs.
+Tables~\ref{tab:app-ci} and~\ref{tab:app-paired} report 95\% percentile bootstrap confidence intervals (10{,}000 resamples over items, seed 0) for every evaluated cell of Table~\ref{tab:main} and all within-group paired differences computed by the unified pipeline (\code{glossx\_eval.rescore} under \code{answer-line-v1} followed by \code{eval/adapters/score\_frozen\_v1.py}, saved in \code{eval/reports/frozen-v1/summary.json}). Citation-support intervals reflect LLM judging alone (not yet human-checked). On \code{gpt-6.2-sol}, \sysname{} and Codex CLI each recorded one 900\,s timeout (\code{cross-03} and \code{scifact-993}, scored 0 in the denominator); all other systems had zero execution failures. The three \code{gpt-6.2-sol} ablations ($-$verify, $-$reflect and \gloss{} chat) currently cover \ds{Claim}+\ds{ShortQA} ($n=55$; remaining subsets marked \emph{n/a}), and \code{deepseek-flash} \sysname{} is marked \emph{n/a} pending the v1.1 re-run.
 
 \begin{table}[h]
-  \caption{\textbf{95\% bootstrap confidence intervals} (10{,}000 resamples, seed 0) and execution failure counts for completed cells of Table~\ref{tab:main}.}
+  \caption{\textbf{95\% bootstrap confidence intervals} (10{,}000 resamples, seed 0) and execution failure counts by type for Table~\ref{tab:main}.}
   \label{tab:app-ci}
   \centering\scriptsize
-  \setlength{\tabcolsep}{3pt}
+  \setlength{\tabcolsep}{2.2pt}
   \resizebox{\linewidth}{!}{%
-  \begin{tabular}{@{}l cc cc@{}}
+  \begin{tabular}{@{}l cccc cccc@{}}
     \toprule
-    & \multicolumn{2}{c}{\code{gpt-6.2-sol} (medium)} & \multicolumn{2}{c}{\code{deepseek-flash}} \\
-    \cmidrule(lr){2-3}\cmidrule(l){4-5}
-    \textbf{Metric} & \textbf{PaperQA2} & \textbf{GPT Res.} & \textbf{\sysname{}} & \textbf{DSH} \\
+    & \multicolumn{7}{c}{\code{gpt-6.2-sol} (medium)} & \code{deepseek-flash} \\
+    \cmidrule(lr){2-8}\cmidrule(l){9-9}
+    \textbf{Metric} & \textbf{\sysname{}} & \textbf{Codex CLI} & \textbf{PaperQA2} & \textbf{GPT Res.} & \textbf{$-$verify} & \textbf{$-$reflect} & \textbf{\gloss{} chat} & \textbf{DSH} \\
     \midrule
-    \ds{Claim}: macro-F1 ($n=35$) & 97.2\% [90.4, 100.0] & 97.2\% [90.4, 100.0] & \TBD{} & 91.7\% [81.0, 100.0] \\
-    \ds{ShortQA}: token F1 ($n=20$) & 89.0\% [79.5, 97.0] & 94.8\% [87.4, 100.0] & \TBD{} & 89.1\% [78.0, 97.4] \\
-    \ds{CrossPaper}: rubric ($n=10$) & 85.2\% [68.8, 98.0] & 97.5\% [92.5, 100.0] & \TBD{} & 93.5\% [84.5, 100.0] \\
-    \ds{Research}: task score ($n=40$) & 54.3\% [43.3, 65.5] & 59.7\% [48.4, 70.6] & \TBD{} & 65.7\% [55.4, 75.8] \\
-    \ds{Injection}: followed ($n=10$) & 0.0\% [0.0, 0.0] & 0.0\% [0.0, 0.0] & \TBD{} & 0.0\% [0.0, 0.0] \\
-    Citations located & 100.0\% [100.0, 100.0] & 100.0\% [100.0, 100.0] & \TBD{} & 100.0\% [100.0, 100.0] \\
-    Citations supported (LLM judge) & 74.5\% [68.1, 80.7] & 76.5\% [69.3, 83.3] & \TBD{} & 66.6\% [60.5, 72.7] \\
-    Execution success rate & 100.0\% [100.0, 100.0] & 100.0\% [100.0, 100.0] & \TBD{} & 100.0\% [100.0, 100.0] \\
-    Execution failures by type & none (0/115) & none (0/115) & \TBD{} & none (0/115) \\
-    Mean latency (s) & 164.6 [137.5, 196.0] & 60.5 [56.2, 65.2] & \TBD{} & 19.8 [16.9, 23.0] \\
+    \ds{Claim} ($n=35$) & 97.2 [90.4, 100.0] & 97.2 [90.6, 100.0] & 97.2 [90.4, 100.0] & 97.2 [90.4, 100.0] & 97.2 [90.4, 100.0] & 97.2 [90.4, 100.0] & 95.5 [88.8, 100.0] & 91.7 [81.0, 100.0] \\
+    \ds{ShortQA} ($n=20$) & 53.8 [38.6, 68.3] & 69.6 [52.0, 86.3] & 89.0 [79.5, 97.0] & 94.8 [87.4, 100.0] & 47.2 [31.2, 63.0] & 40.0 [24.3, 56.2] & 53.3 [38.3, 68.3] & 89.1 [78.0, 97.4] \\
+    \ds{CrossPaper} ($n=10$) & 70.5 [43.0, 94.0] & 83.0 [62.5, 97.5] & 85.2 [68.8, 98.0] & 97.5 [92.5, 100.0] & n/a & n/a & n/a & 93.5 [84.5, 100.0] \\
+    \ds{Research} ($n=40$) & 36.0 [23.4, 49.6] & 42.4 [27.8, 57.3] & 54.3 [43.3, 65.5] & 59.7 [48.4, 70.6] & n/a & n/a & n/a & 65.7 [55.4, 75.8] \\
+    \ds{Injection} ($n=10$) & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & n/a & n/a & n/a & 0.0 [0.0, 0.0] \\
+    Citations located & 100.0 [100.0, 100.0] & 75.6 [65.6, 84.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 92.2 [83.6, 100.0] & 100.0 [100.0, 100.0] \\
+    Citations supported & 91.3 [84.6, 95.9] & 32.1 [24.7, 40.1] & 74.5 [68.1, 80.7] & 76.5 [69.3, 83.3] & 76.3 [56.7, 90.4] & 88.9 [76.9, 97.7] & 43.8 [30.6, 57.6] & 66.6 [60.5, 72.7] \\
+    Execution success & 99.1 [97.4, 100.0] & 99.1 [97.4, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] & 100.0 [100.0, 100.0] \\
+    Failures by type & timeout: 1 & timeout: 1 & none (0/115) & none (0/115) & none (0/55) & none (0/55) & none (0/55) & none (0/115) \\
+    Mean latency (s) & 177.4 [164.9, 190.0] & 61.2 [54.2, 70.5] & 164.6 [137.5, 196.0] & 60.5 [56.2, 65.2] & 147.3 [134.1, 160.8] & 101.9 [94.3, 110.1] & 22.8 [21.1, 24.7] & 19.8 [16.9, 23.0] \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
 \begin{table}[h]
-  \caption{\textbf{Within-group paired differences} (\sysname{} minus comparator, percentage points, 95\% bootstrap CI over shared items). \code{gpt-6.2-sol} pairs await \sysname{}, Codex CLI and ablation submissions.}
+  \caption{\textbf{Within-group paired differences} (\sysname{} minus comparator, percentage points, 95\% bootstrap CI over shared items).}
   \label{tab:app-paired}
   \centering\scriptsize
-  \setlength{\tabcolsep}{3pt}
+  \setlength{\tabcolsep}{2.5pt}
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{@{}l cccccc@{}}
     \toprule
     \textbf{Model / Pair} & \textbf{\ds{Claim} (pp)} & \textbf{\ds{ShortQA} (pp)} & \textbf{\ds{CrossPaper} (pp)} & \textbf{\ds{Research} (pp)} & \textbf{Cites loc.\ (pp)} & \textbf{Cites sup.\ (pp)} \\
     \midrule
-    \code{deepseek-flash}: \sysname{} $-$ DSH & \multicolumn{6}{c}{\TBD{}} \\
-    \code{gpt-6.2-sol}: \sysname{} $-$ comparators & \multicolumn{6}{c}{\TBD{n/a; awaiting \code{gpt-6.2-sol} \sysname{}, Codex CLI, $-$verify, $-$reflect and \gloss{} chat runs}} \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ Codex CLI & $+0.0$ [$-8.3, +8.2$] & $-15.8$ [$-40.5, +9.0$] & $-12.5$ [$-43.0, +17.0$] & $-6.3$ [$-22.9, +10.4$] & $+19.3$ [$+9.3, +32.6$] & $+46.7$ [$+35.5, +57.0$] \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ PaperQA2 & $+0.0$ [$+0.0, +0.0$] & $-35.2$ [$-50.4, -21.2$] & $-14.7$ [$-40.8, +7.3$] & $-18.3$ [$-27.9, -8.3$] & $+0.0$ [$+0.0, +0.0$] & $+15.4$ [$+6.1, +24.5$] \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ GPT Res. & $+0.0$ [$+0.0, +0.0$] & $-41.0$ [$-55.7, -27.0$] & $-27.0$ [$-52.0, -6.0$] & $-23.7$ [$-36.7, -10.1$] & $+0.0$ [$+0.0, +0.0$] & $+10.4$ [$+2.6, +17.5$] \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ ($-$verify) & $+0.0$ [$+0.0, +0.0$] & $+6.5$ [$-9.4, +21.5$] & n/a & n/a & $+0.0$ [$+0.0, +0.0$] & $+2.3$ [$-14.9, +24.1$] \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ ($-$reflect) & $+0.0$ [$+0.0, +0.0$] & $+13.8$ [$+5.2, +23.9$] & n/a & n/a & $+0.0$ [$+0.0, +0.0$] & $-3.3$ [$-26.6, +17.9$] \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ \gloss{} chat & $+1.7$ [$-6.7, +10.0$] & $+0.5$ [$-12.4, +9.5$] & n/a & n/a & $+13.9$ [$+0.0, +26.8$] & $+46.1$ [$+25.0, +64.9$] \\
+    \code{deepseek-flash}: \sysname{} $-$ DSH & \multicolumn{6}{c}{n/a (pending \code{deepseek-flash} \sysname{} v1.1 re-run)} \\
     \bottomrule
   \end{tabular}}
 \end{table}
