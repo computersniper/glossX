@@ -14,7 +14,7 @@ This file is the course-specific README. The general product README is [`README.
 | Entry point | `npm start` (desktop/web app) — backend `backend/app/main.py` (FastAPI) |
 | Sample inputs | [`examples/`](examples/) — ordinary task, changed request, two failure cases |
 | Evaluation scripts | [`eval/`](eval/README.md) |
-| Evaluation results and traces | `eval/reports/` |
+| Evaluation results and traces | `eval/runs/frozen-v1/` (per-run results `results-*.jsonl` and traces), scored summaries in `eval/reports/frozen-v1*/`, protocol in [`eval/UNIFIED_PROTOCOL.md`](eval/UNIFIED_PROTOCOL.md) |
 | Submitted version | the git commit printed in `submission/VERSION.txt` |
 
 ## 1. Requirements
@@ -30,8 +30,8 @@ This file is the course-specific README. The general product README is [`README.
 ## 2. Set up and run
 
 ```bash
-git clone https://github.com/computersniper/glossX.git && cd glossX
-git checkout glossX-dev          # or the commit in submission/VERSION.txt
+# from the submission ZIP: unzip Group35_GlossX_submission.zip && cd GlossX
+# or from GitHub:   git clone https://github.com/computersniper/glossX.git && cd glossX && git checkout glossX-dev
 npm run setup                    # creates backend/.venv, installs Python + frontend deps, builds the UI
 npm start                        # opens http://localhost:8010
 ```
@@ -82,9 +82,21 @@ python -m glossx_eval.run TASKS.jsonl --systems glossx,codex --execute ...      
 Evaluation runs are **dry by default** and only call models with `--execute`. Full commands, data
 preparation and the LLM-judge / human-audit procedure are in [`eval/README.md`](eval/README.md).
 
-**Results in the report** come from: `eval/reports/glossx-vs-codex-55.md` (PR #12), the 50-task
-regression in PR #11, the DeepSeek pilot in `docs/deepseek-evaluation-followup.md` (PR #10), and
-`eval/reports/reliability/` (this repository).
+**Results in the report** come from the frozen evaluation (`eval/data/frozen-v1/`, 115 items + Route-100;
+code freeze v1.1). The saved runs can be re-scored without calling any agent:
+
+```bash
+cd eval
+python -m glossx_eval.rescore runs/frozen-v1/*/results-*.jsonl runs/frozen-v1/*/*/results-*.jsonl --tasks data/frozen-v1/frozen-v1.jsonl
+python -B adapters/score_frozen_v1.py --runs-dir runs/frozen-v1 --out-dir reports/frozen-v1      # metrics, bootstrap CIs, paired differences
+python -m glossx_eval.answer_judge runs/frozen-v1/*/results-*.jsonl --tasks data/frozen-v1/frozen-v1.jsonl --execute   # meaning judge; cached verdicts, calls a judge only for new answers
+python -m glossx_eval.analysis runs/frozen-v1/*/results-*.jsonl runs/frozen-v1/*/*/results-*.jsonl --items data/frozen-v1 --route data/route100.jsonl --out ../report/latex/generated
+```
+
+LLM-judge verdicts are cached next to the results (`answer-judge-cache.jsonl`, `judge_cache.json`), so these
+commands reproduce the report's numbers offline. Judge keys, when needed, are read from `JUDGE_API_KEY` /
+`JUDGE_BASE_URL` environment variables only. Fault-injection results: `eval/reports/reliability/`.
+Development-time diagnostics cited in the report's appendix are summarised in `docs/`.
 
 ## 5. Mocked or unavailable parts (disclosure)
 
