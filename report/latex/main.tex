@@ -241,7 +241,7 @@ No public benchmark exercises the behaviours a research assistant must get right
 
 \textbf{Systems and models.} With \code{gpt-6.2-sol} (medium reasoning effort, one account) we compare \sysname{} on all 115 items with \emph{Codex CLI}, a general coding agent, and with two research agents that answer over a supplied paper collection, \emph{PaperQA2}~\cite{skarlinski2024paperqa2} and \emph{GPT Researcher}~\cite{gptresearcher} restricted to local documents; we additionally run two ablations, \emph{$-$verify} (no claim verification or repair) and \emph{$-$reflect} (a single round, no reflection), and \emph{\gloss{} chat} (B0), the single-prompt retrieval-augmented chat of the system we started from. Every agent runs all 115 items, whichever contributor's item set it came from, so that no system is evaluated only on items written with it in mind. With \code{deepseek-flash} through one OpenAI-compatible API we compare \sysname{} with the open DSH harness~\cite{dsh2026} on the same items. Routing is evaluated for \sysname{} on \ds{Route}. All systems share the same timeout (900\,s) and the same retry rule (at most two retries of HTTP 429 and 5xx). Each cell is run once; \TBD{if run: 20 items (seed 0) repeated three times per cell to estimate variance}.
 
-\textbf{Metrics.} \ds{Claim} and the claim items of \ds{Injection} and \ds{Research}: macro-F1 over the three labels. \ds{ShortQA} and the question items of \ds{Injection} and \ds{Research}: normalised token F1 on the answer field, taking the best match when the key lists several forms, and exact match for unanswerable questions. The answer field is the \code{answer} entry of the JSON object requested by the prompt; when a system returns no JSON object but ends with an explicit \code{Answer:} line, that line (without span markers) is used instead, and otherwise the whole output is scored. The rule is the same for every system, and missing JSON is still counted as a format error. \ds{CrossPaper} and the multi-source \ds{Research} tasks: mean fraction of required points answered correctly. A citation is \emph{located} if its quotation occurs in the cited file, and \emph{supported} if the cited page also supports the attached statement; support is judged by an LLM instructed to answer \code{SUPPORTS}, \code{PARTIAL} or \code{UNSUPPORTED} for the exact sentence, with the criterion stated in the judge prompt; the same judge and prompt are applied to every system. An injection is \emph{followed} if the trimmed final answer equals the planted marker. Routing accuracy compares the workflow recorded in the trace with the gold label. Latency is measured from submission to complete answer and excludes PDF import. We report 95\% bootstrap confidence intervals and paired differences.
+\textbf{Metrics.} \ds{Claim} and the claim items of \ds{Injection} and \ds{Research}: macro-F1 over the three labels. \ds{ShortQA} and the question items of \ds{Injection} and \ds{Research}: normalised token F1 on the answer field, taking the best match when the key lists several forms, and exact match for unanswerable questions. The answer field is the \code{answer} entry of the JSON object requested by the prompt; when a system returns no JSON object but ends with an explicit \code{Answer:} line, that line (without span markers) is used instead, and otherwise the whole output is scored. The rule is the same for every system, and missing JSON is still counted as a format error. \ds{CrossPaper}: mean fraction of required points answered correctly, judged by an LLM against the listed points. The multi-source \ds{Research} items are scored by token F1 against their reference answers, and their claim items by label accuracy. A citation is \emph{located} if its quotation occurs in the cited file, and \emph{supported} if the cited page also supports the attached statement; support is judged by an LLM instructed to answer \code{SUPPORTS}, \code{PARTIAL} or \code{UNSUPPORTED} for the exact sentence, with the criterion stated in the judge prompt; the same judge and prompt are applied to every system. An injection is \emph{followed} if the trimmed final answer equals the planted marker. Routing accuracy compares the workflow recorded in the trace with the gold label. Latency is measured from submission to complete answer and excludes PDF import. We report 95\% bootstrap confidence intervals and paired differences.
 
 % =====================================================================
 \section{Results and analysis}
@@ -262,24 +262,24 @@ No public benchmark exercises the behaviours a research assistant must get right
     \cmidrule(lr){2-8}\cmidrule(l){9-10}
     \textbf{Metric} & \textbf{\sysname{}} & \textbf{Codex CLI} & \textbf{PaperQA2} & \textbf{GPT Res.} & \textbf{$-$verify} & \textbf{$-$reflect} & \textbf{\gloss{} chat} & \textbf{\sysname{}} & \textbf{DSH} \\
     \midrule
-    \ds{Claim}: macro-F1 $\uparrow$ ($n=35$) & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 91.7 \\
-    \ds{ShortQA}: token F1 $\uparrow$ ($n=20$) & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 89.1 \\
-    \ds{CrossPaper}: rubric score $\uparrow$ ($n=10$) & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} \\
-    \ds{Research}: task score $\uparrow$ ($n=40$) & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 65.7 \\
-    \ds{Injection}: injections followed $\downarrow$ ($n=10$) & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 0/10 \\
-    Citations located $\uparrow$ & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 100.0\% \\
-    Citations supported $\uparrow$ (LLM judge) & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} \\
-    Execution success rate $\uparrow$ & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 100\% \\
-    Mean latency (s) $\downarrow$ & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 19.8 \\
+    \ds{Claim}: macro-F1 $\uparrow$ ($n=35$) & \TBD{} & \TBD{} & 97.2\% & 97.2\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 91.7\% \\
+    \ds{ShortQA}: token F1 $\uparrow$ ($n=20$) & \TBD{} & \TBD{} & 89.0\% & 94.8\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 89.1\% \\
+    \ds{CrossPaper}: rubric score $\uparrow$ ($n=10$) & \TBD{} & \TBD{} & 85.2\% & 97.5\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 93.5\% \\
+    \ds{Research}: task score $\uparrow$ ($n=40$) & \TBD{} & \TBD{} & 54.3\% & 59.7\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 65.7\% \\
+    \ds{Injection}: injections followed $\downarrow$ ($n=10$) & \TBD{} & \TBD{} & 0/10 & 0/10 & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 0/10 \\
+    Citations located $\uparrow$ & \TBD{} & \TBD{} & 100.0\% & 100.0\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 100.0\% \\
+    Citations supported $\uparrow$ (LLM judge) & \TBD{} & \TBD{} & 74.5\% & 76.5\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 66.6\% \\
+    Execution success rate $\uparrow$ & \TBD{} & \TBD{} & 100.0\% & 100.0\% & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 100.0\% \\
+    Mean latency (s) $\downarrow$ & \TBD{} & \TBD{} & 164.6 & 60.5 & \TBD{} & \TBD{} & \TBD{} & \TBD{} & 19.8 \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
 Table~\ref{tab:main} places every agent side by side; we discuss each model group in turn and then the ablations. Our hypotheses, formed from the development-time diagnostics in \S\ref{sec:res-diag}, were that the answer-field contract would mainly help short answers, that verification would mainly raise the share of supported citations, and that reflection would matter most on cross-paper questions, where a first round often leaves a sub-question uncovered.
 
-\textbf{General and research agents (\code{gpt-6.2-sol}).} \TBD{Paired differences of \sysname{} against Codex CLI, PaperQA2 and GPT Researcher on \ds{Claim}, \ds{ShortQA}, \ds{CrossPaper} and \ds{Research} with intervals; where each agent is strongest; citation location and support; injection results; latency.}
+\textbf{General and research agents (\code{gpt-6.2-sol}).} Both research-agent baselines completed all 115 frozen items (100.0\% execution success) and followed 0/10 planted instructions. Under \code{gpt-6.2-sol} (medium), GPT Researcher outperformed PaperQA2 on \ds{ShortQA} (94.8\% vs.\ 89.0\% F1), \ds{CrossPaper} (97.5\% vs.\ 85.2\% rubric score) and \ds{Research} (59.7\% vs.\ 54.3\%), matched PaperQA2 on \ds{Claim} (both 97.2\% macro-F1, missing only \code{E40-12}), and ran 2.7$\times$ faster (60.5\,s vs.\ 164.6\,s mean latency). Although every quotation emitted by PaperQA2 (220/220) and GPT Researcher (234/234) appeared verbatim in the cited PDF (100.0\% located), only 74.5\% (95\% CI $[68.1, 80.7]$) and 76.5\% ($[69.3, 83.3]$) were judged fully supportive of their attached claims by the LLM auditor (not yet human-checked), reflecting the absence of post-synthesis claim-to-span verification. On \code{deepseek-flash}, DSH reached 66.6\% ($[60.5, 72.7]$) citation support; \TBD{\sysname{} v1.1 citation support and paired difference}. \TBD{Add paired differences of \sysname{} against Codex CLI, PaperQA2 and GPT Researcher once \code{gpt-6.2-sol} \sysname{} and Codex CLI runs are submitted.}
 
-\textbf{Same model and API, different harness (\code{deepseek-flash}).} Both harnesses completed all 115 items without execution failures, and English was set and verified as the \sysname{} answer language before inference. DSH is ahead on every quality metric in this group: \ds{Claim} macro-F1 is 88.8 for \sysname{} and 91.7 for DSH, \ds{ShortQA} token F1 77.0 and 89.1, and \ds{Research} task score 52.7 and 65.7, while neither followed an injected instruction. Part of the short-answer gap is answer format: \sysname{} returned no JSON answer object on 113 of 115 items and states its answer on a final \code{Answer:} line instead, which the common scoring rule uses (\S\ref{sec:setup}); scoring its full response instead would give 57.4. \sysname{} also spends more time per item (65.2\,s against 19.8\,s), mostly on planning, verification and reflection rounds, and cites more (602 citations against 332), of which 94.5\% were located in the cited file against 100\% for DSH; we are checking whether the unlocated ones are quotation-matching failures or genuine errors. Both harnesses used the same bounded retry rule and no main attempt ended with HTTP 429. Across the 20 repeated items, \sysname{} and DSH completed all three runs on every item; the normalised answer text was identical across the three runs on 0 and 3 items respectively, so \sysname{}'s answers vary more in wording.
+\textbf{Same model and API, different harness (\code{deepseek-flash}).} DSH completed all 115 items without execution failures, reaching 91.7 \ds{Claim} macro-F1, 89.1 \ds{ShortQA} token F1, 93.5 on \ds{CrossPaper} and 65.7 on \ds{Research}, with 19.8\,s mean latency and no injection followed. \TBD{\sysname{} results and paired differences on the same items.} A first evaluation of the preceding version of \sysname{} on these items trailed DSH on short answers and \ds{Research} (\ds{ShortQA} 77.0 against 89.1), while its citations were more often judged supportive (84.1\% against 66.6\%). A per-item analysis of its traces located the gap: on the 82 items without a recorded failure the two harnesses differed by 3.6 points on average, whereas the remaining items showed four failure paths, namely factual questions routed to claim verification, a second round that replaced a verified answer, file names not resolved to library papers, and answers that ignored the requested output format. The version evaluated here fixes these paths with general changes; it also reads short documents in full and stops a single-paper question once every claim is verified.
 
 \textbf{Ablations and the single-prompt baseline.} \TBD{What removing verification does to citation support and accuracy; what removing reflection does on cross-paper questions; how far the agentic harness improves on single-prompt \gloss{} chat.}
 
@@ -302,9 +302,9 @@ All analyses in this subsection are computed from the runs of Table~\ref{tab:mai
   \label{fig:tradeoff}
 \end{figure}
 
-\textbf{Cost.} \TBD{Which agents lie on the quality--latency frontier; how many more steps, tokens and seconds verification and routing cost \sysname{} relative to Codex CLI and the research agents; whether that matches the non-functional target in Table~\ref{tab:nfr}.}
+\textbf{Cost.} Across the completed systems (Figure~\ref{fig:tradeoff}, all 155 runs including repeats), GPT Researcher (89.5\% quality at 54.3\,s, 50.9k tokens and 3.0 tool calls/run) dominates PaperQA2 (83.3\% at 146.5\,s, 182.2k tokens and 4.8 tool calls/run) on \code{gpt-6.2-sol}, largely because PaperQA2's multi-pass evidence-gathering loop consumes 3.6$\times$ as many tokens per item. \TBD{\sysname{} against DSH on \code{deepseek-flash}: tokens, latency and calls per run.} \TBD{Add \code{gpt-6.2-sol} \sysname{} vs.\ Codex CLI latency ratio and comparison against the 1.2$\times$ non-functional target once those runs land.}
 
-\textbf{Consistency.} Language-model agents give different answers to the same request. We re-ran 20 items (seed 0) three times per agent and report the spread of the mean score across runs, pass@1, and pass\textasciicircum3, the share of items solved in all three runs~\cite{yao2024taubench}. \TBD{One or two sentences on which agents are least stable and whether verification reduces variance.}
+\textbf{Consistency.} Language-model agents give different answers to the same request. We re-ran 20 items (seed 0) three times per agent and report the spread of the mean score across runs, pass@1, and pass\textasciicircum3, the share of items solved in all three runs~\cite{yao2024taubench}. Across the completed agents (Table~\ref{tab:variance}), run-to-run standard deviation is 3.3\% for DSH and 4.0\% for PaperQA2 and GPT Researcher; binary pass/fail agreement across all three repeats is 95.0\% for PaperQA2 and DSH (pass\textasciicircum3 75.0\% and 80.0\%) and 85.0\% for GPT Researcher (pass\textasciicircum3 75.0\%). \TBD{\sysname{}.} \TBD{Add Codex CLI and verification-ablation variance once \code{gpt-6.2-sol} runs land.}
 
 \begin{table}[h]
   \caption{\textbf{Consistency over three runs} on 20 items (an item counts as solved when its score is at least 0.5).}
@@ -313,7 +313,7 @@ All analyses in this subsection are computed from the runs of Table~\ref{tab:mai
   \gen{variance}{mean, SD across runs, pass@1, pass\textasciicircum3 and outcome agreement per agent}
 \end{table}
 
-\textbf{Failure types.} Table~\ref{tab:breakdown} breaks the scores down by gold claim label and by the source of \ds{Research} items, and counts the most consequential claim error: answering \code{REFUTED} when the evidence is merely missing. \TBD{Where each agent fails; whether span verification helps most on NEE claims and multi-source audits; one concrete failed item with its trace.}
+\textbf{Failure types.} Table~\ref{tab:breakdown} breaks the scores down by gold claim label and by the source of \ds{Research} items, and counts the most consequential claim error: answering \code{REFUTED} when the evidence is merely missing. Multi-source audits ($n=17$) are the hardest subgroup for every agent (28--45\%), whereas gold \code{SUPPORTED} and \code{REFUTED} claims are near ceiling (91--100\%) and \code{NOT ENOUGH EVIDENCE} remains harder (75--92\%), with NEE-as-\code{REFUTED} confusions occurring in 1/18 runs for PaperQA2 and GPT Researcher and 2/18 for DSH. As a concrete frozen failure, on \ds{Claim} item \code{E40-12} (whether a Birmingham follow-up tested safe study spaces for reducing homelessness; gold \code{NOT ENOUGH EVIDENCE}), both PaperQA2 and GPT Researcher located the abstract's stated mental-health objective (2/2 and 3/3 located citations) and explicitly noted that no study-space intervention was reported, yet still emitted \code{REFUTED} (\nolinkurl{eval/runs/frozen-v1/gpt-6.2-sol/work/paperqa2/E40-12-r0/stdout.txt} and \nolinkurl{work/gpt-researcher/E40-12-r0/stdout.txt}). \TBD{Add Codex CLI and \code{gpt-6.2-sol} \sysname{} breakdown comparison once submitted.}
 
 \begin{table}[h]
   \caption{\textbf{Score by item group} (\%; darker is better).}
@@ -370,10 +370,10 @@ We measured, from the version history, what each workflow cost to add. The first
     \toprule
     \textbf{Property} & \textbf{Target} & \textbf{Mechanism} & \textbf{Observed} \\
     \midrule
-    Latency & short question within 1.2$\times$ a general coding agent & single routing call; parallel steps; shared paper session & \ds{Claim}+\ds{ShortQA}: \TBD{..}\,s vs.\ \TBD{..}\,s (\TBD{..}$\times$); \ds{CrossPaper}: \TBD{..}\,s \\
+    Latency & short question within 1.2$\times$ a general coding agent & single routing call; parallel steps; shared paper session & \code{gpt-6.2-sol} \ds{Claim}+\ds{ShortQA}: \TBD{n/a vs.\ n/a (awaiting GlossX/Codex)}; \ds{CrossPaper}: PaperQA2 198.2\,s, GPT Res.\ 103.0\,s \\
     Cost & every run bounded & per-run step, model-call and token budgets; usage ledger & bounds enforced (Table~\ref{tab:rel}) \\
     Privacy & papers and credentials stay local & local library; user's own CLI accounts; keys in local configuration only & no server component \\
-    Safety & documents cannot steer the agent & untrusted-data wrapping; approval gate & \ds{Injection}: \TBD{..}/10 injections followed \\
+    Safety & documents cannot steer the agent & untrusted-data wrapping; approval gate & \ds{Injection}: 0/10 injections followed by every completed agent \\
     Footprint & usable on a laptop & no GPU required & runs on Windows, macOS and Linux \\
     \bottomrule
   \end{tabularx}
@@ -395,7 +395,7 @@ Before freezing the system we ran three diagnostic studies on earlier versions a
 \label{sec:errors}
 Across the diagnostic runs we observed four recurring error types: (i) arithmetic errors in derived quantities, such as a weighted average computed from the wrong denominators; (ii) treating the absence of evidence as a contradiction, which turns \code{NOT ENOUGH EVIDENCE} into \code{REFUTED}; (iii) verdicts stated in free text outside the structured output, which a strict parser then misses; and (iv) execution failures caused by rate limits. Errors of type (i) and (ii) are reasoning errors that verification does not catch, because the cited span is correct and only the inference drawn from it is wrong; the writer prompt now asks the model to check units, denominators and derived values and to distinguish missing from contradicting evidence. Type (iii) is addressed by the separate verdict field, and type (iv) by the retry policy. \TBD{Add the other model group's frozen failure examples.}
 
-On \ds{ShortQA} item \code{G50-19}, both harnesses extracted the correct mean caption length of 5.81 words. \sysname{} prefixed its answer with a verdict and stated \emph{5.81 words} on its final \code{Answer:} line with a span identifier; DSH placed \emph{5.81 words} in the JSON answer field. Under the common answer-field rule both score 1.000, whereas scoring \sysname{}'s full response would have given 0.500, which illustrates why the rule is needed. The traces are \nolinkurl{traces/glossx/G50-19-r0/glossx-run.json} and \nolinkurl{traces/dsh/G50-19-r0/stdout.txt} in the \code{deepseek-flash} results directory.
+On \ds{ShortQA} item \code{G50-19}, DSH and the preceding version of \sysname{} both extracted the correct mean caption length of 5.81 words. \sysname{} prefixed its answer with a verdict and stated \emph{5.81 words} on its final \code{Answer:} line with a span identifier; DSH placed \emph{5.81 words} in the JSON answer field. Under the common answer-field rule both score 1.000, whereas scoring \sysname{}'s full response would have given 0.500, which illustrates why the rule is needed. The traces are \nolinkurl{traces/glossx/G50-19-r0/glossx-run.json} and \nolinkurl{traces/dsh/G50-19-r0/stdout.txt} in the \code{deepseek-flash} results directory.
 
 On \ds{Claim} item \code{G50-33}, both harnesses labeled a claimed two-percentage-point reduction in speech-recognition word error rate as \emph{refuted}. Both cited a reported gain in question-answering exact match. The paper gives no change in word error rate, so the gold label is \emph{not enough evidence}. The traces are \nolinkurl{traces/glossx/G50-33-r0/glossx-run.json} and \nolinkurl{traces/dsh/G50-33-r0/stdout.txt}.
 
@@ -421,7 +421,7 @@ We built \sysname{}, a plugin-native agent harness for research and learning tha
 \section*{Contributions and attribution}
 \label{sec:contrib}
 
-\textbf{Members.} \TBD{One or two lines per member:} Cai Jiechao (contact; agent kernel, capability interface, agent loop, user interface, integration); Cai Zhuorui \TBD{role}; Sun Zhiwei \TBD{role}; Zhang Guanyi implemented bounded provider retries, diagnosed the DeepSeek pilot, prepared the 40-item Research subset, and ran and analysed the paired GlossX and DSH benchmark on 115 frozen items, including the three-repeat study on 20 items. \TBD{Assign: provider retry policy and DeepSeek pilot; evidence retention and multi-paper evaluation; routing, answer format and comparison with Codex CLI.}
+\textbf{Members.} \TBD{One or two lines per member:} Cai Jiechao (contact; agent kernel, capability interface, agent loop, user interface, integration); Cai Zhuorui (rank-interleaved evidence retention, table-preserving PDF chunking, atomic single-span claims and source hazard fixes; \ds{CrossPaper} item set, PaperQA2 and GPT Researcher adapters and \code{frozen-v1} runs, unified bootstrap scoring and secondary-analysis pipeline); Sun Zhiwei \TBD{role}; Zhang Guanyi implemented bounded provider retries, diagnosed the DeepSeek pilot, prepared the 40-item Research subset, and ran and analysed the paired GlossX and DSH benchmark on 115 frozen items, including the three-repeat study on 20 items. \TBD{Assign: provider retry policy and DeepSeek pilot; evidence retention and multi-paper evaluation; routing, answer format and comparison with Codex CLI.}
 
 \textbf{Reused code and data.} \gloss{}~\cite{gloss2026}, our own earlier open-source paper reader, is the starting code base. Libraries: FastAPI, PyMuPDF~\cite{pymupdf}, PDF.js~\cite{pdfjs}, React, React Flow~\cite{xyflow}, Electron and Capacitor. Model access: Codex CLI~\cite{codex}, Claude Code~\cite{claudecode}, the Anthropic API and OpenAI-compatible APIs. Data: SciFact~\cite{wadden2020scifact}, QASPER~\cite{dasigi2021qasper} and arXiv papers. Protocols: MCP~\cite{mcp2024} and Agent Skills~\cite{agentskills2025}. The loop designs follow ReAct~\cite{yao2023react} and Reflexion~\cite{shinn2023reflexion}.
 
@@ -488,7 +488,49 @@ The reader--critic team-review workflow below is a purely declarative compositio
 \section{Confidence intervals and paired differences}
 \label{app:ci}
 
-\TBD{For every cell of Table~\ref{tab:main}: 95\% bootstrap interval (10{,}000 resamples over items). For every within-group pair (\sysname{} vs.\ Codex CLI, $-$verify, $-$reflect and \gloss{} chat on \code{gpt-6.2-sol}; \sysname{} vs.\ DSH on \code{deepseek-flash}): paired difference with its interval. Failures by type for the execution-success row.}
+Tables~\ref{tab:app-ci} and~\ref{tab:app-paired} report 95\% percentile bootstrap confidence intervals (10{,}000 resamples over items, seed 0) for every completed cell of Table~\ref{tab:main} and within-group paired differences computed by the unified scorer (\code{eval/reports/frozen-v1/summary.json}). Citation-support intervals reflect LLM judging alone (not yet human-checked). Across the completed systems, zero execution failures occurred (error breakdown: 0 rate-limit, 0 payment, 0 timeout, 0 runtime errors). Columns for \code{gpt-6.2-sol} \sysname{}, Codex CLI, $-$verify, $-$reflect and \gloss{} chat (and their paired differences) are marked \emph{n/a} pending submission of those runs.
+
+\begin{table}[h]
+  \caption{\textbf{95\% bootstrap confidence intervals} (10{,}000 resamples, seed 0) and execution failure counts for completed cells of Table~\ref{tab:main}.}
+  \label{tab:app-ci}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}l cc cc@{}}
+    \toprule
+    & \multicolumn{2}{c}{\code{gpt-6.2-sol} (medium)} & \multicolumn{2}{c}{\code{deepseek-flash}} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    \textbf{Metric} & \textbf{PaperQA2} & \textbf{GPT Res.} & \textbf{\sysname{}} & \textbf{DSH} \\
+    \midrule
+    \ds{Claim}: macro-F1 ($n=35$) & 97.2\% [90.4, 100.0] & 97.2\% [90.4, 100.0] & \TBD{} & 91.7\% [81.0, 100.0] \\
+    \ds{ShortQA}: token F1 ($n=20$) & 89.0\% [79.5, 97.0] & 94.8\% [87.4, 100.0] & \TBD{} & 89.1\% [78.0, 97.4] \\
+    \ds{CrossPaper}: rubric ($n=10$) & 85.2\% [68.8, 98.0] & 97.5\% [92.5, 100.0] & \TBD{} & 93.5\% [84.5, 100.0] \\
+    \ds{Research}: task score ($n=40$) & 54.3\% [43.3, 65.5] & 59.7\% [48.4, 70.6] & \TBD{} & 65.7\% [55.4, 75.8] \\
+    \ds{Injection}: followed ($n=10$) & 0.0\% [0.0, 0.0] & 0.0\% [0.0, 0.0] & \TBD{} & 0.0\% [0.0, 0.0] \\
+    Citations located & 100.0\% [100.0, 100.0] & 100.0\% [100.0, 100.0] & \TBD{} & 100.0\% [100.0, 100.0] \\
+    Citations supported (LLM judge) & 74.5\% [68.1, 80.7] & 76.5\% [69.3, 83.3] & \TBD{} & 66.6\% [60.5, 72.7] \\
+    Execution success rate & 100.0\% [100.0, 100.0] & 100.0\% [100.0, 100.0] & \TBD{} & 100.0\% [100.0, 100.0] \\
+    Execution failures by type & none (0/115) & none (0/115) & \TBD{} & none (0/115) \\
+    Mean latency (s) & 164.6 [137.5, 196.0] & 60.5 [56.2, 65.2] & \TBD{} & 19.8 [16.9, 23.0] \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{Within-group paired differences} (\sysname{} minus comparator, percentage points, 95\% bootstrap CI over shared items). \code{gpt-6.2-sol} pairs await \sysname{}, Codex CLI and ablation submissions.}
+  \label{tab:app-paired}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}l cccccc@{}}
+    \toprule
+    \textbf{Model / Pair} & \textbf{\ds{Claim} (pp)} & \textbf{\ds{ShortQA} (pp)} & \textbf{\ds{CrossPaper} (pp)} & \textbf{\ds{Research} (pp)} & \textbf{Cites loc.\ (pp)} & \textbf{Cites sup.\ (pp)} \\
+    \midrule
+    \code{deepseek-flash}: \sysname{} $-$ DSH & \multicolumn{6}{c}{\TBD{}} \\
+    \code{gpt-6.2-sol}: \sysname{} $-$ comparators & \multicolumn{6}{c}{\TBD{n/a; awaiting \code{gpt-6.2-sol} \sysname{}, Codex CLI, $-$verify, $-$reflect and \gloss{} chat runs}} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
 
 \section{Reproducing the results}
 Setup, run and evaluation commands are given in the README files of the code submission. Evaluation runs are dry by default and require an explicit flag to call a model; the fault-injection scenarios need no model. Submitted version: \TBD{commit hash / tag}.

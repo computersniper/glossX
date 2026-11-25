@@ -1,0 +1,53 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-02",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Transformer: beam width 4, length penalty α = 0.6. ConvS2S: beam width 5, final log-likelihood divided by output length raised to a tuned exponent α. No.",
+    "citations": [
+      {
+        "claim": "The Transformer used beam width 4 and length penalty α = 0.6, selected through development-set experiments (1706.03762v7 pages 7-8).",
+        "paper": "1706.03762v7.pdf",
+        "page": 8,
+        "quote": "We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set."
+      },
+      {
+        "claim": "ConvS2S used beam width 5 and divided final-hypothesis log-likelihoods by output length raised to a development-tuned exponent whose value is unspecified in the decoding passage (1705.03122v3 pages 5-6).",
+        "paper": "1705.03122v3.pdf",
+        "page": 5,
+        "quote": "We use a beam of width 5. We divide the log-likelihoods of the final hypothesis in beam search by their length |y|. For WMT’14 English-German we tune a length normalization constant on a separate development set  and we normalize log-likelihoods by |y|α ."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 102.77594337498886,
+    "tokens_in": 245609,
+    "tokens_out": 2566,
+    "tool_calls": 5,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Transformer: beam width 4, length penalty α = 0.6. ConvS2S: beam width 5, final log-likelihood divided by output length raised to a tuned exponent α. No.\",\n  \"explanation\": \"The Transformer paper selected its beam width and length penalty through development-set experiments (1706.03762v7 pages 7-8). ConvS2S tuned the exponent α on a separate English-to-German development set and gives no numerical value for it in the decoding passage (1705.03122v3 pages 5-6). The BLEU gap cannot isolate the effect of attention versus convolution because the beam widths differ and the systems use different reported length adjustments, so the comparison does not hold decoding fixed (1706.03762v7 pages 7-8, 1705.03122v3 pages 5-6).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The Transformer used beam width 4 and length penalty α = 0.6, selected through development-set experiments (1706.03762v7 pages 7-8).\",\n      \"paper\": \"1706.03762v7.pdf\",\n      \"page\": 8,\n      \"quote\": \"We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set.\"\n    },\n    {\n      \"claim\": \"ConvS2S used beam width 5 and divided final-hypothesis log-likelihoods by output length raised to a development-tuned exponent whose value is unspecified in the decoding passage (1705.03122v3 pages 5-6).\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 5,\n      \"quote\": \"We use a beam of width 5. We divide the log-likelihoods of the final hypothesis in beam search by their length |y|. For WMT’14 English-German we tune a length normalization constant on a separate development set  and we normalize log-likelihoods by |y|α .\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.864,
+      "indexed_chunks": {
+        "1705.03122v3.pdf": 17,
+        "1706.03762v7.pdf": 12
+      }
+    },
+    "explanation": "The Transformer paper selected its beam width and length penalty through development-set experiments (1706.03762v7 pages 7-8). ConvS2S tuned the exponent α on a separate English-to-German development set and gives no numerical value for it in the decoding passage (1705.03122v3 pages 5-6). The BLEU gap cannot isolate the effect of attention versus convolution because the beam widths differ and the systems use different reported length adjustments, so the comparison does not hold decoding fixed (1706.03762v7 pages 7-8, 1705.03122v3 pages 5-6).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 2,
+    "located": 2,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

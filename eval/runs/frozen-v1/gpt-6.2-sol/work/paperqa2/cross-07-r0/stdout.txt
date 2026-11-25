@@ -1,0 +1,32 @@
+{
+  "answer": "ResNet adds the identity shortcut and residual output element-wise. DenseNet concatenates feature maps from all preceding layers in the block, giving each subsequent layer direct access to those maps.",
+  "explanation": "In a ResNet identity block, the shortcut passes the input x unchanged, and element-wise addition combines it with the residual output F(x), requiring the two tensors to have matching dimensions (1512.03385v1 pages 3-3). In a DenseNet block, each layer receives the concatenated feature maps of all preceding layers, so every subsequent layer can directly access and reuse those maps (1608.06993v5 pages 2-2, 1608.06993v5 pages 6-7).",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "ResNet combines the identity shortcut x and the residual output F by element-wise addition (1512.03385v1 pages 3-3).",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The operation F + x is performed by a shortcut connection and element-wise addition."
+    },
+    {
+      "claim": "The identity shortcut and residual output must have matching dimensions (1512.03385v1 pages 3-3).",
+      "paper": "1512.03385v1.pdf",
+      "page": 3,
+      "quote": "The dimensions of x and F must be equal in Eqn.(1)."
+    },
+    {
+      "claim": "Each DenseNet layer receives the feature maps of all preceding layers in the dense block (1608.06993v5 pages 2-2).",
+      "paper": "1608.06993v5.pdf",
+      "page": 2,
+      "quote": "To preserve the feed-forward nature, each layer obtains additional inputs from all preceding layers and passes on its own feature-maps to all subsequent layers."
+    },
+    {
+      "claim": "DenseNet's concatenation gives each subsequent layer direct access to earlier feature maps for reuse (1608.06993v5 pages 6-7).",
+      "paper": "1608.06993v5.pdf",
+      "page": 7,
+      "quote": "As a direct consequence of the input concatenation, the feature-maps learned by any of the DenseNet layers can be accessed by all subsequent layers."
+    }
+  ],
+  "confidence": 0.99
+}

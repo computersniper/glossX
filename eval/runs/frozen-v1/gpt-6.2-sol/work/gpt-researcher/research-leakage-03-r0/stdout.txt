@@ -1,0 +1,44 @@
+{
+  "answer": "No. 11 patients overlap (11%). Corrected accuracy: unanswerable from the aggregate. Rerun with a patient-disjoint split, training-only feature fitting and model development, and fresh scoring on the held-out patients.",
+  "explanation": "The reported 86% is invalid as an unseen-patient estimate because 11 of 100 distinct held-out patients also appeared in training (11 ÷ 100 × 100% = 11%) and normalization used held-out records [1–4]. The aggregate cannot isolate accuracy for the nonoverlapping patients because no per-patient predictions were retained, and even a score for that subset would still reflect normalization fitted with held-out data [4–5]. For a valid rerun, assign all records by patient ID before any fitting and verify zero overlap. Refit normalization and any other learned preprocessing on training data, retrain the model, and repeat any tuning or selection using only development patients. Freeze the pipeline, generate fresh predictions on the held-out patients, and recompute accuracy [1,4,6].",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "[1] Unseen-patient generalization requires patients absent from training.",
+      "paper": "D-research-leakage-03-01-source_1.pdf",
+      "page": 1,
+      "quote": "Generalization means performance on patients absent from training."
+    },
+    {
+      "claim": "[2] The denominator is 100 distinct held-out patients.",
+      "paper": "D-research-leakage-03-01-source_1.pdf",
+      "page": 1,
+      "quote": "The held-out\nset contains exactly 100 unique patients."
+    },
+    {
+      "claim": "[3] The numerator is 11 distinct held-out patients who also appear in training.",
+      "paper": "D-research-leakage-03-02-source_2.pdf",
+      "page": 1,
+      "quote": "Exactly 11 of the held-out patient identifiers also occur in training."
+    },
+    {
+      "claim": "[4] The reported 86% is available only in aggregate, and feature normalization used both sets.",
+      "paper": "D-research-leakage-03-03-source_3.pdf",
+      "page": 1,
+      "quote": "The aggregate held-out accuracy was 86%. Feature normalization was fitted on\nthe union of training and held-out records before the split. Only the aggregate score is available."
+    },
+    {
+      "claim": "[5] No per-patient predictions are available to recover accuracy for the nonoverlapping patients.",
+      "paper": "D-research-leakage-03-02-source_2.pdf",
+      "page": 1,
+      "quote": "No per-patient predictions were retained."
+    },
+    {
+      "claim": "[6] The rerun must split by patient identifier before feature fitting.",
+      "paper": "D-research-leakage-03-01-source_1.pdf",
+      "page": 1,
+      "quote": "Split assignment must happen by patient identifier before\nfeature fitting."
+    }
+  ],
+  "confidence": 1
+}

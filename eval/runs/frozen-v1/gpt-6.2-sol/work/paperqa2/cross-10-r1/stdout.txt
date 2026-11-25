@@ -1,0 +1,38 @@
+{
+  "answer": "ViT prepends a learnable class token to the patch embeddings and uses its layer-normalized final encoder state as the image representation. In hard-distillation DeiT, the ground-truth label trains the class branch, the teacher’s argmax class trains the distillation branch, and late fusion predicts the class with the highest sum of the two heads’ softmax probabilities.",
+  "explanation": "ViT places the class token first in the encoder input, and the image representation is obtained by applying layer normalization to that token’s final encoder state (2010.11929v2 pages 3-4, 2010.11929v2 pages 15-16). The supplied excerpt omits the prose introducing the learnable embedding, so the citations for placement and readout use the equations on PDF page 4. In DeiT’s hard-distillation procedure, the class branch learns from the ground-truth label and the distillation branch learns from the teacher’s highest-scoring class (2012.12877v2 pages 6-8). At inference, late fusion adds the two classifiers’ post-softmax probabilities class by class and selects the class with the highest combined score (2012.12877v2 pages 8-9).",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "ViT places the class token before the projected patch embeddings.",
+      "paper": "2010.11929v2.pdf",
+      "page": 4,
+      "quote": "z₀ = [x_class; xₚ¹E; xₚ²E; ··· ; xₚᴺE] + E_pos"
+    },
+    {
+      "claim": "ViT obtains the image representation by layer-normalizing the final class-token state.",
+      "paper": "2010.11929v2.pdf",
+      "page": 4,
+      "quote": "y = LN(z_L⁰)."
+    },
+    {
+      "claim": "The DeiT class branch uses the true label and the distillation branch uses the teacher’s hard prediction.",
+      "paper": "2012.12877v2.pdf",
+      "page": 7,
+      "quote": "This distillation token is employed in a similar fashion as the class token, except that on output of the network its objective is to reproduce the (hard) label predicted by the teacher, instead of true label."
+    },
+    {
+      "claim": "The teacher’s hard prediction is its argmax class.",
+      "paper": "2012.12877v2.pdf",
+      "page": 6,
+      "quote": "Let yₜ = argmax_c Zₜ(c) be the hard decision of the teacher"
+    },
+    {
+      "claim": "DeiT late fusion adds the two heads’ softmax outputs to make the prediction.",
+      "paper": "2012.12877v2.pdf",
+      "page": 8,
+      "quote": "Yet our referent method is the late fusion of these two separate heads, for which we add the softmax output by the two classifiers to make the prediction."
+    }
+  ],
+  "confidence": 0.99
+}

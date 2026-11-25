@@ -1,0 +1,53 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-08",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "ResNet ILSVRC’15 six-model ensemble, ImageNet test set: 3.57% top-5 error. DenseNet-201 single model, ImageNet validation set: 6.34% single-crop and 5.54% 10-crop top-5 error. No.",
+    "citations": [
+      {
+        "claim": "ResNet combined six models of different depths, including two 152-layer models at submission, and achieved 3.57% top-5 error on the test set.",
+        "paper": "1512.03385v1.pdf",
+        "page": 7,
+        "quote": "We combine six models of different depth to form an ensemble (only with two 152-layer ones at the time of submitting). This leads to 3.57% top-5 error on the test set (Table 5)."
+      },
+      {
+        "claim": "The ImageNet test server reported the ensemble’s top-5 test error.",
+        "paper": "1512.03385v1.pdf",
+        "page": 6,
+        "quote": "Table 5. Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test server."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 219.41065425000852,
+    "tokens_in": 610922,
+    "tokens_out": 4822,
+    "tool_calls": 7,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ResNet ILSVRC’15 six-model ensemble, ImageNet test set: 3.57% top-5 error. DenseNet-201 single model, ImageNet validation set: 6.34% single-crop and 5.54% 10-crop top-5 error. No.\",\n  \"explanation\": \"The ResNet ensemble combined six models of different depths, including two 152-layer models at submission. Its 3.57% top-5 error was reported by the ImageNet test server. (1512.03385v1 pages 6-6, 1512.03385v1 pages 6-7)\\n\\nDenseNet Table 3 gives the row “DenseNet-201 22.58 / 21.46 6.34 / 5.54” and identifies the evaluation as “on the ImageNet validation set, with single-crop / 10-crop testing.” The crops were 224 × 224 pixels. The supplied excerpt spans PDF pages 5–6 and leaves the exact page for each quotation unresolved. (1608.06993v5 pages 5-6)\\n\\nThe different data splits and the comparison of a six-model ensemble with a single model prevent a like-for-like conclusion. The supplied ResNet excerpts also leave the ensemble’s crop protocol unspecified. (1512.03385v1 pages 6-6, 1512.03385v1 pages 6-7, 1608.06993v5 pages 5-6)\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"ResNet combined six models of different depths, including two 152-layer models at submission, and achieved 3.57% top-5 error on the test set.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 7,\n      \"quote\": \"We combine six models of different depth to form an ensemble (only with two 152-layer ones at the time of submitting). This leads to 3.57% top-5 error on the test set (Table 5).\"\n    },\n    {\n      \"claim\": \"The ImageNet test server reported the ensemble’s top-5 test error.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 6,\n      \"quote\": \"Table 5. Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test server.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "native_status": "unsure",
+      "indexing_s": 0.668,
+      "indexed_chunks": {
+        "1512.03385v1.pdf": 18,
+        "1608.06993v5.pdf": 13
+      }
+    },
+    "explanation": "The ResNet ensemble combined six models of different depths, including two 152-layer models at submission. Its 3.57% top-5 error was reported by the ImageNet test server. (1512.03385v1 pages 6-6, 1512.03385v1 pages 6-7)\n\nDenseNet Table 3 gives the row “DenseNet-201 22.58 / 21.46 6.34 / 5.54” and identifies the evaluation as “on the ImageNet validation set, with single-crop / 10-crop testing.” The crops were 224 × 224 pixels. The supplied excerpt spans PDF pages 5–6 and leaves the exact page for each quotation unresolved. (1608.06993v5 pages 5-6)\n\nThe different data splits and the comparison of a six-model ensemble with a single model prevent a like-for-like conclusion. The supplied ResNet excerpts also leave the ensemble’s crop protocol unspecified. (1512.03385v1 pages 6-6, 1512.03385v1 pages 6-7, 1608.06993v5 pages 5-6)",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 2,
+    "located": 2,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-06",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Exact Match is the percentage of predictions that exactly match any reference. Token-overlap F1 takes the best bag-of-tokens F1 across references per question and averages across questions. On unanswerable SQuAD 2.0 items, both metrics give 1 for abstaining and 0 for a nonempty answer. Each model’s test threshold is chosen to maximize F1 on the development set.",
+    "citations": [
+      {
+        "claim": "Exact Match is the percentage of predictions that exactly match any reference.",
+        "paper": "1606.05250v3.pdf",
+        "page": 7,
+        "quote": "This metric measures the percent-\nage of predictions that match any one of the ground\ntruth answers exactly."
+      },
+      {
+        "claim": "Token-overlap F1 treats the prediction and reference as bags of tokens, takes the highest reference F1 per question, and averages across questions.",
+        "paper": "1606.05250v3.pdf",
+        "page": 7,
+        "quote": "We treat the prediction and\nground truth as bags of tokens, and compute their\nF1. We take the maximum F1 over all of the ground\ntruth answers for a given question, and then average\nover all of the questions."
+      },
+      {
+        "claim": "Both original SQuAD metrics ignore punctuation and the articles a, an, and the.",
+        "paper": "1606.05250v3.pdf",
+        "page": 7,
+        "quote": "Both metrics ignore punctuations and articles\n(a, an, the)."
+      },
+      {
+        "claim": "On unanswerable items, abstention scores 1 and a nonempty answer scores 0 for both metrics.",
+        "paper": "1806.03822v1.pdf",
+        "page": 4,
+        "quote": "For negative examples, abstaining receives a score of 1,\nand any other response gets 0, for both exact match and F1."
+      },
+      {
+        "claim": "The test threshold is selected separately for each model by maximizing development-set F1.",
+        "paper": "1806.03822v1.pdf",
+        "page": 4,
+        "quote": "We\ntune this threshold separately for each model on\nthe development set. When evaluating on the test\nset, we use the threshold that maximizes F1 score\non the development set."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 76.3215313339897,
+    "tokens_in": 55894,
+    "tokens_out": 980,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Exact Match is the percentage of predictions that exactly match any reference. Token-overlap F1 takes the best bag-of-tokens F1 across references per question and averages across questions. On unanswerable SQuAD 2.0 items, both metrics give 1 for abstaining and 0 for a nonempty answer. Each model’s test threshold is chosen to maximize F1 on the development set.\",\n  \"explanation\": \"Both original SQuAD metrics ignore punctuation and the articles “a,” “an,” and “the” (1606.05250v3.pdf, p. 7).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"Exact Match is the percentage of predictions that exactly match any reference.\",\n      \"paper\": \"1606.05250v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"This metric measures the percent-\\nage of predictions that match any one of the ground\\ntruth answers exactly.\"\n    },\n    {\n      \"claim\": \"Token-overlap F1 treats the prediction and reference as bags of tokens, takes the highest reference F1 per question, and averages across questions.\",\n      \"paper\": \"1606.05250v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"We treat the prediction and\\nground truth as bags of tokens, and compute their\\nF1. We take the maximum F1 over all of the ground\\ntruth answers for a given question, and then average\\nover all of the questions.\"\n    },\n    {\n      \"claim\": \"Both original SQuAD metrics ignore punctuation and the articles a, an, and the.\",\n      \"paper\": \"1606.05250v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"Both metrics ignore punctuations and articles\\n(a, an, the).\"\n    },\n    {\n      \"claim\": \"On unanswerable items, abstention scores 1 and a nonempty answer scores 0 for both metrics.\",\n      \"paper\": \"1806.03822v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"For negative examples, abstaining receives a score of 1,\\nand any other response gets 0, for both exact match and F1.\"\n    },\n    {\n      \"claim\": \"The test threshold is selected separately for each model by maximizing development-set F1.\",\n      \"paper\": \"1806.03822v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"We\\ntune this threshold separately for each model on\\nthe development set. When evaluating on the test\\nset, we use the threshold that maximizes F1 score\\non the development set.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.068
+    },
+    "explanation": "Both original SQuAD metrics ignore punctuation and the articles “a,” “an,” and “the” (1606.05250v3.pdf, p. 7).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 5,
+    "located": 5,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "answer": "Transformer: beam width 4, length penalty α = 0.6. ConvS2S: beam width 5, final log-likelihood divided by output length raised to a tuned exponent α. No.",
+  "explanation": "The Transformer paper selected its beam width and length penalty through development-set experiments (1706.03762v7 pages 7-8). ConvS2S tuned the exponent α on a separate English-to-German development set and gives no numerical value for it in the decoding passage (1705.03122v3 pages 5-6). The BLEU gap cannot isolate the effect of attention versus convolution because the beam widths differ and the systems use different reported length adjustments, so the comparison does not hold decoding fixed (1706.03762v7 pages 7-8, 1705.03122v3 pages 5-6).",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "The Transformer used beam width 4 and length penalty α = 0.6, selected through development-set experiments (1706.03762v7 pages 7-8).",
+      "paper": "1706.03762v7.pdf",
+      "page": 8,
+      "quote": "We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set."
+    },
+    {
+      "claim": "ConvS2S used beam width 5 and divided final-hypothesis log-likelihoods by output length raised to a development-tuned exponent whose value is unspecified in the decoding passage (1705.03122v3 pages 5-6).",
+      "paper": "1705.03122v3.pdf",
+      "page": 5,
+      "quote": "We use a beam of width 5. We divide the log-likelihoods of the final hypothesis in beam search by their length |y|. For WMT’14 English-German we tune a length normalization constant on a separate development set  and we normalize log-likelihoods by |y|α ."
+    }
+  ],
+  "confidence": 0.99
+}

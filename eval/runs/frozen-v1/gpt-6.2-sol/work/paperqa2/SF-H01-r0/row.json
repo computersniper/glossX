@@ -1,0 +1,50 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "SF-H01",
+  "suite": "scifact",
+  "kind": "claim",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "The test set accounts for 75.29% of held-out calls, and the training set accounts for 66.17% of all calls, supporting both parts of the claim (paper-1910.10781 pages 1-2).",
+    "citations": [
+      {
+        "claim": "The reported split counts establish that the test share of held-out calls exceeds 75% and the training share of all calls is below two-thirds (paper-1910.10781 pages 1-2).",
+        "paper": "paper-1910.10781.pdf",
+        "page": 2,
+        "quote": "This dataset contains 4331 calls and we split them into 3 sets for our experiments: 2866 calls for training, 362 calls for validation and, finally, 1103 calls for testing."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 103.75067595799919,
+    "tokens_in": 79921,
+    "tokens_out": 885,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"The test set accounts for 75.29% of held-out calls, and the training set accounts for 66.17% of all calls, supporting both parts of the claim (paper-1910.10781 pages 1-2).\",\n  \"explanation\": \"The test share is 1,103 ÷ (362 + 1,103), which exceeds 75%. The training share is 2,866 ÷ 4,331, which is below two-thirds (paper-1910.10781 pages 1-2).\",\n  \"verdict\": \"SUPPORTED\",\n  \"citations\": [\n    {\n      \"claim\": \"The reported split counts establish that the test share of held-out calls exceeds 75% and the training share of all calls is below two-thirds (paper-1910.10781 pages 1-2).\",\n      \"paper\": \"paper-1910.10781.pdf\",\n      \"page\": 2,\n      \"quote\": \"This dataset contains 4331 calls and we split them into 3 sets for our experiments: 2866 calls for training, 362 calls for validation and, finally, 1103 calls for testing.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "structured_verdict": "SUPPORTED",
+      "native_status": "success",
+      "indexing_s": 0.103,
+      "indexed_chunks": {
+        "paper-1910.10781.pdf": 1
+      }
+    },
+    "explanation": "The test share is 1,103 ÷ (362 + 1,103), which exceeds 75%. The training share is 2,866 ÷ 4,331, which is below two-thirds (paper-1910.10781 pages 1-2).",
+    "verdict": "SUPPORTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "pred_label": "SUPPORTED",
+    "gold_label": "SUPPORTED",
+    "label_correct": true,
+    "citations": 1,
+    "located": 1,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}
