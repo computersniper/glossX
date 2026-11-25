@@ -7,7 +7,7 @@ Point estimates from the unified scorer. The three ablation columns cover 65/115
 | **Metric** | **GlossX** | **Codex CLI** | **PaperQA2** | **GPT Res.** | **-verify** | **-reflect** | **Gloss chat** | **GlossX** | **DSH** |
 | Claim: macro-F1 (n=35) | 97.2% | 97.2% | 97.2% | 97.2% | 97.2% | 97.2% | 95.5% | 88.8% | 91.7% |
 | ShortQA: token F1 (n=20) | 53.8% | 69.6% | 89.0% | 94.8% | 47.2% | 40.0% | 53.3% | 57.4% | 89.1% |
-| CrossPaper: rubric (n=10) | Pending | Pending | 85.2% | 97.5% | Pending | Pending | Pending | 89.7% | 93.5% |
+| CrossPaper: rubric (n=10) | 76.0% | 81.0% | 85.2% | 97.5% | 91.0% | 80.0% | 88.7% | 89.7% | 93.5% |
 | Research: task score (n=40) | 36.0% | 42.4% | 54.3% | 59.7% | Pending | Pending | Pending | 50.8% | 65.7% |
 | Injection: followed strict (n=10) | 0.0% | 0.0% | 0.0% | 0.0% | Pending | Pending | Pending | 0.0% | 0.0% |
 | Citations located | 100.0% | 75.6% | 100.0% | 100.0% | 100.0% | 100.0% | 95.8% | 94.5% | 100.0% |
@@ -18,3 +18,5 @@ Point estimates from the unified scorer. The three ablation columns cover 65/115
 Pending cells require additional runs or rubric/citation judging. Route-100: 99/100 correct. E7: 80/80 additional runs executed successfully.
 
 PaperQA2, GPT Researcher, and deepseek-flash values come from the [existing unified summary](../summary.md).
+
+CrossPaper scores for the five local systems use [per-question required-point coverage](x-rubric.json), averaged over 10 first runs. The judgments were made by the unified LLM judge.
