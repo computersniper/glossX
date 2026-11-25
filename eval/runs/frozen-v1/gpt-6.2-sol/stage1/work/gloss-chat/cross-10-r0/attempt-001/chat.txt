@@ -1,0 +1,32 @@
+{
+  "answer": "ViT 将可学习的类别 token 放在图像块序列开头，用其最终输出表示整张图像并进行分类。DeiT 用真实标签训练分类分支，用教师预测的硬标签训练蒸馏分支，推理时逐类相加两头各自的 softmax 输出并取最高分。",
+  "explanation": "ViT §3.1 和附录 D.3 说明了类别 token 的输入位置及其分类用途。DeiT §4 图 2 给出了两个分支的监督目标，同节的联合分类器段落给出了后期融合规则。工作区读取失败，页码和引文均从同版本的 arXiv PDF 核对。[ViT](https://arxiv.org/pdf/2010.11929v2) [DeiT](https://arxiv.org/pdf/2012.12877v2)",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "ViT 在图像块嵌入序列开头加入可学习的类别 token。",
+      "paper": "2010.11929v2.pdf",
+      "page": 3,
+      "quote": "we prepend a learnable embedding to the sequence of embedded patches"
+    },
+    {
+      "claim": "ViT 用类别 token 的最终输出表示整张图像，并据此预测类别。",
+      "paper": "2010.11929v2.pdf",
+      "page": 16,
+      "quote": "which is taken as image representation. The output of this token is then transformed into a class prediction"
+    },
+    {
+      "claim": "DeiT 的分类分支以真实标签为目标，蒸馏分支以教师预测的硬标签为目标。",
+      "paper": "2012.12877v2.pdf",
+      "page": 7,
+      "quote": "reproduce the (hard) label predicted by the teacher, instead of true label"
+    },
+    {
+      "claim": "DeiT 后期融合时逐类相加两个分类头各自的 softmax 输出，以总分最高的类别作为预测。",
+      "paper": "2012.12877v2.pdf",
+      "page": 8,
+      "quote": "add the softmax output by the two classifiers to make the prediction"
+    }
+  ],
+  "confidence": 0.99
+}

@@ -1,0 +1,62 @@
+{
+  "answer": "Exact Match（EM）衡量与任一参考答案完全一致的预测比例。词元重叠 F1 对每题取各参考答案中的最高 F1，再对所有题取平均。SQuAD 2.0 的不可回答题，正确弃答时 EM 和 F1 均为 1，给出非空答案时均为 0。测试所用的弃答阈值在开发集上按模型分别选定，以最大化开发集 F1。",
+  "explanation": "原论文第 6.1 节规定，两项指标均忽略标点和冠词 a、an、the。F1 将预测和参考答案视为词元多重集，因此可给部分重叠的答案计分。[1606.05250v3.pdf，第 7 页](https://arxiv.org/pdf/1606.05250v3#page=7) SQuAD 2.0 的不可回答题计分规则见第 5.2 节脚注 3，测试阈值的选择见第 5.1 节。[1806.03822v1.pdf，第 4 页](https://arxiv.org/pdf/1806.03822v1#page=4) 本地文件读取失败，引文核对自 arXiv 上相同版本的 PDF。",
+  "verdict": null,
+  "citations": [
+    {
+      "claim": "EM 衡量与任一参考答案完全一致的预测比例。",
+      "paper": "1606.05250v3.pdf",
+      "page": 7,
+      "quote": "match any one of the ground truth answers exactly."
+    },
+    {
+      "claim": "两项指标均忽略标点和冠词。",
+      "paper": "1606.05250v3.pdf",
+      "page": 7,
+      "quote": "ignore punctuations and articles"
+    },
+    {
+      "claim": "F1 按预测和参考答案的词元多重集计算重叠。",
+      "paper": "1606.05250v3.pdf",
+      "page": 7,
+      "quote": "as bags of tokens"
+    },
+    {
+      "claim": "每题取所有参考答案中的最高 F1。",
+      "paper": "1606.05250v3.pdf",
+      "page": 7,
+      "quote": "maximum F1"
+    },
+    {
+      "claim": "最终 F1 对所有题取平均。",
+      "paper": "1606.05250v3.pdf",
+      "page": 7,
+      "quote": "average over all of the questions."
+    },
+    {
+      "claim": "不可回答题上正确弃答时，EM 和 F1 均为 1。",
+      "paper": "1806.03822v1.pdf",
+      "page": 4,
+      "quote": "abstaining receives a score of 1"
+    },
+    {
+      "claim": "不可回答题上给出非空答案时，EM 和 F1 均为 0。",
+      "paper": "1806.03822v1.pdf",
+      "page": 4,
+      "quote": "any other response gets 0"
+    },
+    {
+      "claim": "弃答阈值按模型分别调定。",
+      "paper": "1806.03822v1.pdf",
+      "page": 4,
+      "quote": "separately for each model"
+    },
+    {
+      "claim": "测试使用使开发集 F1 最大的阈值。",
+      "paper": "1806.03822v1.pdf",
+      "page": 4,
+      "quote": "the threshold that maximizes F1 score on the development set."
+    }
+  ],
+  "confidence": 0.99
+}

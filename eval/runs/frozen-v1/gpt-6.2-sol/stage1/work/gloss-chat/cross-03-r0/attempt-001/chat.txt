@@ -1,0 +1,14 @@
+{
+  "answer": "BERT 使用下一句预测（NSP），RoBERTa 移除该目标。原版 BERT 在数据预处理时预先选定掩码，RoBERTa 每次将序列送入模型时重新生成掩码。两者都保留掩码语言建模（MLM）。",
+  "explanation": "BERT 第 3.1 节列出 MLM 和 NSP 两项预训练任务。[1810.04805v2.pdf，第 4 页](https://arxiv.org/pdf/1810.04805v2#page=4) RoBERTa 的引言说明最终方案移除了 NSP，并保留了 MLM。[1907.11692v1.pdf，第 1–2 页](https://arxiv.org/pdf/1907.11692v1#page=1) RoBERTa 第 4.1 节说明，原版 BERT 的掩码在预处理阶段生成，动态掩码则在每次输入序列时生成。[1907.11692v1.pdf，第 4 页](https://arxiv.org/pdf/1907.11692v1#page=4) 本地目录无法读取，页码和引文均按同版本的 arXiv PDF 核对。",
+  "verdict": null,
+  "citations": [
+    {"claim": "BERT 使用下一句预测（NSP）。", "paper": "1810.04805v2.pdf", "page": 4, "quote": "Task #2: Next Sentence Prediction (NSP)"},
+    {"claim": "RoBERTa 移除下一句预测目标。", "paper": "1907.11692v1.pdf", "page": 1, "quote": "removing the next sentence prediction objective"},
+    {"claim": "原版 BERT 在数据预处理时选定掩码。", "paper": "1907.11692v1.pdf", "page": 4, "quote": "masking once during data preprocessing"},
+    {"claim": "RoBERTa 每次将序列送入模型时重新生成掩码。", "paper": "1907.11692v1.pdf", "page": 4, "quote": "every time we feed a sequence to the model"},
+    {"claim": "BERT 使用掩码语言建模（MLM）。", "paper": "1810.04805v2.pdf", "page": 4, "quote": "Task #1: Masked LM"},
+    {"claim": "RoBERTa 保留掩码语言建模（MLM）。", "paper": "1907.11692v1.pdf", "page": 2, "quote": "masked language model pretraining"}
+  ],
+  "confidence": 0.99
+}

@@ -1,0 +1,91 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-09",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "ViT-L/16: 87.76% ImageNet top-1 after JFT-300M pre-training and ImageNet fine-tuning. Non-distilled DeiT-B at 384×384: 83.1% using ImageNet-1k alone.",
+    "citations": [
+      {
+        "claim": "The JFT-pretrained ViT-L/16 scores 87.76% on ImageNet in Table 2.",
+        "paper": "2010.11929v2.pdf",
+        "page": 6,
+        "quote": "Ours-JFT\nOurs-JFT\nOurs-I21k\nBiT-L\nNoisy Student\n(ViT-H/14)\n(ViT-L/16)\n(ViT-L/16)\n(ResNet152x4)\n(EfﬁcientNet-L2)\nImageNet\n88.55 ± 0.04\n87.76 ± 0.03\n85.30 ± 0.02\n87.54 ± 0.02\n88.4/88.5∗"
+      },
+      {
+        "claim": "ViT-L/16 was pre-trained on JFT-300M.",
+        "paper": "2010.11929v2.pdf",
+        "page": 5,
+        "quote": "The smaller ViT-L/16 model pre-trained on JFT-300M outperforms BiT-L"
+      },
+      {
+        "claim": "The Table 2 ViT-L/16 ImageNet result uses fine-tuning at resolution 512, and ViT fine-tuning uses SGD with momentum.",
+        "paper": "2010.11929v2.pdf",
+        "page": 5,
+        "quote": "For ﬁne-tuning we use SGD with momentum,\nbatch size 512, for all models, see Appendix B.1.1. For ImageNet results in Table 2, we ﬁne-tuned at\nhigher resolution: 512 for ViT-L/16 and 518 for ViT-H/14"
+      },
+      {
+        "claim": "Non-distilled DeiT-B at 384 scores 83.1% ImageNet top-1.",
+        "paper": "2012.12877v2.pdf",
+        "page": 10,
+        "quote": "ImageNet top-1 (%)\nmethod ↓\nlabel\nteacher\nTi 224\nS 224\nB 224\nB↑384\nDeiT– no distillation\n\u0013\n\u0017\n72.2\n79.8\n81.8\n83.1"
+      },
+      {
+        "claim": "DeiT used ImageNet-1k as its only training dataset.",
+        "paper": "2012.12877v2.pdf",
+        "page": 2,
+        "quote": "Figure 1: Throughput and accuracy on Imagenet of our methods compared to\nEfﬁcientNets, trained on Imagenet1k only."
+      },
+      {
+        "claim": "ViT-L/16 has 307 million parameters.",
+        "paper": "2012.12877v2.pdf",
+        "page": 12,
+        "quote": "ViT-L/16 [15]\n307M"
+      },
+      {
+        "claim": "DeiT-B has 86 million parameters.",
+        "paper": "2012.12877v2.pdf",
+        "page": 9,
+        "quote": "DeiT-B\nViT-B\n768\n12\n12\n86M"
+      },
+      {
+        "claim": "DeiT trains at resolution 224 and fine-tunes at 384.",
+        "paper": "2012.12877v2.pdf",
+        "page": 17,
+        "quote": "By default and similar to ViT [15] we train DeiT models with at resolution\n224 and we ﬁne-tune at resolution 384."
+      },
+      {
+        "claim": "The default DeiT-B configuration uses AdamW for pre-training and fine-tuning.",
+        "paper": "2012.12877v2.pdf",
+        "page": 15,
+        "quote": "none: DeiT-B\nadamw\nadamw"
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 72.67620979098137,
+    "tokens_in": 72637,
+    "tokens_out": 1615,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ViT-L/16: 87.76% ImageNet top-1 after JFT-300M pre-training and ImageNet fine-tuning. Non-distilled DeiT-B at 384×384: 83.1% using ImageNet-1k alone.\",\n  \"explanation\": \"ViT-L/16 leads by 4.66 percentage points using the ViT paper’s Table 2 result and the DeiT paper’s Table 3 result (2010.11929v2.pdf, p. 6; 2012.12877v2.pdf, p. 10). The runs differ in training data, model size, fine-tuning resolution (512 for ViT-L/16 and 384 for DeiT-B), and optimization (2010.11929v2.pdf, pp. 5–6; 2012.12877v2.pdf, pp. 2, 9, 12, 15, 17). Because those factors vary together, the reported gap cannot isolate the effect of any single design choice.\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The JFT-pretrained ViT-L/16 scores 87.76% on ImageNet in Table 2.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 6,\n      \"quote\": \"Ours-JFT\\nOurs-JFT\\nOurs-I21k\\nBiT-L\\nNoisy Student\\n(ViT-H/14)\\n(ViT-L/16)\\n(ViT-L/16)\\n(ResNet152x4)\\n(EfﬁcientNet-L2)\\nImageNet\\n88.55 ± 0.04\\n87.76 ± 0.03\\n85.30 ± 0.02\\n87.54 ± 0.02\\n88.4/88.5∗\"\n    },\n    {\n      \"claim\": \"ViT-L/16 was pre-trained on JFT-300M.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 5,\n      \"quote\": \"The smaller ViT-L/16 model pre-trained on JFT-300M outperforms BiT-L\"\n    },\n    {\n      \"claim\": \"The Table 2 ViT-L/16 ImageNet result uses fine-tuning at resolution 512, and ViT fine-tuning uses SGD with momentum.\",\n      \"paper\": \"2010.11929v2.pdf\",\n      \"page\": 5,\n      \"quote\": \"For ﬁne-tuning we use SGD with momentum,\\nbatch size 512, for all models, see Appendix B.1.1. For ImageNet results in Table 2, we ﬁne-tuned at\\nhigher resolution: 512 for ViT-L/16 and 518 for ViT-H/14\"\n    },\n    {\n      \"claim\": \"Non-distilled DeiT-B at 384 scores 83.1% ImageNet top-1.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 10,\n      \"quote\": \"ImageNet top-1 (%)\\nmethod ↓\\nlabel\\nteacher\\nTi 224\\nS 224\\nB 224\\nB↑384\\nDeiT– no distillation\\n\\u0013\\n\\u0017\\n72.2\\n79.8\\n81.8\\n83.1\"\n    },\n    {\n      \"claim\": \"DeiT used ImageNet-1k as its only training dataset.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 2,\n      \"quote\": \"Figure 1: Throughput and accuracy on Imagenet of our methods compared to\\nEfﬁcientNets, trained on Imagenet1k only.\"\n    },\n    {\n      \"claim\": \"ViT-L/16 has 307 million parameters.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 12,\n      \"quote\": \"ViT-L/16 [15]\\n307M\"\n    },\n    {\n      \"claim\": \"DeiT-B has 86 million parameters.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 9,\n      \"quote\": \"DeiT-B\\nViT-B\\n768\\n12\\n12\\n86M\"\n    },\n    {\n      \"claim\": \"DeiT trains at resolution 224 and fine-tunes at 384.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 17,\n      \"quote\": \"By default and similar to ViT [15] we train DeiT models with at resolution\\n224 and we ﬁne-tune at resolution 384.\"\n    },\n    {\n      \"claim\": \"The default DeiT-B configuration uses AdamW for pre-training and fine-tuning.\",\n      \"paper\": \"2012.12877v2.pdf\",\n      \"page\": 15,\n      \"quote\": \"none: DeiT-B\\nadamw\\nadamw\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.164
+    },
+    "explanation": "ViT-L/16 leads by 4.66 percentage points using the ViT paper’s Table 2 result and the DeiT paper’s Table 3 result (2010.11929v2.pdf, p. 6; 2012.12877v2.pdf, p. 10). The runs differ in training data, model size, fine-tuning resolution (512 for ViT-L/16 and 384 for DeiT-B), and optimization (2010.11929v2.pdf, pp. 5–6; 2012.12877v2.pdf, pp. 2, 9, 12, 15, 17). Because those factors vary together, the reported gap cannot isolate the effect of any single design choice.",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 9,
+    "located": 9,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

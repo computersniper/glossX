@@ -1,0 +1,698 @@
+{
+ "id": "5163556303af45ecabde3e1e7d5897f7",
+ "goal": "Answer the question using only the papers in this directory.\n\nAudit the assertion that pooled accuracy proves B is a better method on comparable populations. Compute pooled A and B accuracy in percent and A minus B after standardizing both to a 50/50 easy/hard mixture. Explain the confounder.\n\nPapers:\n- D-research-composition-05-01-source_1.pdf\n- D-research-composition-05-02-source_2.pdf\n- D-research-composition-05-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "c9b57f90319c",
+  "b6c81e1f89a1",
+  "c1c95b592e75"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795578939.4812253,
+ "finished_at": 1795579089.5030868,
+ "plan": {
+  "sub_questions": [
+   "How many predictions did A and B make and get right in each difficulty stratum, and what are their pooled accuracies in percent?",
+   "What is A’s accuracy minus B’s, in percentage points, after weighting the easy and hard strata equally for both methods?",
+   "How did the easy/hard mix differ between A and B, and does the pooled comparison establish that B is better on comparable populations?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "research-composition-05 A B easy hard correct total",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "research-composition-05 pooled accuracy difficulty mix",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[2]",
+    "capability": "library.search",
+    "args": {
+     "query": "research-composition-05 standardized accuracy 50/50",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 4
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "evidence[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "research-composition-05 A B easy hard correct total",
+     "paper_ids": [
+      "c9b57f90319c",
+      "b6c81e1f89a1",
+      "c1c95b592e75"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "evidence[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "research-composition-05 pooled accuracy difficulty mix",
+     "paper_ids": [
+      "c9b57f90319c",
+      "b6c81e1f89a1",
+      "c1c95b592e75"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "evidence[2]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "research-composition-05 standardized accuracy 50/50",
+     "paper_ids": [
+      "c9b57f90319c",
+      "b6c81e1f89a1",
+      "c1c95b592e75"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "c9b57f90319c",
+     "question": "Evidence for or against this claim: Answer the question using only the papers in this directory.\n\nAudit the assertion that pooled accuracy proves B is a better method on comparable populations. Compute pooled A and B accuracy in percent and A minus B after standardizing both to a 50/50 easy/hard mixture. Explain the confounder.\n\nPapers:\n- D-research-composition-05-01-source_1.pdf\n- D-research-composition-05-02-source_2.pdf\n- D-research-composition-05-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[1]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "b6c81e1f89a1",
+     "question": "Evidence for or against this claim: Answer the question using only the papers in this directory.\n\nAudit the assertion that pooled accuracy proves B is a better method on comparable populations. Compute pooled A and B accuracy in percent and A minus B after standardizing both to a 50/50 easy/hard mixture. Explain the confounder.\n\nPapers:\n- D-research-composition-05-01-source_1.pdf\n- D-research-composition-05-02-source_2.pdf\n- D-research-composition-05-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "read[2]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "c1c95b592e75",
+     "question": "Evidence for or against this claim: Answer the question using only the papers in this directory.\n\nAudit the assertion that pooled accuracy proves B is a better method on comparable populations. Compute pooled A and B accuracy in percent and A minus B after standardizing both to a 50/50 easy/hard mixture. Explain the confounder.\n\nPapers:\n- D-research-composition-05-01-source_1.pdf\n- D-research-composition-05-02-source_2.pdf\n- D-research-composition-05-03-source_3.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "evidence",
+     "read"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "The goal is a claim to check. Start with exactly one line 'Verdict: SUPPORTED', 'Verdict: REFUTED', 'Verdict: MIXED' or 'Verdict: NOT ENOUGH EVIDENCE'. Then list the evidence for and the evidence against, each point cited. Use NOT ENOUGH EVIDENCE whenever the passages do not address the claim; never decide from outside knowledge."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   }
+  ]
+ },
+ "result": {
+  "answer": "Verdict: REFUTED\n\nA 的合并准确率为 32%，B 为 83%。按易、难各占 50% 标准化后，A 比 B 高 5 个百分点。[S:b6c81e1f89a1#2] [S:c1c95b592e75#2] [S:c9b57f90319c#2]\n\n**支持证据（仅支持 B 的合并准确率更高）**\n\n- A 在简单组预测 100 次，答对 95 次，在困难组预测 900 次，答对 225 次，合并准确率为 320/1,000＝32%。[S:b6c81e1f89a1#2]（D-research-composition-05-02-source_2.pdf，第 1 页，“Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25% correct.”）\n- B 在简单组预测 900 次，答对 810 次，在困难组预测 100 次，答对 20 次，合并准确率为 830/1,000＝83%。[S:c1c95b592e75#2]（D-research-composition-05-03-source_3.pdf，第 1 页，“Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20% correct.”）\n\n**反对证据**\n\n- 难度构成是混杂因素。A 的简单组和困难组分别占 10% 和 90%，B 则分别占 90% 和 10%。两种方法在简单组的准确率都更高，因此 B 的合并准确率主要由准确率较高的简单组决定，A 的则主要由准确率较低的困难组决定。[S:b6c81e1f89a1#2] [S:c1c95b592e75#2]（D-research-composition-05-02-source_2.pdf，第 1 页，“Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25% correct.”；D-research-composition-05-03-source_3.pdf，第 1 页，“Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20% correct.”）\n- 按审计方案给两组各 50% 权重，A 的准确率为 (95%＋25%)/2＝60%，B 为 (90%＋20%)/2＝55%。A 在两个难度组内均领先 5 个百分点，因此合并结果不能证明 B 在难度构成相同的总体上更好。[S:c9b57f90319c#2] [S:b6c81e1f89a1#2] [S:c1c95b592e75#2]（D-research-composition-05-01-source_1.pdf，第 1 页，“Accuracy must be compared on the same easy/hard mixture. For the standardized comparison assign weight 0.5 to each stratum.”；D-research-composition-05-02-source_2.pdf，第 1 页，“Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25% correct.”；D-research-composition-05-03-source_3.pdf，第 1 页，“Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20% correct.”）",
+  "claims": [
+   {
+    "text": "A 在简单组的 100 次预测中答对 95 次。",
+    "span_ids": [
+     "b6c81e1f89a1#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "简单组 100 次预测的正确率为 95%，即答对 95 次。"
+   },
+   {
+    "text": "A 在困难组的 900 次预测中答对 225 次。",
+    "span_ids": [
+     "b6c81e1f89a1#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "困难组 900 次预测的正确率为 25%，即答对 225 次。"
+   },
+   {
+    "text": "B 在简单组的 900 次预测中答对 810 次。",
+    "span_ids": [
+     "c1c95b592e75#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "简单组 900 次预测的正确率为 90%，即答对 810 次。"
+   },
+   {
+    "text": "B 在困难组的 100 次预测中答对 20 次。",
+    "span_ids": [
+     "c1c95b592e75#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "困难组 100 次预测的正确率为 20%，即答对 20 次。"
+   },
+   {
+    "text": "A 的合并准确率为 32%。",
+    "span_ids": [
+     "b6c81e1f89a1#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "两组合计答对 320 次，共 1000 次，准确率为 32%。"
+   },
+   {
+    "text": "B 的合并准确率为 83%。",
+    "span_ids": [
+     "c1c95b592e75#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "两组合计答对 830 次，共 1000 次，准确率为 83%。"
+   },
+   {
+    "text": "A 的评估样本中，简单组占 10%，困难组占 90%。",
+    "span_ids": [
+     "b6c81e1f89a1#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "全部 1000 个样本中，简单组有 100 个，困难组有 900 个。"
+   },
+   {
+    "text": "B 的评估样本中，简单组占 90%，困难组占 10%。",
+    "span_ids": [
+     "c1c95b592e75#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "全部 1000 个样本中，简单组有 900 个，困难组有 100 个。"
+   },
+   {
+    "text": "审计方案规定标准化时简单组和困难组各占 50% 权重。",
+    "span_ids": [
+     "c9b57f90319c#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "审计方案明确规定标准化比较时两组权重各为 0.5。"
+   },
+   {
+    "text": "按简单组和困难组各占 50% 加权，A 的准确率为 60%。",
+    "span_ids": [
+     "b6c81e1f89a1#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "按题述权重，95% 和 25% 的平均值为 60%。"
+   },
+   {
+    "text": "按简单组和困难组各占 50% 加权，B 的准确率为 55%。",
+    "span_ids": [
+     "c1c95b592e75#2"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "按题述权重，90% 和 20% 的平均值为 55%。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "b6c81e1f89a1#2",
+    "paper_id": "b6c81e1f89a1",
+    "title": "research-composition-05 - source_2.md",
+    "page": 0,
+    "bbox": [
+     54.0,
+     66.36,
+     526.43,
+     240.85
+    ],
+    "text": "research-composition-05\nLegacy source filename: source_2.md. Stratum: composition.\nRendered evaluation source. This is not an original publication PDF. Question and gold are stored separately from this source\ndocument.\nControlled research case research-composition-05\nSynthetic evaluation material; not a real publication.\nPage 1\nMethod A results. Easy cases: 100 observations, 95% correct. Hard cases: 900 observations, 25%\ncorrect. Each stratum has equal weight within itself."
+   },
+   {
+    "id": "c1c95b592e75#2",
+    "paper_id": "c1c95b592e75",
+    "title": "research-composition-05 - source_3.md",
+    "page": 0,
+    "bbox": [
+     54.0,
+     66.36,
+     526.43,
+     240.85
+    ],
+    "text": "research-composition-05\nLegacy source filename: source_3.md. Stratum: composition.\nRendered evaluation source. This is not an original publication PDF. Question and gold are stored separately from this source\ndocument.\nControlled research case research-composition-05\nSynthetic evaluation material; not a real publication.\nPage 1\nMethod B results. Easy cases: 900 observations, 90% correct. Hard cases: 100 observations, 20%\ncorrect. The pooled headline did not adjust for case difficulty."
+   },
+   {
+    "id": "c9b57f90319c#2",
+    "paper_id": "c9b57f90319c",
+    "title": "research-composition-05 - source_1.md",
+    "page": 0,
+    "bbox": [
+     54.0,
+     66.36,
+     526.43,
+     240.85
+    ],
+    "text": "research-composition-05\nLegacy source filename: source_1.md. Stratum: composition.\nRendered evaluation source. This is not an original publication PDF. Question and gold are stored separately from this source\ndocument.\nControlled research case research-composition-05\nSynthetic evaluation material; not a real publication.\nPage 1\nAudit protocol. Accuracy must be compared on the same easy/hard mixture. For the standardized\ncomparison assign weight 0.5 to each stratum. Counts are evaluation cases, not training cases."
+   }
+  ],
+  "sub_questions": [
+   "How many predictions did A and B make and get right in each difficulty stratum, and what are their pooled accuracies in percent?",
+   "What is A’s accuracy minus B’s, in percentage points, after weighting the easy and hard strata equally for both methods?",
+   "How did the easy/hard mix differ between A and B, and does the pooled comparison establish that B is better on comparable populations?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.claim-verification",
+  "loop": "reflexion",
+  "reason": "The goal is to test whether the specified papers support the assertion that B is better on comparable populations by standardizing accuracy to a common difficulty mix.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 9,
+  "max_steps": 16,
+  "llm_calls": 10,
+  "max_llm_calls": 40,
+  "tokens_est": 16041,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795578939.5115345,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795578955.758131,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.claim-verification, loop=reflexion: The goal is to test whether the specified papers support the assertion that B is better on comparable populations by standardizing accuracy to a common difficulty mix."
+  },
+  {
+   "ts": 1795578955.758131,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow claim-verification: 7 step(s)"
+  },
+  {
+   "ts": 1795578955.7609959,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795578975.4371235,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 3 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795578975.4371235,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4371235,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4544694,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4544694,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4544694,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4691203,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4691203,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.4691203,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.483259,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 papers",
+   "step_id": "find[2]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795578975.483259,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795578992.2577958,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 3 candidate(s): 3 accepted (0 to import), 3 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795578992.2577958,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2577958,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[2]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795578992.2778203,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795578992.2887483,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795578992.2887483,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795578992.2887483,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[2]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795578992.2887483,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[2]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795579011.5909073,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795579011.748927,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 findings",
+   "step_id": "read[2]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795579013.7394977,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "3 findings",
+   "step_id": "read[1]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795579013.7394977,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795579013.7394977,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795579013.7394977,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795579059.2047665,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "11 claim(s) over 6 evidence span(s)"
+  },
+  {
+   "ts": 1795579059.2047665,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 11 claim(s)"
+  },
+  {
+   "ts": 1795579089.5030868,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "11 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795579089.5030868,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "coverage 1.00 >= 0.9; stopping"
+  },
+  {
+   "ts": 1795579089.5030868,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 11 claim(s), 3 citation(s)"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-01",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Transformer (base) 27.3; Transformer (big) 28.4; mean ConvS2S single model (40K BPE) 25.16; eight-model ConvS2S ensemble in its own paper 26.43; ConvS2S ensemble in the Transformer comparison table 26.36.",
+    "citations": [
+      {
+        "claim": "The first BLEU column in the Transformer comparison table is English-to-German (1706.03762v7 pages 7-8).",
+        "paper": "1706.03762v7.pdf",
+        "page": 8,
+        "quote": "EN-DE EN-FR EN-DE EN-FR"
+      },
+      {
+        "claim": "Transformer (base) scores 27.3 (1706.03762v7 pages 7-8).",
+        "paper": "1706.03762v7.pdf",
+        "page": 8,
+        "quote": "Transformer (base model) 27.3 38.1 3.3 · 1018"
+      },
+      {
+        "claim": "Transformer (big) scores 28.4 (1706.03762v7 pages 7-8).",
+        "paper": "1706.03762v7.pdf",
+        "page": 8,
+        "quote": "Transformer (big) 28.4 41.8 2.3 · 1019"
+      },
+      {
+        "claim": "The ConvS2S ensemble entry in the Transformer comparison table is 26.36 (1706.03762v7 pages 7-8).",
+        "paper": "1706.03762v7.pdf",
+        "page": 8,
+        "quote": "ConvS2S Ensemble [9] 26.36 41.29 7.7 · 1019 1.2 · 1021"
+      },
+      {
+        "claim": "The 40K BPE single-model ConvS2S entry is 25.16 (1705.03122v3 pages 6-6).",
+        "paper": "1705.03122v3.pdf",
+        "page": 6,
+        "quote": "ConvS2S (BPE 40K) 25.16"
+      },
+      {
+        "claim": "The ConvS2S vocabulary uses 40,000 BPE subword types (1705.03122v3 pages 4-5).",
+        "paper": "1705.03122v3.pdf",
+        "page": 5,
+        "quote": "As vocabulary we use 40K sub-word types based on BPE."
+      },
+      {
+        "claim": "The single-model result is averaged over three runs (1705.03122v3 pages 5-6).",
+        "paper": "1705.03122v3.pdf",
+        "page": 5,
+        "quote": "We report average results over three runs of each model, where each differs only in the initial random seed."
+      },
+      {
+        "claim": "The ConvS2S paper's ensemble table reports 26.43 (1705.03122v3 pages 6-7).",
+        "paper": "1705.03122v3.pdf",
+        "page": 7,
+        "quote": "ConvS2S 26.43"
+      },
+      {
+        "claim": "The ensemble in the ConvS2S paper contains eight models (1705.03122v3 pages 6-7).",
+        "paper": "1705.03122v3.pdf",
+        "page": 7,
+        "quote": "Table 2. Accuracy of ensembles with eight models."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 157.68590833299095,
+    "tokens_in": 426322,
+    "tokens_out": 3352,
+    "tool_calls": 6,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Transformer (base) 27.3; Transformer (big) 28.4; mean ConvS2S single model (40K BPE) 25.16; eight-model ConvS2S ensemble in its own paper 26.43; ConvS2S ensemble in the Transformer comparison table 26.36.\",\n  \"explanation\": \"Table 2 of 1706.03762v7.pdf (p. 8) reports English-to-German BLEU scores of 27.3 for Transformer (base), 28.4 for Transformer (big), and 26.36 for the ConvS2S ensemble (1706.03762v7 pages 7-8). Table 1 of 1705.03122v3.pdf (p. 6) reports 25.16 for the single ConvS2S model with a 40,000-subword byte-pair encoding (BPE) vocabulary, averaged over three runs as specified on p. 5 (1705.03122v3 pages 6-6, 1705.03122v3 pages 4-5, 1705.03122v3 pages 5-6). Table 2 of 1705.03122v3.pdf (p. 7) reports 26.43 for the eight-model ConvS2S ensemble (1705.03122v3 pages 6-7).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The first BLEU column in the Transformer comparison table is English-to-German (1706.03762v7 pages 7-8).\",\n      \"paper\": \"1706.03762v7.pdf\",\n      \"page\": 8,\n      \"quote\": \"EN-DE EN-FR EN-DE EN-FR\"\n    },\n    {\n      \"claim\": \"Transformer (base) scores 27.3 (1706.03762v7 pages 7-8).\",\n      \"paper\": \"1706.03762v7.pdf\",\n      \"page\": 8,\n      \"quote\": \"Transformer (base model) 27.3 38.1 3.3 · 1018\"\n    },\n    {\n      \"claim\": \"Transformer (big) scores 28.4 (1706.03762v7 pages 7-8).\",\n      \"paper\": \"1706.03762v7.pdf\",\n      \"page\": 8,\n      \"quote\": \"Transformer (big) 28.4 41.8 2.3 · 1019\"\n    },\n    {\n      \"claim\": \"The ConvS2S ensemble entry in the Transformer comparison table is 26.36 (1706.03762v7 pages 7-8).\",\n      \"paper\": \"1706.03762v7.pdf\",\n      \"page\": 8,\n      \"quote\": \"ConvS2S Ensemble [9] 26.36 41.29 7.7 · 1019 1.2 · 1021\"\n    },\n    {\n      \"claim\": \"The 40K BPE single-model ConvS2S entry is 25.16 (1705.03122v3 pages 6-6).\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 6,\n      \"quote\": \"ConvS2S (BPE 40K) 25.16\"\n    },\n    {\n      \"claim\": \"The ConvS2S vocabulary uses 40,000 BPE subword types (1705.03122v3 pages 4-5).\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 5,\n      \"quote\": \"As vocabulary we use 40K sub-word types based on BPE.\"\n    },\n    {\n      \"claim\": \"The single-model result is averaged over three runs (1705.03122v3 pages 5-6).\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 5,\n      \"quote\": \"We report average results over three runs of each model, where each differs only in the initial random seed.\"\n    },\n    {\n      \"claim\": \"The ConvS2S paper's ensemble table reports 26.43 (1705.03122v3 pages 6-7).\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"ConvS2S 26.43\"\n    },\n    {\n      \"claim\": \"The ensemble in the ConvS2S paper contains eight models (1705.03122v3 pages 6-7).\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"Table 2. Accuracy of ensembles with eight models.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.785,
+      "indexed_chunks": {
+        "1705.03122v3.pdf": 17,
+        "1706.03762v7.pdf": 12
+      }
+    },
+    "explanation": "Table 2 of 1706.03762v7.pdf (p. 8) reports English-to-German BLEU scores of 27.3 for Transformer (base), 28.4 for Transformer (big), and 26.36 for the ConvS2S ensemble (1706.03762v7 pages 7-8). Table 1 of 1705.03122v3.pdf (p. 6) reports 25.16 for the single ConvS2S model with a 40,000-subword byte-pair encoding (BPE) vocabulary, averaged over three runs as specified on p. 5 (1705.03122v3 pages 6-6, 1705.03122v3 pages 4-5, 1705.03122v3 pages 5-6). Table 2 of 1705.03122v3.pdf (p. 7) reports 26.43 for the eight-model ConvS2S ensemble (1705.03122v3 pages 6-7).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 9,
+    "located": 9,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

@@ -1,0 +1,266 @@
+{
+ "id": "41be670dac0341d6b147ff96c6279d0e",
+ "goal": "Answer the question using only the papers in this directory.\n\nWhich baseline uses a cutoff on the classifier's own probability estimate?\n\nPapers:\n- paper-1909.02027.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "8f4772701a72"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795562076.4778826,
+ "finished_at": 1795562166.7266123,
+ "plan": {
+  "sub_questions": [
+   "Which baseline uses a threshold on the classifier's predicted probability?",
+   "What verbatim passage names the baseline and describes the cutoff, and on which 1-based PDF page does it appear?"
+  ],
+  "steps": [
+   {
+    "id": "s0",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "Answer the question using only the papers in this directory.\n\nWhich baseline uses a cutoff on the classifier's own probability estimate?\n\nPapers:\n- paper-1909.02027.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+     "k": 8
+    },
+    "purpose": "seed evidence for the goal",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s1",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "out-of-scope baseline threshold classifier predicted probability confidence",
+     "paper_ids": [
+      "8f4772701a72"
+     ],
+     "k": 6
+    },
+    "purpose": "Find the baseline name and a verbatim description of its cutoff with the PDF page number.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   },
+   {
+    "id": "s2",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "maximum softmax probability highest predicted intent score reject out-of-scope",
+     "paper_ids": [
+      "8f4772701a72"
+     ],
+     "k": 6
+    },
+    "purpose": "Find passages that describe the probability being thresholded using alternate terminology.",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1
+   }
+  ]
+ },
+ "result": {
+  "answer": "{\"answer\":\"oos-threshold\",\"explanation\":\"paper-1909.02027.pdf 第 2 页明确说明，oos-threshold 对分类器自身的概率估计值应用阈值。 [S:8f4772701a72#4]\",\"verdict\":null,\"citations\":[{\"claim\":\"oos-threshold 对分类器自身的概率估计值应用阈值。\",\"paper\":\"paper-1909.02027.pdf\",\"page\":2,\"quote\":\"(2) oos-threshold, where we use a threshold on the classifier's probability estimate\"}],\"confidence\":1}",
+  "claims": [
+   {
+    "text": "oos-threshold 基线对分类器自身的概率估计值应用阈值。",
+    "span_ids": [
+     "8f4772701a72#4"
+    ],
+    "verdict": "supported",
+    "confidence": 1.0,
+    "note": "引文明确说明 oos-threshold 对分类器的概率估计值应用阈值。"
+   },
+   {
+    "text": "说明 oos-threshold 如何使用阈值的原文位于 paper-1909.02027.pdf 第 2 页。",
+    "span_ids": [
+     "8f4772701a72#4"
+    ],
+    "verdict": "partial",
+    "confidence": 1.0,
+    "note": "引文标注为第 2 页，但未注明 PDF 文件名。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "8f4772701a72#4",
+    "paper_id": "8f4772701a72",
+    "title": "An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction",
+    "page": 1,
+    "bbox": [
+     50.0,
+     323.62,
+     547.03,
+     394.42
+    ],
+    "text": "We use three baseline approaches for the task of predicting whether a query is out-of-scope: (1)\noos-train, where we train an additional (i.e. 151st) intent on out-of-scope training data; (2) oos-threshold,\nwhere we use a threshold on the classifier's probability estimate; and (3) oos-binary, a two-stage\nprocess where we first classify a query as in- or out-of-scope, then classify it into one of the 150 intents\nif classified as in-scope."
+   }
+  ],
+  "sub_questions": [
+   "Which baseline uses a threshold on the classifier's predicted probability?",
+   "What verbatim passage names the baseline and describes the cutoff, and on which 1-based PDF page does it appear?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": null,
+  "loop": "plan-execute-verify",
+  "reason": "The question asks for the name of a baseline described in a specific paper.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 3,
+  "max_steps": 16,
+  "llm_calls": 5,
+  "max_llm_calls": 40,
+  "tokens_est": 9587,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795562076.4917247,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795562092.6967187,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=generic, loop=plan-execute-verify: The question asks for the name of a baseline described in a specific paper."
+  },
+  {
+   "ts": 1795562092.6967187,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562092.6967187,
+   "phase": "execute",
+   "status": "started",
+   "detail": "seed evidence for the goal",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562092.6967187,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "s0",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562092.6967187,
+   "phase": "plan",
+   "status": "started",
+   "detail": "planning"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "2 sub-question(s), 2 step(s)"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find the baseline name and a verbatim description of its cutoff with the PDF page number.",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "s1",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "execute",
+   "status": "started",
+   "detail": "Find passages that describe the probability being thresholded using alternate terminology.",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "s2",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795562112.9887702,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795562134.1232374,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "2 claim(s) over 6 evidence span(s)"
+  },
+  {
+   "ts": 1795562134.1232374,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 2 claim(s)"
+  },
+  {
+   "ts": 1795562150.5076299,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "1 supported, 1 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795562150.5076299,
+   "phase": "reflect",
+   "status": "started",
+   "detail": "checking coverage"
+  },
+  {
+   "ts": 1795562166.7266123,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "stop: Span 8f4772701a72#4 answers both sub-questions. It appears on page 2 of paper-1909.02027.pdf (zero-based page index 1) and reads: \"(2) oos-threshold,\nwhere we use a threshold on the classifier's probability estimate;\""
+  },
+  {
+   "ts": 1795562166.7266123,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 2 claim(s), 1 citation(s)"
+  }
+ ]
+}

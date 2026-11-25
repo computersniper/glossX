@@ -1,0 +1,57 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "SF-H05",
+  "suite": "scifact",
+  "kind": "claim",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 1,
+  "output": {
+    "answer": "The compound claim is refuted (paper-1802.07862 pages 1-2, paper-1912.08960 pages 1-2).",
+    "citations": [
+      {
+        "claim": "SnapCaptions releases obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2).",
+        "paper": "paper-1802.07862.pdf",
+        "page": 2,
+        "quote": "only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available"
+      },
+      {
+        "claim": "Evaluated models receive only test images as input at test time (paper-1912.08960 pages 1-2).",
+        "paper": "paper-1912.08960.pdf",
+        "page": 2,
+        "quote": "At test time, only the test images are available to the evaluated models."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 68.8566416670219,
+    "tokens_in": 113845,
+    "tokens_out": 1042,
+    "tool_calls": 5,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"The compound claim is refuted (paper-1802.07862 pages 1-2, paper-1912.08960 pages 1-2).\",\n  \"explanation\": \"SnapCaptions releases obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2). In the GTD experiments, evaluated models receive only test images, which rules out supplying one of the ten reference captions alongside the image (paper-1912.08960 pages 1-2).\",\n  \"verdict\": \"REFUTED\",\n  \"citations\": [\n    {\n      \"claim\": \"SnapCaptions releases obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2).\",\n      \"paper\": \"paper-1802.07862.pdf\",\n      \"page\": 2,\n      \"quote\": \"only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available\"\n    },\n    {\n      \"claim\": \"Evaluated models receive only test images as input at test time (paper-1912.08960 pages 1-2).\",\n      \"paper\": \"paper-1912.08960.pdf\",\n      \"page\": 2,\n      \"quote\": \"At test time, only the test images are available to the evaluated models.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "structured_verdict": "REFUTED",
+      "native_status": "success",
+      "indexing_s": 0.162,
+      "indexed_chunks": {
+        "paper-1802.07862.pdf": 1,
+        "paper-1912.08960.pdf": 1
+      }
+    },
+    "explanation": "SnapCaptions releases obfuscated visual descriptors extracted from pretrained InceptionNet (paper-1802.07862 pages 1-2). In the GTD experiments, evaluated models receive only test images, which rules out supplying one of the ten reference captions alongside the image (paper-1912.08960 pages 1-2).",
+    "verdict": "REFUTED"
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "pred_label": "REFUTED",
+    "gold_label": "REFUTED",
+    "label_correct": true,
+    "citations": 2,
+    "located": 2,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

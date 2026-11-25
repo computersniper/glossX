@@ -1,0 +1,55 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-02",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Transformer: beam width 4, length penalty α = 0.6. ConvS2S: beam width 5, log-likelihood divided by |y|^α, with α tuned on newstest2015. No.",
+    "citations": [
+      {
+        "claim": "The Transformer uses beam width 4 and length penalty α = 0.6, selected on the development set.",
+        "paper": "1706.03762v7.pdf",
+        "page": 8,
+        "quote": "We\nused beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set."
+      },
+      {
+        "claim": "ConvS2S uses beam width 5.",
+        "paper": "1705.03122v3.pdf",
+        "page": 5,
+        "quote": "We use a beam\nof width 5."
+      },
+      {
+        "claim": "For WMT’14 English–German, ConvS2S divides log-likelihoods by |y|^α and reports tuning α on newstest2015 without giving its numeric value in the decoding description.",
+        "paper": "1705.03122v3.pdf",
+        "page": 5,
+        "quote": "For WMT’14\nEnglish-German we tune a length normalization constant\non a separate development set (newstest2015) and we nor-\nmalize log-likelihoods by |y|α (Wu et al., 2016)."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 166.67645191698102,
+    "tokens_in": 58749,
+    "tokens_out": 1182,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Transformer: beam width 4, length penalty α = 0.6. ConvS2S: beam width 5, log-likelihood divided by |y|^α, with α tuned on newstest2015. No.\",\n  \"explanation\": \"The Transformer reports a numeric penalty, while the ConvS2S decoding description gives the normalization formula and tuning set without specifying a numeric α. The beam widths also differ. Beam width affects which hypotheses are explored, and length adjustment affects how hypotheses are ranked, so the published BLEU gap alone cannot isolate the effect of replacing convolution with self-attention.\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The Transformer uses beam width 4 and length penalty α = 0.6, selected on the development set.\",\n      \"paper\": \"1706.03762v7.pdf\",\n      \"page\": 8,\n      \"quote\": \"We\\nused beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters\\nwere chosen after experimentation on the development set.\"\n    },\n    {\n      \"claim\": \"ConvS2S uses beam width 5.\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 5,\n      \"quote\": \"We use a beam\\nof width 5.\"\n    },\n    {\n      \"claim\": \"For WMT’14 English–German, ConvS2S divides log-likelihoods by |y|^α and reports tuning α on newstest2015 without giving its numeric value in the decoding description.\",\n      \"paper\": \"1705.03122v3.pdf\",\n      \"page\": 5,\n      \"quote\": \"For WMT’14\\nEnglish-German we tune a length normalization constant\\non a separate development set (newstest2015) and we nor-\\nmalize log-likelihoods by |y|α (Wu et al., 2016).\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.136
+    },
+    "explanation": "The Transformer reports a numeric penalty, while the ConvS2S decoding description gives the normalization formula and tuning set without specifying a numeric α. The beam widths also differ. Beam width affects which hypotheses are explored, and length adjustment affects how hypotheses are ranked, so the published BLEU gap alone cannot isolate the effect of replacing convolution with self-attention.",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 3,
+    "located": 3,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

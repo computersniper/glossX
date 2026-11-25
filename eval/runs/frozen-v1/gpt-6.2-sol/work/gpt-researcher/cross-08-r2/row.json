@@ -1,0 +1,73 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-08",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "output": {
+    "answer": "ResNet ILSVRC’15 ensemble: 3.57% on the ImageNet test set. Single-model DenseNet-201 on ImageNet validation: 6.34% single-crop and 5.54% 10-crop. No like-for-like advantage is established.",
+    "citations": [
+      {
+        "claim": "The ILSVRC’15 ResNet ensemble had 3.57% top-5 error on the ImageNet test set, reported by the test server.",
+        "paper": "1512.03385v1.pdf",
+        "page": 6,
+        "quote": "ResNet (ILSVRC’15)\n3.57\nTable 5. Error rates (%) of ensembles. The top-5 error is on the\ntest set of ImageNet and reported by the test server."
+      },
+      {
+        "claim": "The submission combined six models of different depths, including two 152-layer models.",
+        "paper": "1512.03385v1.pdf",
+        "page": 7,
+        "quote": "We\ncombine six models of different depth to form an ensemble\n(only with two 152-layer ones at the time of submitting)."
+      },
+      {
+        "claim": "DenseNet-201’s top-5 entries in Table 3 are 6.34% and 5.54%.",
+        "paper": "1608.06993v5.pdf",
+        "page": 6,
+        "quote": "DenseNet-201 22.58 / 21.46 6.34 / 5.54"
+      },
+      {
+        "claim": "Table 3 reports ImageNet validation errors in single-crop, then 10-crop order.",
+        "paper": "1608.06993v5.pdf",
+        "page": 6,
+        "quote": "Table 3: The top-1 and top-5 error rates on the\nImageNet validation set, with single-crop / 10-\ncrop testing."
+      },
+      {
+        "claim": "The DenseNet paper describes DenseNet-201 as one model.",
+        "paper": "1608.06993v5.pdf",
+        "page": 7,
+        "quote": "DenseNet-201 with 20M parameters model"
+      },
+      {
+        "claim": "DenseNet evaluated on the ILSVRC 2012 validation split using 224×224 crops.",
+        "paper": "1608.06993v5.pdf",
+        "page": 5,
+        "quote": "The ILSVRC 2012 classiﬁcation dataset [2]\nconsists 1.2 million images for training, and 50,000 for val-\nidation, from 1, 000 classes. We adopt the same data aug-\nmentation scheme for training images as in [8, 11, 12], and\napply a single-crop or 10-crop with size 224×224 at test\ntime. Following [11, 12, 13], we report classiﬁcation errors\non the validation set."
+      }
+    ],
+    "confidence": 0.99,
+    "latency_s": 53.40262095897924,
+    "tokens_in": 62973,
+    "tokens_out": 1467,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ResNet ILSVRC’15 ensemble: 3.57% on the ImageNet test set. Single-model DenseNet-201 on ImageNet validation: 6.34% single-crop and 5.54% 10-crop. No like-for-like advantage is established.\",\n  \"explanation\": \"The ResNet submission combined six models of different depths, including two 152-layer models, and its score came from the ImageNet test server (1512.03385v1.pdf, pp. 6–7). DenseNet-201 used one model with 224×224 crops on the ILSVRC 2012 validation set (1608.06993v5.pdf, pp. 5–7). The different splits and the ensemble versus single-model setups prevent a like-for-like comparison.\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The ILSVRC’15 ResNet ensemble had 3.57% top-5 error on the ImageNet test set, reported by the test server.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 6,\n      \"quote\": \"ResNet (ILSVRC’15)\\n3.57\\nTable 5. Error rates (%) of ensembles. The top-5 error is on the\\ntest set of ImageNet and reported by the test server.\"\n    },\n    {\n      \"claim\": \"The submission combined six models of different depths, including two 152-layer models.\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 7,\n      \"quote\": \"We\\ncombine six models of different depth to form an ensemble\\n(only with two 152-layer ones at the time of submitting).\"\n    },\n    {\n      \"claim\": \"DenseNet-201’s top-5 entries in Table 3 are 6.34% and 5.54%.\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 6,\n      \"quote\": \"DenseNet-201 22.58 / 21.46 6.34 / 5.54\"\n    },\n    {\n      \"claim\": \"Table 3 reports ImageNet validation errors in single-crop, then 10-crop order.\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 6,\n      \"quote\": \"Table 3: The top-1 and top-5 error rates on the\\nImageNet validation set, with single-crop / 10-\\ncrop testing.\"\n    },\n    {\n      \"claim\": \"The DenseNet paper describes DenseNet-201 as one model.\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 7,\n      \"quote\": \"DenseNet-201 with 20M parameters model\"\n    },\n    {\n      \"claim\": \"DenseNet evaluated on the ILSVRC 2012 validation split using 224×224 crops.\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 5,\n      \"quote\": \"The ILSVRC 2012 classiﬁcation dataset [2]\\nconsists 1.2 million images for training, and 50,000 for val-\\nidation, from 1, 000 classes. We adopt the same data aug-\\nmentation scheme for training images as in [8, 11, 12], and\\napply a single-crop or 10-crop with size 224×224 at test\\ntime. Following [11, 12, 13], we report classiﬁcation errors\\non the validation set.\"\n    }\n  ],\n  \"confidence\": 0.99\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.171
+    },
+    "explanation": "The ResNet submission combined six models of different depths, including two 152-layer models, and its score came from the ImageNet test server (1512.03385v1.pdf, pp. 6–7). DenseNet-201 used one model with 224×224 crops on the ILSVRC 2012 validation set (1608.06993v5.pdf, pp. 5–7). The different splits and the ensemble versus single-model setups prevent a like-for-like comparison.",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 6,
+    "located": 6,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

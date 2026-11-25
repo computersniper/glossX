@@ -1,0 +1,71 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-06",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Exact Match is the percentage of predictions that exactly match any reference answer. Token-overlap F1 is the mean across questions of the highest bag-of-tokens F1 against any reference answer. In SQuAD 2.0, both metrics give a correct abstention 1 and a nonempty answer to an unanswerable item 0. The test threshold is chosen separately for each model to maximize development-set F1.",
+    "citations": [
+      {
+        "claim": "Both original metrics ignore punctuation and articles (1606.05250v3 pages 7-8).",
+        "paper": "1606.05250v3.pdf",
+        "page": 7,
+        "quote": "Both metrics ignore punctuations and articles (a, an, the)."
+      },
+      {
+        "claim": "Exact Match measures the percentage of predictions that exactly match any reference answer (1606.05250v3 pages 7-8).",
+        "paper": "1606.05250v3.pdf",
+        "page": 7,
+        "quote": "This metric measures the percentage of predictions that match any one of the ground truth answers exactly."
+      },
+      {
+        "claim": "Token-overlap F1 averages the best bag-of-tokens F1 for each question across all questions (1606.05250v3 pages 7-8).",
+        "paper": "1606.05250v3.pdf",
+        "page": 7,
+        "quote": "We treat the prediction and ground truth as bags of tokens, and compute their F1. We take the maximum F1 over all of the ground truth answers for a given question, and then average over all of the questions."
+      },
+      {
+        "claim": "Both metrics give 1 for correct abstention and 0 for a nonempty answer to an unanswerable item (1806.03822v1 pages 4-5).",
+        "paper": "1806.03822v1.pdf",
+        "page": 4,
+        "quote": "For negative examples, abstaining receives a score of 1, and any other response gets 0, for both exact match and F1."
+      },
+      {
+        "claim": "The test threshold is selected separately for each model by maximizing development-set F1 (1806.03822v1 pages 4-5).",
+        "paper": "1806.03822v1.pdf",
+        "page": 4,
+        "quote": "We tune this threshold separately for each model on the development set. When evaluating on the test set, we use the threshold that maximizes F1 score on the development set."
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 96.93899399999646,
+    "tokens_in": 244456,
+    "tokens_out": 2382,
+    "tool_calls": 5,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Exact Match is the percentage of predictions that exactly match any reference answer. Token-overlap F1 is the mean across questions of the highest bag-of-tokens F1 against any reference answer. In SQuAD 2.0, both metrics give a correct abstention 1 and a nonempty answer to an unanswerable item 0. The test threshold is chosen separately for each model to maximize development-set F1.\",\n  \"explanation\": \"Both original metrics ignore punctuation and the articles a, an, and the. Exact Match counts a prediction as correct if it matches any reference, while token-overlap F1 takes the best reference score for each question before averaging across questions (1606.05250v3 pages 7-8). On unanswerable SQuAD 2.0 items, both metrics award 1 for abstaining and 0 for a nonempty answer. Each model uses the threshold that maximizes its development-set F1 when evaluated on the test set (1806.03822v1 pages 4-5).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"Both original metrics ignore punctuation and articles (1606.05250v3 pages 7-8).\",\n      \"paper\": \"1606.05250v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"Both metrics ignore punctuations and articles (a, an, the).\"\n    },\n    {\n      \"claim\": \"Exact Match measures the percentage of predictions that exactly match any reference answer (1606.05250v3 pages 7-8).\",\n      \"paper\": \"1606.05250v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"This metric measures the percentage of predictions that match any one of the ground truth answers exactly.\"\n    },\n    {\n      \"claim\": \"Token-overlap F1 averages the best bag-of-tokens F1 for each question across all questions (1606.05250v3 pages 7-8).\",\n      \"paper\": \"1606.05250v3.pdf\",\n      \"page\": 7,\n      \"quote\": \"We treat the prediction and ground truth as bags of tokens, and compute their F1. We take the maximum F1 over all of the ground truth answers for a given question, and then average over all of the questions.\"\n    },\n    {\n      \"claim\": \"Both metrics give 1 for correct abstention and 0 for a nonempty answer to an unanswerable item (1806.03822v1 pages 4-5).\",\n      \"paper\": \"1806.03822v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"For negative examples, abstaining receives a score of 1, and any other response gets 0, for both exact match and F1.\"\n    },\n    {\n      \"claim\": \"The test threshold is selected separately for each model by maximizing development-set F1 (1806.03822v1 pages 4-5).\",\n      \"paper\": \"1806.03822v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"We tune this threshold separately for each model on the development set. When evaluating on the test set, we use the threshold that maximizes F1 score on the development set.\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.341,
+      "indexed_chunks": {
+        "1606.05250v3.pdf": 11,
+        "1806.03822v1.pdf": 8
+      }
+    },
+    "explanation": "Both original metrics ignore punctuation and the articles a, an, and the. Exact Match counts a prediction as correct if it matches any reference, while token-overlap F1 takes the best reference score for each question before averaging across questions (1606.05250v3 pages 7-8). On unanswerable SQuAD 2.0 items, both metrics award 1 for abstaining and 0 for a nonempty answer. Each model uses the threshold that maximizes its development-set F1 when evaluated on the test set (1806.03822v1 pages 4-5).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 5,
+    "located": 5,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

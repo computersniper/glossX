@@ -1,0 +1,73 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-03",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "BERT alone uses next sentence prediction. BERT fixes masks during preprocessing, RoBERTa resamples them each time a sequence is fed to the model, and both use masked language modeling (MLM).",
+    "citations": [
+      {
+        "claim": "BERT’s training loss includes masked language modeling and next sentence prediction.",
+        "paper": "1810.04805v2.pdf",
+        "page": 13,
+        "quote": "training loss is the sum of the mean masked LM\nlikelihood and the mean next sentence prediction\nlikelihood."
+      },
+      {
+        "claim": "The final RoBERTa recipe uses dynamic masking and drops the next sentence prediction loss.",
+        "paper": "1907.11692v1.pdf",
+        "page": 6,
+        "quote": "RoBERTa is trained with dynamic mask-\ning (Section 4.1), FULL-SENTENCES without NSP\nloss (Section 4.2)"
+      },
+      {
+        "claim": "The original BERT implementation chooses masks once during preprocessing.",
+        "paper": "1907.11692v1.pdf",
+        "page": 4,
+        "quote": "The orig-\ninal BERT implementation performed masking\nonce during data preprocessing, resulting in a sin-\ngle static mask."
+      },
+      {
+        "claim": "BERT duplicates the training data to provide multiple fixed masks per sequence and reuses those masks during training.",
+        "paper": "1907.11692v1.pdf",
+        "page": 4,
+        "quote": "training data\nwas duplicated 10 times so that each sequence is\nmasked in 10 different ways over the 40 epochs of\ntraining. Thus, each training sequence was seen\nwith the same mask four times during training."
+      },
+      {
+        "claim": "Dynamic masking generates a masking pattern each time a sequence is fed to the model.",
+        "paper": "1907.11692v1.pdf",
+        "page": 4,
+        "quote": "we generate the masking pattern every\ntime we feed a sequence to the model."
+      },
+      {
+        "claim": "RoBERTa retains BERT’s masked language modeling objective.",
+        "paper": "1907.11692v1.pdf",
+        "page": 8,
+        "quote": "RoBERTa uses\nthe same masked language modeling pretrain-\ning objective and architecture as BERTLARGE"
+      }
+    ],
+    "confidence": 1.0,
+    "latency_s": 162.83278291698662,
+    "tokens_in": 64317,
+    "tokens_out": 1130,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"BERT alone uses next sentence prediction. BERT fixes masks during preprocessing, RoBERTa resamples them each time a sequence is fed to the model, and both use masked language modeling (MLM).\",\n  \"explanation\": \"BERT’s training loss includes next sentence prediction, and the final RoBERTa recipe drops it [1, 2]. BERT chooses masks during preprocessing and reuses them during training, with duplicated data providing multiple fixed masks for each sequence [3, 4]. RoBERTa generates a new masking pattern each time it feeds a sequence to the model [2, 5]. Both retain masked language modeling [1, 6].\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"BERT’s training loss includes masked language modeling and next sentence prediction.\",\n      \"paper\": \"1810.04805v2.pdf\",\n      \"page\": 13,\n      \"quote\": \"training loss is the sum of the mean masked LM\\nlikelihood and the mean next sentence prediction\\nlikelihood.\"\n    },\n    {\n      \"claim\": \"The final RoBERTa recipe uses dynamic masking and drops the next sentence prediction loss.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 6,\n      \"quote\": \"RoBERTa is trained with dynamic mask-\\ning (Section 4.1), FULL-SENTENCES without NSP\\nloss (Section 4.2)\"\n    },\n    {\n      \"claim\": \"The original BERT implementation chooses masks once during preprocessing.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"The orig-\\ninal BERT implementation performed masking\\nonce during data preprocessing, resulting in a sin-\\ngle static mask.\"\n    },\n    {\n      \"claim\": \"BERT duplicates the training data to provide multiple fixed masks per sequence and reuses those masks during training.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"training data\\nwas duplicated 10 times so that each sequence is\\nmasked in 10 different ways over the 40 epochs of\\ntraining. Thus, each training sequence was seen\\nwith the same mask four times during training.\"\n    },\n    {\n      \"claim\": \"Dynamic masking generates a masking pattern each time a sequence is fed to the model.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 4,\n      \"quote\": \"we generate the masking pattern every\\ntime we feed a sequence to the model.\"\n    },\n    {\n      \"claim\": \"RoBERTa retains BERT’s masked language modeling objective.\",\n      \"paper\": \"1907.11692v1.pdf\",\n      \"page\": 8,\n      \"quote\": \"RoBERTa uses\\nthe same masked language modeling pretrain-\\ning objective and architecture as BERTLARGE\"\n    }\n  ],\n  \"confidence\": 1\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.124
+    },
+    "explanation": "BERT’s training loss includes next sentence prediction, and the final RoBERTa recipe drops it [1, 2]. BERT chooses masks during preprocessing and reuses them during training, with duplicated data providing multiple fixed masks for each sequence [3, 4]. RoBERTa generates a new masking pattern each time it feeds a sequence to the model [2, 5]. Both retain masked language modeling [1, 6].",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 6,
+    "located": 6,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

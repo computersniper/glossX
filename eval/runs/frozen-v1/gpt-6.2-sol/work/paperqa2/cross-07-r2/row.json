@@ -1,0 +1,71 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "cross-07",
+  "suite": "cross-paper-qa",
+  "kind": "qa",
+  "system": "paperqa2",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "output": {
+    "answer": "ResNet adds the identity shortcut and residual output element-wise. A DenseNet layer receives the concatenated outputs of all preceding layers in its dense block, making earlier feature maps directly available for reuse.",
+    "citations": [
+      {
+        "claim": "The ResNet identity shortcut supplies x to the element-wise sum with F(x) (1512.03385v1 pages 3-3).",
+        "paper": "1512.03385v1.pdf",
+        "page": 3,
+        "quote": "The operation F + x is performed by a shortcut connection and element-wise addition."
+      },
+      {
+        "claim": "Identity addition requires matching dimensions (1512.03385v1 pages 3-3).",
+        "paper": "1512.03385v1.pdf",
+        "page": 3,
+        "quote": "The dimensions of x and F must be equal in Eqn.(1)."
+      },
+      {
+        "claim": "DenseNet concatenates the inputs to each layer (1608.06993v5 pages 6-7).",
+        "paper": "1608.06993v5.pdf",
+        "page": 7,
+        "quote": "the inputs to H𝓁(·) are concatenated instead of summed."
+      },
+      {
+        "claim": "A DenseNet layer can directly access feature maps from every earlier layer in its dense block (1608.06993v5 pages 6-7).",
+        "paper": "1608.06993v5.pdf",
+        "page": 7,
+        "quote": "As a direct consequence of the input concatenation, the feature-maps learned by any of the DenseNet layers can be accessed by all subsequent layers."
+      },
+      {
+        "claim": "Direct access to earlier feature maps encourages feature reuse (1608.06993v5 pages 6-7).",
+        "paper": "1608.06993v5.pdf",
+        "page": 7,
+        "quote": "This encourages feature reuse throughout the network, and leads to more compact models."
+      }
+    ],
+    "confidence": 0.95,
+    "latency_s": 195.10437933300273,
+    "tokens_in": 603732,
+    "tokens_out": 2819,
+    "tool_calls": 7,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"ResNet adds the identity shortcut and residual output element-wise. A DenseNet layer receives the concatenated outputs of all preceding layers in its dense block, making earlier feature maps directly available for reuse.\",\n  \"explanation\": \"In an identity ResNet block, the shortcut carries the input x unchanged, and element-wise addition requires x and the residual output F(x) to have matching dimensions (1512.03385v1 pages 3-3). In DenseNet, concatenation keeps each preceding layer’s feature maps separately accessible to subsequent layers, encouraging feature reuse (1608.06993v5 pages 6-7). The DenseNet page number is inferred from the excerpt’s layout (1608.06993v5 pages 6-7).\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The ResNet identity shortcut supplies x to the element-wise sum with F(x) (1512.03385v1 pages 3-3).\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 3,\n      \"quote\": \"The operation F + x is performed by a shortcut connection and element-wise addition.\"\n    },\n    {\n      \"claim\": \"Identity addition requires matching dimensions (1512.03385v1 pages 3-3).\",\n      \"paper\": \"1512.03385v1.pdf\",\n      \"page\": 3,\n      \"quote\": \"The dimensions of x and F must be equal in Eqn.(1).\"\n    },\n    {\n      \"claim\": \"DenseNet concatenates the inputs to each layer (1608.06993v5 pages 6-7).\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 7,\n      \"quote\": \"the inputs to H𝓁(·) are concatenated instead of summed.\"\n    },\n    {\n      \"claim\": \"A DenseNet layer can directly access feature maps from every earlier layer in its dense block (1608.06993v5 pages 6-7).\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 7,\n      \"quote\": \"As a direct consequence of the input concatenation, the feature-maps learned by any of the DenseNet layers can be accessed by all subsequent layers.\"\n    },\n    {\n      \"claim\": \"Direct access to earlier feature maps encourages feature reuse (1608.06993v5 pages 6-7).\",\n      \"paper\": \"1608.06993v5.pdf\",\n      \"page\": 7,\n      \"quote\": \"This encourages feature reuse throughout the network, and leads to more compact models.\"\n    }\n  ],\n  \"confidence\": 0.95\n}",
+      "format_ok": true,
+      "native_status": "success",
+      "indexing_s": 0.676,
+      "indexed_chunks": {
+        "1512.03385v1.pdf": 18,
+        "1608.06993v5.pdf": 13
+      }
+    },
+    "explanation": "In an identity ResNet block, the shortcut carries the input x unchanged, and element-wise addition requires x and the residual output F(x) to have matching dimensions (1512.03385v1 pages 3-3). In DenseNet, concatenation keeps each preceding layer’s feature maps separately accessible to subsequent layers, encouraging feature reuse (1608.06993v5 pages 6-7). The DenseNet page number is inferred from the excerpt’s layout (1608.06993v5 pages 6-7).",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "citations": 5,
+    "located": 5,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}

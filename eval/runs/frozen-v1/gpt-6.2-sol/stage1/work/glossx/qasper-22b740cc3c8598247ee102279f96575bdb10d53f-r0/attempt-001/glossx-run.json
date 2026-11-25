@@ -1,0 +1,467 @@
+{
+ "id": "041ff938d9d5405e9b972a0dddb02c96",
+ "goal": "Answer the question using only the papers in this directory.\n\nDo they study numerical properties of their obtained vectors (such as orthogonality)?\n\nPapers:\n- D-qasper-22b740cc3c8598247ee102279f96575bdb10d53f-01-1801.10293.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}",
+ "paper_ids": [
+  "c4a97317f45b"
+ ],
+ "status": "completed",
+ "phase": "final",
+ "created_at": 1795575938.043165,
+ "finished_at": 1795576053.4370658,
+ "plan": {
+  "sub_questions": [
+   "What vectors does the paper obtain, and how are they constructed?",
+   "Do the authors analyze or measure orthogonality among the resulting vectors?",
+   "What other numerical properties of the resulting vectors, if any, do the authors evaluate?"
+  ],
+  "steps": [
+   {
+    "id": "plan",
+    "capability": "agent.planner",
+    "args": {},
+    "purpose": "workflow role: planner",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "plan"
+   },
+   {
+    "id": "find[0]",
+    "capability": "library.search",
+    "args": {
+     "query": "1801.10293 vectors orthogonal orthogonality",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "find[1]",
+    "capability": "library.search",
+    "args": {
+     "query": "1801.10293 vector norms inner products cosine similarity",
+     "k": 6
+    },
+    "purpose": "workflow step find",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "find"
+   },
+   {
+    "id": "screen",
+    "capability": "decider.screen",
+    "args": {
+     "max_candidates": 8,
+     "max_accept": 4
+    },
+    "purpose": "workflow role: screen",
+    "depends_on": [
+     "find"
+    ],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "screen"
+   },
+   {
+    "id": "evidence[0]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "1801.10293 vectors orthogonal orthogonality",
+     "paper_ids": [
+      "c4a97317f45b"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "evidence[1]",
+    "capability": "paper.search_spans",
+    "args": {
+     "query": "1801.10293 vector norms inner products cosine similarity",
+     "paper_ids": [
+      "c4a97317f45b"
+     ],
+     "k": 6
+    },
+    "purpose": "workflow step evidence",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "evidence"
+   },
+   {
+    "id": "read[0]",
+    "capability": "agent.reader",
+    "args": {
+     "paper_id": "c4a97317f45b",
+     "question": "Evidence for or against this claim: Answer the question using only the papers in this directory.\n\nDo they study numerical properties of their obtained vectors (such as orthogonality)?\n\nPapers:\n- D-qasper-22b740cc3c8598247ee102279f96575bdb10d53f-01-1801.10293.pdf\n\nBack every factual sentence with a citation: the paper's file name, the 1-based page and a verbatim quote from that page. Do not cite anything you did not read. For question answering, put only the shortest complete direct answer in answer: a yes/no, requested value, or concise phrase as appropriate. If the papers do not answer the question, use 'unanswerable'. Put reasoning, uncertainty, qualifications and citations in explanation and citations, not in answer. Do not shorten an answer by omitting requested parts. For non-claim tasks set verdict to null. Finish with one JSON object exactly in this shape:\n{\"answer\": \"<direct answer only>\", \"explanation\": \"<reasoning and limitations>\", \"verdict\": <\"SUPPORTED\", \"REFUTED\", \"NOT ENOUGH EVIDENCE\", or null>, \"citations\": [{\"claim\": \"<supported factual statement>\", \"paper\": \"<file name of the paper>\", \"page\": <1-based page>, \"quote\": \"<verbatim text from that page>\"}], \"confidence\": <0..1>}"
+    },
+    "purpose": "workflow step read",
+    "depends_on": [],
+    "status": "completed",
+    "round": 1,
+    "workflow_step": "read"
+   },
+   {
+    "id": "verify",
+    "capability": "agent.verifier",
+    "args": {},
+    "purpose": "workflow role: verifier",
+    "depends_on": [
+     "evidence",
+     "read"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "verify"
+   },
+   {
+    "id": "write",
+    "capability": "agent.writer",
+    "args": {
+     "instructions": "The goal is a claim to check. Start with exactly one line 'Verdict: SUPPORTED', 'Verdict: REFUTED', 'Verdict: MIXED' or 'Verdict: NOT ENOUGH EVIDENCE'. Then list the evidence for and the evidence against, each point cited. Use NOT ENOUGH EVIDENCE whenever the passages do not address the claim; never decide from outside knowledge."
+    },
+    "purpose": "workflow role: writer",
+    "depends_on": [
+     "verify"
+    ],
+    "status": "deferred",
+    "round": 1,
+    "workflow_step": "write"
+   }
+  ]
+ },
+ "result": {
+  "answer": "Verdict: SUPPORTED\n\n**支持证据**\n\n- 论文用双线性映射将短语成分的词向量组合成短语向量。 [S:c4a97317f45b#13]（D-qasper-22b740cc3c8598247ee102279f96575bdb10d53f-01-1801.10293.pdf，第 2 页：“Compositionality is modeled as a bilinear map”）\n- 作者计算成分词向量与短语向量之间的余弦相似度，并对各成分的相似度取平均，用于判断短语的组合性。 [S:c4a97317f45b#37]（D-qasper-22b740cc3c8598247ee102279f96575bdb10d53f-01-1801.10293.pdf，第 5 页：“the cosine similarity between the word and phrase representations”；“average the similarities across the constituents”）\n- 作者还在短语相似度任务中评估了从释义信息中学到的组合表示。 [S:c4a97317f45b#67]（D-qasper-22b740cc3c8598247ee102279f96575bdb10d53f-01-1801.10293.pdf，第 9 页：“the paraphrase-learned compositional representations performs as well on a phrase similarity task as the average human annotator”）\n\n**反对证据与局限**\n\n- 所给段落明确描述了词向量与短语向量之间的余弦相似度，但不足以确定作者是否对所得向量做过正交性检验。 [S:c4a97317f45b#37]（D-qasper-22b740cc3c8598247ee102279f96575bdb10d53f-01-1801.10293.pdf，第 5 页：“the cosine similarity between the word and phrase representations”）",
+  "claims": [
+   {
+    "text": "论文用双线性映射将短语成分的词向量组合成短语向量。",
+    "span_ids": [
+     "c4a97317f45b#13"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "引文明确将组合过程建模为双线性映射，把短语成分的词向量映射为短语向量。"
+   },
+   {
+    "text": "论文的类型级组合性模型对短语向量与各成分词向量之间的余弦相似度取平均。",
+    "span_ids": [
+     "c4a97317f45b#37"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "引文说明该模型计算短语向量与各成分词向量的余弦相似度，并对这些相似度取平均。"
+   },
+   {
+    "text": "作者在短语相似度任务中评估了从释义信息中学到的组合表示。",
+    "span_ids": [
+     "c4a97317f45b#67"
+    ],
+    "verdict": "supported",
+    "confidence": 0.99,
+    "note": "引文报告了利用释义信息学到的组合表示在短语相似度任务上的表现。"
+   }
+  ],
+  "rejected_claims": [],
+  "citations": [
+   {
+    "id": "c4a97317f45b#13",
+    "paper_id": "c4a97317f45b",
+    "title": "qasper-22b740cc3c8598247ee102279f96575bdb10d53f - 1801.10293.md",
+    "page": 1,
+    "bbox": [
+     54.0,
+     261.35,
+     538.37,
+     436.85
+    ],
+    "text": "[s1-p0] We formalize composition as a function INLINEFORM0 that maps INLINEFORM1 -dimensional\nvector representations of phrase constituents INLINEFORM2 to an INLINEFORM3 -dimensional vector\nrepresentation of the phrase, i.e., the composed representation. A phrase is defined as any contiguous\nsequence of words of length 2 or greater, and does not have to adhere to constituents in a phrase\nstructure grammar. This definition is in line with our MT application and ignores “gappy” noncontiguous\nphrases, but this pragmatic choice does exclude many verb-object relations BIBREF13 . We assume the\nexistence of word-level vector representations for every word in our vocabulary of size INLINEFORM4 .\nCompositionality is modeled as a bilinear map, and two classes of linear models with different levels of\nparametrization are proposed. Unlike previous work BIBREF6 , BIBREF7 , BIBREF14 where the\nfunction"
+   },
+   {
+    "id": "c4a97317f45b#37",
+    "paper_id": "c4a97317f45b",
+    "title": "qasper-22b740cc3c8598247ee102279f96575bdb10d53f - 1801.10293.md",
+    "page": 4,
+    "bbox": [
+     54.0,
+     201.35,
+     541.22,
+     316.85
+    ],
+    "text": "[s9-p0] Given vector representations for the constituent words in a phrase and the phrase itself, the idea\nbehind the type-based model is to compute similarities between the constituent word representations and\nthe phrasal representation, and average the similarities across the constituents. If the contexts in which a\nconstituent word occurs, as dictated by its vector representation, are very different from the contexts of\nthe composed phrase, as indicated by the cosine similarity between the word and phrase\nrepresentations, then the phrase is likely to be non-compositional. Assuming unit-normalized word\nvectors INLINEFORM0 and phrase vector INLINEFORM1 computed from one of the learned models in §\nSECREF2 : DISPLAYFORM0"
+   },
+   {
+    "id": "c4a97317f45b#67",
+    "paper_id": "c4a97317f45b",
+    "title": "qasper-22b740cc3c8598247ee102279f96575bdb10d53f - 1801.10293.md",
+    "page": 8,
+    "bbox": [
+     54.0,
+     65.35,
+     538.38,
+     267.08
+    ],
+    "text": "mark positions between words in a sentence as being a phrase boundary or not, and integrate these\nscores as additional features in an MT system.\nConclusion\n[s16-p0] In this work, we presented two new sources of information for compositionality modeling and\nscoring, paraphrase information and context. For modeling, we showed that the paraphrase-learned\ncompositional representations performs as well on a phrase similarity task as the average human\nannotator. For scoring, the importance of context was shown through the comparison of\ncontext-independent and dependent models. Improvements by the context-dependent model on an\nextrinsic machine translation task corroborate the utility of these additional knowledge sources. We hope\nthat this work encourages further research in making compositional semantic approaches applicable in\ndownstream tasks.\nReleased figure and table captions"
+   }
+  ],
+  "sub_questions": [
+   "What vectors does the paper obtain, and how are they constructed?",
+   "Do the authors analyze or measure orthogonality among the resulting vectors?",
+   "What other numerical properties of the resulting vectors, if any, do the authors evaluate?"
+  ],
+  "stop_reason": "goal_met",
+  "rounds": 1
+ },
+ "error": null,
+ "route": {
+  "workflow": "workflow.claim-verification",
+  "loop": "reflexion",
+  "reason": "The question asks whether the referenced paper reports studying numerical properties of the vectors it obtains.",
+  "confidence": 0.99,
+  "source_scope": "selected"
+ },
+ "project_id": null,
+ "workflow": "auto",
+ "loop": "auto",
+ "pending_approval": null,
+ "budget": {
+  "steps": 5,
+  "max_steps": 16,
+  "llm_calls": 5,
+  "max_llm_calls": 40,
+  "tokens_est": 9557,
+  "max_tokens_est": 400000
+ },
+ "trace": [
+  {
+   "ts": 1795575938.0671284,
+   "phase": "route",
+   "status": "started",
+   "detail": "routing the goal"
+  },
+  {
+   "ts": 1795575954.2149756,
+   "phase": "route",
+   "status": "completed",
+   "detail": "workflow=workflow.claim-verification, loop=reflexion: The question asks whether the referenced paper reports studying numerical properties of the vectors it obtains."
+  },
+  {
+   "ts": 1795575954.2149756,
+   "phase": "plan",
+   "status": "info",
+   "detail": "workflow claim-verification: 7 step(s)"
+  },
+  {
+   "ts": 1795575954.2149756,
+   "phase": "plan",
+   "status": "started",
+   "detail": "workflow planner: sub-questions and search queries",
+   "step_id": "plan",
+   "capability": "agent.planner"
+  },
+  {
+   "ts": 1795575974.3198836,
+   "phase": "plan",
+   "status": "completed",
+   "detail": "3 sub-question(s), 2 search quer(ies)",
+   "step_id": "plan"
+  },
+  {
+   "ts": 1795575974.3236196,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795575974.3236196,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795575974.3356597,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "1 papers",
+   "step_id": "find[0]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795575974.3356597,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795575974.3356597,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step find",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795575974.3449526,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "1 papers",
+   "step_id": "find[1]",
+   "capability": "library.search"
+  },
+  {
+   "ts": 1795575974.3449526,
+   "phase": "execute",
+   "status": "started",
+   "detail": "screening candidate papers with the decider",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795575974.3449526,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "screened 0 candidate(s): 1 accepted (0 to import), 0 rejected",
+   "step_id": "screen",
+   "capability": "decider.screen"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[0]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step evidence",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "6 spans",
+   "step_id": "evidence[1]",
+   "capability": "paper.search_spans"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "gate",
+   "status": "allowed",
+   "detail": "allowed",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795575974.3595192,
+   "phase": "execute",
+   "status": "started",
+   "detail": "workflow step read",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795575995.5632355,
+   "phase": "execute",
+   "status": "completed",
+   "detail": "2 findings",
+   "step_id": "read[0]",
+   "capability": "agent.reader"
+  },
+  {
+   "ts": 1795575995.5632355,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.verifier runs in the loop after the workflow steps",
+   "step_id": "verify",
+   "capability": "agent.verifier"
+  },
+  {
+   "ts": 1795575995.5632355,
+   "phase": "execute",
+   "status": "info",
+   "detail": "agent.writer runs in the loop after the workflow steps",
+   "step_id": "write",
+   "capability": "agent.writer"
+  },
+  {
+   "ts": 1795575995.5632355,
+   "phase": "synthesize",
+   "status": "started",
+   "detail": "round 1: writing grounded answer"
+  },
+  {
+   "ts": 1795576033.752458,
+   "phase": "synthesize",
+   "status": "completed",
+   "detail": "3 claim(s) over 9 evidence span(s) (1 unanswered)"
+  },
+  {
+   "ts": 1795576033.752458,
+   "phase": "verify",
+   "status": "started",
+   "detail": "checking 3 claim(s)"
+  },
+  {
+   "ts": 1795576053.4370658,
+   "phase": "verify",
+   "status": "completed",
+   "detail": "3 supported, 0 partial, 0 unsupported"
+  },
+  {
+   "ts": 1795576053.4370658,
+   "phase": "reflect",
+   "status": "completed",
+   "detail": "coverage 1.00 >= 0.9; stopping"
+  },
+  {
+   "ts": 1795576053.4370658,
+   "phase": "final",
+   "status": "completed",
+   "detail": "stop_reason=goal_met, 3 claim(s), 3 citation(s)"
+  }
+ ]
+}

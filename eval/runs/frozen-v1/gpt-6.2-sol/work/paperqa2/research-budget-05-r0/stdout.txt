@@ -1,0 +1,26 @@
+{
+  "answer": "A leads B by 2 percentage points, with 9.52% lower relative error. The 300-GPU-hour result does not change the comparison. A’s overall ranking at 100 GPU-hours is unestablished.",
+  "explanation": "Trial-5 requires the same dataset, the same split, and exactly 100 GPU-hours of training (D-research-budget-05-01-source_1 pages 1-1). At 100 GPU-hours on the registered held-out split, Method A achieved 81% accuracy and Method B achieved 79%, a margin of 2 percentage points (D-research-budget-05-02-source_2 pages 1-1). Defining error as 100% minus accuracy gives error rates of 19% for A and 21% for B, so the relative error reduction against B is (21 − 19) / 21 × 100 ≈ 9.52% (D-research-budget-05-02-source_2 pages 1-1). The excerpts do not explicitly confirm a shared dataset or establish the full set of eligible methods, so the reported lead over B is insufficient to establish that A is the best eligible method (D-research-budget-05-01-source_1 pages 1-1, D-research-budget-05-02-source_2 pages 1-1). Method C achieved 83% accuracy at 300 GPU-hours and had no measured 100-GPU-hour result, so it is ineligible for the comparison (D-research-budget-05-03-source_3 pages 1-1).",
+  "verdict": "NOT ENOUGH EVIDENCE",
+  "citations": [
+    {
+      "claim": "Trial-5 requires a shared dataset and split and exactly 100 GPU-hours of training.",
+      "paper": "D-research-budget-05-01-source_1.pdf",
+      "page": 1,
+      "quote": "Eligibility requires the same dataset, split, and exactly 100 GPU-hours of training."
+    },
+    {
+      "claim": "A leads B by 2 percentage points at the reported budget and split. With error defined as 100% minus accuracy, the relative reduction is 9.52%. The passage establishes the shared split and budget for these two methods.",
+      "paper": "D-research-budget-05-02-source_2.pdf",
+      "page": 1,
+      "quote": "Method A used 100 GPU-hours and achieved 81% accuracy. Method B used 100 GPU-hours and achieved 79% accuracy. Both used the registered held-out split."
+    },
+    {
+      "claim": "C's 83% result at 300 GPU-hours is ineligible, and C has no measured result at 100 GPU-hours.",
+      "paper": "D-research-budget-05-03-source_3.pdf",
+      "page": 1,
+      "quote": "Method C achieved 83% accuracy using 300 GPU-hours. No 100 GPU-hour result for Method C was measured. The extra-budget result is not an eligible matched comparison."
+    }
+  ],
+  "confidence": 0.99
+}

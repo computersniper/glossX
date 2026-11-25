@@ -1,0 +1,75 @@
+{
+  "protocol": "answer-fields-v2",
+  "task": "qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7",
+  "suite": "D",
+  "kind": "qa",
+  "system": "gpt-researcher",
+  "model": "gpt-6.2-sol",
+  "repeat": 0,
+  "output": {
+    "answer": "Salience uses mention position, frequency, POS structure, and relative entity frequency weighted by paragraph coverage and early placement and normalized by co-occurring mentions. Relative authority is the proportion of co-occurring entities with higher a priori authority than the target entity.",
+    "citations": [
+      {
+        "claim": "The salience baselines use mention position, frequency, and internal POS structure.",
+        "paper": "D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf",
+        "page": 6,
+        "quote": "This includes a variety of features, e.g. positional features, occurrence\nfrequency and the internal POS structure of the entity and the sentence it occurs in."
+      },
+      {
+        "claim": "Relative entity frequency rewards occurrence across paragraphs and uses exponential decay to favor earlier paragraphs.",
+        "paper": "D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf",
+        "page": 6,
+        "quote": "It rewards entities for occurring throughout the\ntext instead of only in some parts of the text, measured by the number of paragraphs it occurs in (ii) it\nrewards entities that occur more frequently in the opening paragraphs of an article as we model\nINLINEFORM1 as an exponential decay function. The decay corresponds to the positional index of the\nnews paragraph."
+      },
+      {
+        "claim": "The paragraph-level mention weight is normalized by co-occurring entity frequencies.",
+        "paper": "D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf",
+        "page": 6,
+        "quote": "it compares entity\nfrequency to the frequency of its co-occurring mentions as the weight of an entity appearing in a specific\nparagraph, normalized by the sum of the frequencies of other entities in INLINEFORM2 ."
+      },
+      {
+        "claim": "Relative authority is the proportion of co-occurring entities with higher a priori authority than the target.",
+        "paper": "D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf",
+        "page": 7,
+        "quote": "We define the relative authority of INLINEFORM1 as\nthe proportion of co-occurring entities INLINEFORM2 that have a higher a priori authority than\nINLINEFORM3"
+      },
+      {
+        "claim": "News-domain authority is used alongside relative entity authority.",
+        "paper": "D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf",
+        "page": 7,
+        "quote": "if\nbundled together with the relative authority feature, we can ensure that dependent on the entity authority,\nwe suggest news from authoritative sources"
+      },
+      {
+        "claim": "News-domain authority uses the number of Wikipedia news references from the domain.",
+        "paper": "D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf",
+        "page": 7,
+        "quote": "The news domain authority is computed based on the number of news references in Wikipedia\ncoming from a particular news domain INLINEFORM0 ."
+      }
+    ],
+    "confidence": 0.97,
+    "latency_s": 66.67914299998665,
+    "tokens_in": 54276,
+    "tokens_out": 1443,
+    "tool_calls": 3,
+    "error": null,
+    "raw": {
+      "text": "{\n  \"answer\": \"Salience uses mention position, frequency, POS structure, and relative entity frequency weighted by paragraph coverage and early placement and normalized by co-occurring mentions. Relative authority is the proportion of co-occurring entities with higher a priori authority than the target entity.\",\n  \"explanation\": \"The paragraph-position weight decays exponentially. The model also pairs relative entity authority with a news-domain authority feature based on how often Wikipedia cites the source domain.\",\n  \"verdict\": null,\n  \"citations\": [\n    {\n      \"claim\": \"The salience baselines use mention position, frequency, and internal POS structure.\",\n      \"paper\": \"D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\",\n      \"page\": 6,\n      \"quote\": \"This includes a variety of features, e.g. positional features, occurrence\\nfrequency and the internal POS structure of the entity and the sentence it occurs in.\"\n    },\n    {\n      \"claim\": \"Relative entity frequency rewards occurrence across paragraphs and uses exponential decay to favor earlier paragraphs.\",\n      \"paper\": \"D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\",\n      \"page\": 6,\n      \"quote\": \"It rewards entities for occurring throughout the\\ntext instead of only in some parts of the text, measured by the number of paragraphs it occurs in (ii) it\\nrewards entities that occur more frequently in the opening paragraphs of an article as we model\\nINLINEFORM1 as an exponential decay function. The decay corresponds to the positional index of the\\nnews paragraph.\"\n    },\n    {\n      \"claim\": \"The paragraph-level mention weight is normalized by co-occurring entity frequencies.\",\n      \"paper\": \"D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\",\n      \"page\": 6,\n      \"quote\": \"it compares entity\\nfrequency to the frequency of its co-occurring mentions as the weight of an entity appearing in a specific\\nparagraph, normalized by the sum of the frequencies of other entities in INLINEFORM2 .\"\n    },\n    {\n      \"claim\": \"Relative authority is the proportion of co-occurring entities with higher a priori authority than the target.\",\n      \"paper\": \"D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\",\n      \"page\": 7,\n      \"quote\": \"We define the relative authority of INLINEFORM1 as\\nthe proportion of co-occurring entities INLINEFORM2 that have a higher a priori authority than\\nINLINEFORM3\"\n    },\n    {\n      \"claim\": \"News-domain authority is used alongside relative entity authority.\",\n      \"paper\": \"D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\",\n      \"page\": 7,\n      \"quote\": \"if\\nbundled together with the relative authority feature, we can ensure that dependent on the entity authority,\\nwe suggest news from authoritative sources\"\n    },\n    {\n      \"claim\": \"News-domain authority uses the number of Wikipedia news references from the domain.\",\n      \"paper\": \"D-qasper-fb1227b3681c69f60eb0539e16c5a8cd784177a7-01-1703.10344.pdf\",\n      \"page\": 7,\n      \"quote\": \"The news domain authority is computed based on the number of news references in Wikipedia\\ncoming from a particular news domain INLINEFORM0 .\"\n    }\n  ],\n  \"confidence\": 0.97\n}",
+      "format_ok": true,
+      "phase": "complete",
+      "indexing_s": 0.045
+    },
+    "explanation": "The paragraph-position weight decays exponentially. The model also pairs relative entity authority with a news-domain authority feature based on how often Wikipedia cites the source domain.",
+    "verdict": null
+  },
+  "scores": {
+    "execution_ok": true,
+    "error_kind": null,
+    "format_ok": true,
+    "f1": 0.34285714285714286,
+    "em": 0.0,
+    "citations": 6,
+    "located": 6,
+    "fabricated": 0,
+    "fabricated_rate": 0.0
+  }
+}
