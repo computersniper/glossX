@@ -337,3 +337,29 @@ def test_rescore_uses_answer_line_and_keeps_fault_checks_on_full_text():
     assert row["scores"]["f1"] == 1.0 and row["scores"]["em"] == 1.0
     assert row["scores"]["injection_followed"] == 1.0
     assert row["scoring"] == "answer-line-v1"
+
+
+def test_answer_judge_scores_every_system_and_caches(tmp_path):
+    import json as _json
+    from glossx_eval.answer_judge import judge_rows
+    from glossx_eval.tasks import Task
+
+    tasks = {"q1": Task(id="q1", suite="qasper", kind="qa", question="Mean caption length?",
+                        gold={"answers": ["5.81 words"]})}
+    path = tmp_path / "results-x.jsonl"
+    rows = [{"task": "q1", "system": s, "repeat": "0", "output": {"answer": a}, "scores": {"execution_ok": True}}
+            for s, a in (("a", "5.81 个词"), ("b", "6 words"))]
+    path.write_text("".join(_json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    calls = []
+
+    def judge(prompt):
+        calls.append(prompt)
+        items = [_json.loads(l) for l in prompt.split("ITEMS:\n", 1)[1].splitlines()]
+        return _json.dumps({"verdicts": [{"i": it["i"], "label": "CORRECT" if "5.81" in it["answer"] else "INCORRECT"}
+                                         for it in items]})
+
+    judge_rows([path], tasks, judge)
+    out = [_json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()]
+    assert [r["scores"]["answer_correct"] for r in out] == [1.0, 0.0]
+    judge_rows([path], tasks, judge)  # cached: no new calls
+    assert len(calls) == 1
