@@ -265,6 +265,7 @@ def summary(session: dict[str, Any]) -> dict[str, Any]:
         "message_count": len(session["messages"]),
         "usage": dict(session["usage"]),
         "context": dict(session["context"]),
+        "workflow": session.get("workflow"),
         "last_message": (last or {}).get("text", "")[:200],
         "forked_from": session.get("forked_from"),
     }

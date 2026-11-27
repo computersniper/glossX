@@ -3,10 +3,11 @@
 import {
   Blocks, Bot, Command, Ellipsis, FileText, FolderKanban, FolderTree, History, Home, Library, MessageSquare,
   PanelBottom, PanelLeft, PanelRight, Plus, ScrollText, Search, Settings, Smartphone, Sparkles, Upload, Wrench, X, FileCode,
-  GitCompareArrows, GitCommitHorizontal, MessagesSquare, Globe, MonitorSmartphone, type LucideIcon,
+  GitCompareArrows, GitCommitHorizontal, MessagesSquare, Globe, MonitorSmartphone, Eye, type LucideIcon,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
+  preview: Eye,
   library: Library,
   browser: Globe,
   projects: FolderKanban,

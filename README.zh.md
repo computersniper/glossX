@@ -324,6 +324,6 @@ GlossX 构建于 Gloss 之上，而 Gloss 是对 **[Moonlight](https://www.themo
 
 - **[Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)**：交互式节点连线 **思维导图**
   （React Flow、点击聚焦、可折叠节点）的灵感来源。
-- **[DeepPaperNote](https://github.com/917Dhj/DeepPaperNote)**：结构化 **研读笔记** 的灵感来源。
+- **[DeepPaperNote](https://github.com/917Dhj/DeepPaperNote)**：结构化 **研读笔记** 的来源。GlossX 现已内置 v3.0.0 及配套技能，参见[接入与更新说明](docs/deeppapernote-integration.md)。
 
 衷心感谢以上三个项目的作者。

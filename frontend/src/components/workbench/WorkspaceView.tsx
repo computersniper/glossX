@@ -154,8 +154,10 @@ function TreeRow({ n, depth, open, toggle, project }: { n: Node; depth: number; 
         style={{ paddingLeft: 8 + depth * 14 }}
         title={agentDir
           ? (zh ? "智能体配置：这个项目的设置、命令、子智能体和记忆" : "Agent config: this project’s settings, commands, subagents and memory")
-          : instructions ? (zh ? "项目说明：智能体在每个对话开始时读取" : "Project instructions: the agent reads this at the start of every thread") : n.path}
-        onClick={() => (n.type === "dir" ? toggle(n.path) : openFileTab(project, n.path))}
+          : instructions ? (zh ? "项目说明：智能体在每个对话开始时读取" : "Project instructions: the agent reads this at the start of every thread")
+          : n.type === "file" ? `${n.path}\n${zh ? "Alt+单击：在右侧面板预览" : "Alt+click: preview in right pane"}` : n.path}
+        onClick={(e) => (n.type === "dir" ? toggle(n.path)
+          : e.altKey ? useStore.getState().openSidePreview(project, n.path) : openFileTab(project, n.path))}
       >
         <ChevronRight size={12} className={`gx-tree-caret${isOpen ? " open" : ""}${n.type === "file" ? " none" : ""}`} />
         <I size={14} strokeWidth={1.6} className="gx-tree-icon" />

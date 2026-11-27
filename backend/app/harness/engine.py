@@ -416,7 +416,8 @@ def _finish_call(rt: Runtime, call: dict[str, Any], status: str, text: str, *,
                   result_chars=len(text), finished_at=now())
     if status == "error":
         fields["error"] = text[:500]
-    call["tokens_est"] = ctx_mod.est_tokens(ctx_mod.tool_result_block({**call, **fields}))
+    call["tokens_est"] = (ctx_mod.est_tokens(ctx_mod.tool_result_block({**call, **fields}))
+                          + 2048 * len(fields.get("image_refs") or []))
     update_call(rt, call, **fields)
 
 
@@ -719,6 +720,9 @@ async def run_turn(rt: Runtime, *, agent: dict[str, Any] | None = None,
                             "cancelled": False}
     last_assistant: dict[str, Any] | None = None
     settings = settings_mod.load(_workspace(rt)[1])
+    requested = next((m for m in reversed(session["messages"]) if m.get("type") == "user"), {})
+    needs_skill_execution = requested.get("command") == "deeppapernote" and session["mode"] in {"agent", "auto"}
+    empty_skill_retries = 0
     try:
         with providers.call_meter(meter), providers.usage_context("agent"):
             session["context"]["limit"] = int(settings.get("context_limit") or 120_000)
@@ -729,7 +733,9 @@ async def run_turn(rt: Runtime, *, agent: dict[str, Any] | None = None,
                     out = (res.get("stdout") or "").strip()
                     if out:
                         add_note(rt, "hook", f"session_start hook output:\n{out[:4000]}")
-            budget = int(max_rounds or settings.get("max_tool_rounds") or 25)
+            workflow = session.get("workflow") or {}
+            workflow_budget = workflow.get("max_tool_rounds") if workflow.get("id") == "deeppapernote" else None
+            budget = int(max_rounds or workflow_budget or settings.get("max_tool_rounds") or 25)
             compacted_at = -1
             while True:
                 settings = settings_mod.load(_workspace(rt)[1])
@@ -760,6 +766,17 @@ async def run_turn(rt: Runtime, *, agent: dict[str, Any] | None = None,
                 if not calls:
                     if rt.pending_steer and rt.parent is None:
                         continue  # the user steered while it answered: one more round
+                    if needs_skill_execution and info["rounds"] == 0:
+                        if empty_skill_retries < 2:
+                            empty_skill_retries += 1
+                            add_note(rt, "workflow", "The requested DeepPaperNote workflow has not executed any tools. "
+                                     "A promise to start is not a completed run. Continue now with an actual "
+                                     "<tool_call> for skill_deeppapernote; use its resource argument for references. "
+                                     "If genuinely blocked, call ask_user or explain the concrete missing requirement.")
+                            continue
+                        info["stop_reason"] = "error"
+                        add_note(rt, "error", "DeepPaperNote did not execute any tools after two recovery attempts; "
+                                 "no validated note was produced.")
                     break
                 if info["rounds"] >= budget:
                     for item in calls:

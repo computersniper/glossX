@@ -6,6 +6,12 @@ import sys
 
 project_root = Path(SPECPATH).parent
 windows_icon = project_root / "packaging" / "gloss.ico"
+skill_bundle = project_root / "backend" / "app" / "vendor" / "deeppapernote"
+skill_data = [
+    (str(path), str(Path("app/vendor/deeppapernote") / path.relative_to(skill_bundle).parent))
+    for path in skill_bundle.rglob("*")
+    if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
+]
 
 a = Analysis(
     [str(project_root / "packaging" / "windows_launcher.py")],
@@ -16,6 +22,7 @@ a = Analysis(
         (str(project_root / "packaging" / "gloss.ico"), "packaging"),
         # Built-in GlossX workflow manifests are read from disk at runtime.
         (str(project_root / "backend" / "app" / "agent" / "workflows"), "app/agent/workflows"),
+        *skill_data,
     ],
     hiddenimports=[
         "uvicorn.logging",

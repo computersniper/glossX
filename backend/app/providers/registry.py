@@ -467,8 +467,14 @@ async def _harness_stream(p: Provider, name: str, system: str, messages: list[di
     signature = hashlib.sha256(("harness-v2\n" + name + "\n" + str(effective_model) + "\n" + system).encode()).hexdigest()
     record = session.get("provider_thread") or {}
     old = record.get("messages") or []
+    def image_signatures(message: dict) -> list[str]:
+        return [item.get("transport_sha256") or hashlib.sha256(
+            str(item.get("image_data_url") or "").encode()).hexdigest()
+            for item in message.get("attachments") or []]
+
     matches = bool(old) and len(messages) >= len(old) and all(
         a.get("role") == b.get("role") and str(a.get("content", "")) == str(b.get("content", ""))
+        and image_signatures(a) == image_signatures(b)
         for a, b in zip(old, messages))
     resume = record.get("id") if record.get("signature") == signature and matches and record.get("compactions") == session["context"].get("compactions", 0) else None
     reset = _HARNESS_RESET.get()
@@ -485,10 +491,13 @@ async def _harness_stream(p: Provider, name: str, system: str, messages: list[di
             if callable(reset):
                 reset("thread_unavailable")
             text, usage, thread = await method(system, messages, model, session_id=None)
+    history = [{"role": m.get("role"), "content": m.get("content"),
+                **({"attachments": [{"transport_sha256": digest} for digest in image_signatures(m)]}
+                   if m.get("attachments") else {})} for m in messages]
     session["provider_thread"] = {"id": thread, "signature": signature,
                                   "compactions": session["context"].get("compactions", 0),
                                   "thread_usage": usage.get("_thread_usage"),
-                                  "messages": [*messages, {"role": "assistant", "content": text.strip()}]}
+                                  "messages": [*history, {"role": "assistant", "content": text.strip()}]}
     report_stream_usage(usage)
     for start in range(0, len(text), 24):
         yield text[start:start + 24]

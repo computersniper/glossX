@@ -10,6 +10,8 @@ import asyncio
 import fnmatch
 import os
 import re
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -61,6 +63,38 @@ def _session_id(ctx: HarnessContext) -> str | None:
 
 def _call_id(ctx: HarnessContext) -> str | None:
     return (ctx.call or {}).get("id")
+
+
+async def _view_image(args: dict[str, Any], ctx: HarnessContext) -> ToolOutput:
+    from .images import MAX_ATTACHMENTS, snapshot_image
+    target = workspace.resolve(_root(ctx), _s(args, "path"))
+    session_id = _session_id(ctx)
+    if not session_id:
+        raise WorkspaceError("image viewing requires a persistent agent session")
+    assistant_id = (getattr(ctx, "call", None) or {}).get("assistant_id")
+    round_state = None
+    if assistant_id:
+        round_state = ctx.runtime.__dict__.get("_image_round")
+        if not round_state or round_state["assistant_id"] != assistant_id:
+            round_state = {"assistant_id": assistant_id, "count": 0}
+            ctx.runtime.__dict__["_image_round"] = round_state
+        if round_state["count"] >= MAX_ATTACHMENTS:
+            raise WorkspaceError(f"At most {MAX_ATTACHMENTS} images can be inspected per model round. "
+                                 "Inspect the current images first, then request this image in the next round.")
+        round_state["count"] += 1  # before awaiting: parallel calls share one event loop
+    try:
+        image = await asyncio.to_thread(snapshot_image, target, session_id)
+    except BaseException:
+        if round_state is not None:
+            round_state["count"] -= 1
+        raise
+    return ToolOutput(
+        f"Image attached for visual inspection: {workspace.relpath(_root(ctx), target)}\n"
+        f"Source: {image['width']} x {image['height']}; SHA-256: {image['source_sha256']}\n"
+        f"Model preview: {image['preview_width']} x {image['preview_height']}. "
+        "Inspect the actual image before making visual claims. Source bytes are unchanged.",
+        meta={"image_refs": [image]},
+    )
 
 
 # -- workspace files -------------------------------------------------------------
@@ -260,6 +294,8 @@ async def _run_in_workspace(ctx: HarnessContext, argv: list[str], *, cwd, timeou
     env = os.environ.copy()
     env["GLOSSX_WORKSPACE"] = str(root)
     env.setdefault("PYTHONIOENCODING", "utf-8")
+    if not getattr(sys, "frozen", False):
+        env["PATH"] = str(Path(execution.python_interpreter()).parent) + os.pathsep + env.get("PATH", "")
     try:
         result = await execution.run_process(argv, cwd=cwd, timeout=timeout, env=env)
     except asyncio.CancelledError:
@@ -668,6 +704,8 @@ def harness_capabilities() -> list[Capability]:
         _cap("fs_list", "List files and folders in the project workspace.", _fs_list, "read",
              {"path": _p("string", "directory (default '.')"), "depth": _p("integer", "levels (default 2)")},
              [], permissions=["workspace:read"]),
+        _cap("view_image", "View a workspace PNG/JPEG as an image, for figures, tables and page previews. Max four images per model round. Returns source SHA-256.",
+             _view_image, "read", {"path": path}, ["path"], permissions=["workspace:read"], primary_arg="path"),
         _cap("fs_read", "Read a workspace file (optionally a line range). Text files as is; Word, PowerPoint, Excel, OpenDocument, PDF and GoodNotes files as Markdown (headings, slides with notes, sheets as tables, pages).", _fs_read, "read",
              {"path": path, "offset": _p("integer", "first line, 1-based"),
               "limit": _p("integer", "number of lines (default 2000)")},

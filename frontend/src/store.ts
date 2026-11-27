@@ -21,7 +21,7 @@ import { evictPdfDoc } from "./pdf/docCache";
 // ---- workbench layout + editor tabs ----
 export type UiMode = "gloss" | "glossx"; // classic reader | agent workbench
 export type Activity = "library" | "workspace" | "scm" | "projects" | "search" | "capabilities" | "mobile" | "settings";
-export type AiMode = "agent" | "threads" | "tools" | "browser";
+export type AiMode = "agent" | "threads" | "tools" | "browser" | "preview";
 export type BottomTab = "trace" | "runs" | "tasks" | "terminal";
 export type PaletteMode = "commands" | "papers" | "import" | "ask" | "runs" | "chats" | "projects" | "newProject" | "theme" | "branches" | "newBranch" | "commit" | "tryBranch" | "browserUrl";
 // file / checkpoint ids are `<workspace key>|<path or checkpoint id>`;
@@ -134,6 +134,12 @@ interface State {
   openCommitTab: (project: string | null | undefined, commitId: string) => void;
   openBrowserTab: (sessionId: string) => void;
   browserSessionId: string | null;
+  // workspace files previewed in the right pane (ids as for file tabs)
+  sidePreviews: string[];
+  sidePreviewActive: string | null;
+  openSidePreview: (project: string | null | undefined, path: string) => void;
+  closeSidePreview: (id: string) => void;
+  setSidePreviewActive: (id: string) => void;
   restoreTabs: () => Promise<void>;
   openCitation: (span: AgentSpan) => Promise<void>;
   // agent
@@ -363,6 +369,37 @@ export const useStore = create<State>((set, get) => ({
     const id = `${project || "default"}|${commitId}`;
     addTab({ kind: "commit", id });
     void get().activateTab(`commit:${id}`);
+  },
+  sidePreviews: (() => {
+    try {
+      const v = JSON.parse(localStorage.getItem("gloss.sidePreviews") || "[]");
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  })(),
+  sidePreviewActive: readStr("gloss.sidePreviewActive", "") || null,
+  openSidePreview: (project, path) => {
+    const id = `${project || "default"}|${path}`;
+    const list = get().sidePreviews.includes(id) ? get().sidePreviews : [...get().sidePreviews, id];
+    localStorage.setItem("gloss.sidePreviews", JSON.stringify(list));
+    localStorage.setItem("gloss.sidePreviewActive", id);
+    set({ sidePreviews: list, sidePreviewActive: id });
+    get().setLayout({ aiOpen: true, aiMode: "preview" });
+  },
+  closeSidePreview: (id) => {
+    const prev = get().sidePreviews;
+    const i = prev.indexOf(id);
+    const list = prev.filter((x) => x !== id);
+    let active = get().sidePreviewActive;
+    if (active === id) active = list[Math.min(i, list.length - 1)] ?? null;
+    localStorage.setItem("gloss.sidePreviews", JSON.stringify(list));
+    localStorage.setItem("gloss.sidePreviewActive", active || "");
+    set({ sidePreviews: list, sidePreviewActive: active });
+  },
+  setSidePreviewActive: (id) => {
+    localStorage.setItem("gloss.sidePreviewActive", id);
+    set({ sidePreviewActive: id });
   },
   browserSessionId: readStr("gloss.browserSession", "") || null,
   openBrowserTab: (id) => {

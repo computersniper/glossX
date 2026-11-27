@@ -19,6 +19,7 @@ import hashlib
 import logging
 import re
 import time
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +44,7 @@ IMAGE_SUFFIXES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpe
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_PROMPT_IMAGES = 8  # the most recent ones; older images stay as their text line
 # system notes the model sees (others are UI-only: help, command output, errors)
-MODEL_NOTE_KINDS = {"mode", "hook", "interrupt", "plan", "budget"}
+MODEL_NOTE_KINDS = {"mode", "hook", "interrupt", "plan", "budget", "workflow"}
 _MENTION = re.compile(r"(?<![\w@/])@(paper|span|file|run):([^\s<>\"']+)")
 _BARE_MENTION = re.compile(r"(?<![\w@/])@([A-Za-z0-9_.\-][A-Za-z0-9_.\-/\\]{0,300})")
 _TRAILING = ".,;:!?)]}'\""
@@ -180,6 +181,13 @@ def system_prompt(
     parts.append(f"Write in {config.output_language()} unless the user writes in another language.")
     parts.append(HOST_RULE)
     parts.append(protocol.PROTOCOL_INSTRUCTIONS.strip())
+    parts.append(
+        "Runtime: Windows; shell_run uses cmd.exe, not PowerShell. Use cmd syntax or explicitly invoke "
+        "powershell -NoProfile -Command. Keep cwd inside the workspace; run bundled scripts via their "
+        "absolute paths and the Python executable supplied by the skill tool."
+        if sys.platform == "win32" else
+        "Runtime: POSIX; shell_run uses bash/sh. Keep cwd inside the workspace and use absolute bundled script paths."
+    )
     parts.append(UNTRUSTED_RULE + " " + TOOL_RESULT_RULE)
 
     # Availability is enforced when executing, not by rewriting cached tools.
@@ -192,7 +200,8 @@ def system_prompt(
         # progressive disclosure: one short line per skill, shared argument shape
         parts.append(
             '# Skills (tools; args: {"arguments": "string, optional: the request", '
-            '"paper_id": "string, optional"})\n'
+            '"paper_id": "string, optional", "resource": "string, optional for bundled skills: '
+            'relative reference/script path, default SKILL.md"})\n'
             + "\n".join(f"- {s.name}: {clip(' '.join(s.description.split()), 160)}" for s in skills))
     if not visible:
         parts.append("# Tools\n(no tools are available; answer directly)")
@@ -316,6 +325,16 @@ def provider_messages(session: dict[str, Any]) -> list[dict[str, Any]]:
     ordered = ([summary] if summary else []) + [
         m for m in live if not (m.get("type") == "system_note" and m.get("kind") == "compaction")]
     out: list[dict[str, Any]] = []
+    from .images import MAX_ATTACHMENTS, attachment
+    # Tool-result images (view_image): only the latest bounded set is re-sent.
+    # Earlier visual observations remain in the transcript; snapshots are immutable.
+    tool_images = [(m, image) for m in ordered if m.get("status") == "done"
+                   for image in m.get("image_refs", [])][-MAX_ATTACHMENTS:]
+    images_by_id: dict[str, list[dict]] = {}
+    for msg, image in tool_images:
+        value = attachment(session["id"], image)
+        if value is not None:
+            images_by_id.setdefault(msg["id"], []).append(value)
     latest_user = next((m for m in reversed(ordered) if message_prompt(m) and message_prompt(m)[0] == "user"), None)
     images = _prompt_images(ordered, session)
     for index, msg in enumerate(ordered):
@@ -334,6 +353,8 @@ def provider_messages(session: dict[str, Any]) -> list[dict[str, Any]]:
             out.append({"role": role, "content": content})
         if index in images:
             out[-1].setdefault("attachments", []).extend(images[index])
+        if images_by_id.get(msg.get("id")):
+            out[-1].setdefault("attachments", []).extend(images_by_id[msg["id"]])
     if not out or out[0]["role"] != "user":
         out.insert(0, {"role": "user", "content": "(the conversation continues)"})
     if out[-1]["role"] != "user":
@@ -344,7 +365,7 @@ def provider_messages(session: dict[str, Any]) -> list[dict[str, Any]]:
 def stamp(msg: dict[str, Any]) -> dict[str, Any]:
     """(Re)compute ``tokens_est`` of one message."""
     item = message_prompt(msg)
-    msg["tokens_est"] = est_tokens(item[1]) if item else 0
+    msg["tokens_est"] = (est_tokens(item[1]) if item else 0) + 2048 * len(msg.get("image_refs") or [])
     return msg
 
 

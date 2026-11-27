@@ -213,8 +213,8 @@ CORE_EXTENSIONS = [
     },
     {
         "id": "core.notes", "name": "Deep Paper Note", "name_zh": "深度论文笔记",
-        "icon": "📑", "description": "AI deep-reading note with a one-sentence overview.",
-        "description_zh": "AI 深度阅读笔记，包含一句话概述。", "builtin": True,
+        "icon": "📑", "description": "DeepPaperNote v3 writing contracts; full workflow via /deeppapernote in GlossX.",
+        "description_zh": "采用 DeepPaperNote v3 写作规范；完整流程可在 GlossX 运行 /deeppapernote。", "builtin": True,
     },
     {
         "id": "core.personal-notes", "name": "Notes", "name_zh": "我的笔记",

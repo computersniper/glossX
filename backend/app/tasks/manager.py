@@ -259,7 +259,7 @@ class AITaskManager:
         if feature_id == "core.summary":
             return store.cache_get(paper_id, f"summary:{lang}")
         if feature_id == "core.notes":
-            cached = store.cache_get(paper_id, f"notes:{lang}")
+            cached = notes_feat.cached_notes(paper_id, lang, include_legacy=True)
             return {"markdown": cached} if cached is not None else None
         if feature_id == "core.mindmap":
             cached = store.cache_get(paper_id, f"mindmap2:{lang}")

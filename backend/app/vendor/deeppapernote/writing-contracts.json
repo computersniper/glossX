@@ -1,0 +1,2585 @@
+{
+  "zh-CN": {
+    "rules": {
+      "paper_type_values": [
+        "method",
+        "system",
+        "theory",
+        "position",
+        "benchmark_or_dataset",
+        "discovery_empirical",
+        "human_subjects_empirical",
+        "survey_or_review",
+        "qualitative_empirical",
+        "humanities_argument"
+      ],
+      "note_plan_required_fields": [
+        "paper_type",
+        "paper_type_rationale",
+        "dominant_domain",
+        "storyline",
+        "must_cover",
+        "key_numbers",
+        "real_comparisons",
+        "central_claims",
+        "claim_boundaries",
+        "negative_or_limiting_results",
+        "mechanism_result_map",
+        "comparative_positioning",
+        "reuse_takeaways",
+        "followup_questions",
+        "key_prior_work",
+        "section_plan"
+      ],
+      "note_plan_field_types": {
+        "paper_type": "string",
+        "paper_type_rationale": "string",
+        "dominant_domain": "string",
+        "storyline": "string",
+        "must_cover": "array",
+        "key_numbers": "array",
+        "real_comparisons": "array",
+        "central_claims": "array",
+        "claim_boundaries": "array",
+        "negative_or_limiting_results": "array",
+        "mechanism_result_map": "array",
+        "comparative_positioning": "array",
+        "reuse_takeaways": "array",
+        "followup_questions": "array",
+        "key_prior_work": "array",
+        "section_plan": "array"
+      },
+      "note_plan_required_field_checks": {
+        "string": {
+          "non_empty": true
+        },
+        "array": {
+          "non_empty": true
+        }
+      },
+      "allowed_grounding_reference_forms": [
+        "section_id",
+        "pages"
+      ],
+      "excluded_model_input_fields": [
+        "evidence",
+        "evidence_pack",
+        "candidate_chunks",
+        "section_texts",
+        "summary",
+        "summary_hints"
+      ],
+      "old_bundle_reference_prefixes": [
+        "synthesis_bundle.evidence",
+        "bundle.evidence",
+        "synthesis_bundle.candidate_chunks",
+        "synthesis_bundle.section_texts",
+        "synthesis_bundle.summary",
+        "bundle.candidate_chunks",
+        "bundle.section_texts",
+        "bundle.summary"
+      ],
+      "old_evidence_reference_tokens": [
+        "evidence_pack",
+        "summary.paper_type",
+        "problem_evidence",
+        "task_evidence",
+        "data_evidence",
+        "method_evidence",
+        "mechanism_evidence",
+        "results_evidence",
+        "ablation_evidence",
+        "limitations_evidence",
+        "candidate_chunks",
+        "section_texts"
+      ],
+      "figure_decision_values": [
+        "review_pending",
+        "insert",
+        "placeholder",
+        "low_priority",
+        "visual_defect",
+        "dropped",
+        "skip"
+      ],
+      "usable_insert_candidate": {
+        "kinds": [
+          "figure",
+          "table"
+        ],
+        "visual_quality_status": "usable_candidate",
+        "requires_source_image_path": true
+      },
+      "allowed_usable_placeholder_reasons": [
+        "visual_defect",
+        "materialization_blocked"
+      ],
+      "manual_visual_review_required_statuses": [
+        "usable_candidate",
+        "needs_visual_quality_check",
+        "review"
+      ],
+      "automatic_fail_closed_visual_statuses": [
+        "reject_visual_quality",
+        "asset_candidate_missing"
+      ],
+      "visual_review_contract": {
+        "selected_render_dpi": 300,
+        "page_preview_dpi": 96,
+        "review_fields": [
+          "status",
+          "reviewed_asset_sha256",
+          "preserved_scientific_elements",
+          "omitted_scientific_elements",
+          "notes",
+          "failure_reason",
+          "repair_attempts",
+          "revised_bbox"
+        ],
+        "review_status_values": [
+          "pending",
+          "pass",
+          "fail",
+          "repair_requested",
+          "dropped"
+        ],
+        "repair_limit": 1,
+        "asset_sha256_bound": true,
+        "caption_free_visual_body_required": true,
+        "decision_freeze_before": "note_plan",
+        "review_evidence_fields": [
+          "candidate_path",
+          "page_preview_path",
+          "source_pdf_path",
+          "source_page",
+          "caption",
+          "bbox_pt",
+          "normalized_bbox",
+          "render_dpi"
+        ],
+        "repairable_failure_reasons": [
+          "caption_contamination",
+          "surrounding_prose_contamination",
+          "scientific_content_clipped",
+          "insufficient_safety_margin"
+        ],
+        "terminal_failure_reasons": [
+          "identity_mismatch",
+          "caption_inseparable",
+          "ambiguous_visual_body",
+          "unreadable_source",
+          "scientific_content_missing",
+          "repair_limit_exhausted"
+        ]
+      },
+      "note_plan_depth_requirements": {
+        "required_section_focus_min_chars": 20,
+        "required_section_focus_fields": [
+          "focus",
+          "reading_goal",
+          "purpose"
+        ],
+        "generic_focus_phrases": [
+          "use the raw source to explain",
+          "paper-specific role of",
+          "explain the paper-specific role",
+          "explain this section",
+          "summarize this section"
+        ]
+      },
+      "frontmatter_contract": {
+        "required_fields": [
+          "paper_type",
+          "methods",
+          "datasets",
+          "tasks",
+          "read_date"
+        ],
+        "list_fields": [
+          "methods",
+          "datasets",
+          "tasks"
+        ],
+        "max_list_items": 5,
+        "domain_tag_prefix": "papers/",
+        "read_date_format": "YYYY-MM-DD",
+        "paper_type_source": "note_plan.paper_type",
+        "term_link_source": "glossary_terms",
+        "term_link_fields": [
+          "methods",
+          "datasets",
+          "tasks"
+        ]
+      },
+      "connections_contract": {
+        "plan_fields": [
+          "connections",
+          "key_prior_work"
+        ],
+        "connection_fields": [
+          "target",
+          "relation",
+          "reason"
+        ],
+        "key_prior_work_fields": [
+          "work",
+          "role"
+        ],
+        "relations": [
+          "baseline",
+          "extends",
+          "extended_by",
+          "conflicting_findings",
+          "same_task",
+          "same_benchmark",
+          "shared_method"
+        ],
+        "max_in_vault": 8,
+        "key_prior_work_items": {
+          "min": 3,
+          "max": 5
+        },
+        "candidate_source": "connection_candidates",
+        "followup_papers_must_appear_in_connections": true,
+        "section": "关联",
+        "subsections": [
+          "库内笔记",
+          "关键前置文献"
+        ],
+        "relation_labels": {
+          "baseline": "基线/对比",
+          "extends": "扩展了它",
+          "extended_by": "被本文扩展",
+          "conflicting_findings": "结论冲突",
+          "same_task": "同一任务",
+          "same_benchmark": "同一数据集/基准",
+          "shared_method": "方法同源"
+        },
+        "empty_statements": {
+          "no_match": "库里暂无相关笔记",
+          "workspace": "当前为 workspace 模式，未连接知识库"
+        },
+        "in_vault_entry_format": "- [[target|标题]]（关系）：理由",
+        "key_prior_work_entry_format": "- 作者 年份. 标题（角色）"
+      },
+      "takeaways_contract": {
+        "plan_fields": [
+          "reuse_takeaways",
+          "followup_questions"
+        ],
+        "min_items": 1,
+        "max_items": 2,
+        "min_item_chars": 20,
+        "reader_context_field": "reader_research_direction",
+        "reader_context_fallback": "research_memory.suggested_reader_research_direction",
+        "section": "阅读收获",
+        "subsections": [
+          "可迁移",
+          "下一步"
+        ],
+        "judgment_marker": "判断：",
+        "max_item_chars": 120
+      },
+      "storyline_contract": {
+        "plan_field": "storyline",
+        "sentences": [
+          3,
+          5
+        ],
+        "role": "writing_outline_and_review_basis_not_note_text"
+      },
+      "type_structure_contract": {
+        "plan_fields": [
+          "positioning",
+          "survey_mode",
+          "secondary_type",
+          "secondary_host_section",
+          "core_answers",
+          "workflow"
+        ],
+        "middle_sections_source": "contracts_by_paper_type[note_plan.paper_type].middle_sections",
+        "core_answer_forms": [
+          {
+            "answer": "string",
+            "evidence_refs": "array"
+          },
+          {
+            "not_reported": true,
+            "reason": "string"
+          }
+        ],
+        "secondary_question_limit": 2,
+        "workflow_step_range": [
+          3,
+          7
+        ],
+        "weak_evidence_rule": "more_than_half_of_primary_core_questions_not_reported"
+      },
+      "analysis_coverage_contract": {
+        "central_claim_fields": [
+          "claim",
+          "supporting_evidence",
+          "what_it_actually_proves",
+          "what_it_does_not_prove"
+        ],
+        "central_claim_field_types": {
+          "claim": "string",
+          "supporting_evidence": "array",
+          "what_it_actually_proves": "string",
+          "what_it_does_not_prove": "string"
+        },
+        "central_claim_required_field_checks": {
+          "string": {
+            "non_empty": true
+          },
+          "array": {
+            "non_empty": true
+          }
+        },
+        "required_plan_fields": [
+          "central_claims",
+          "claim_boundaries",
+          "negative_or_limiting_results",
+          "mechanism_result_map",
+          "comparative_positioning",
+          "reuse_takeaways",
+          "followup_questions"
+        ]
+      },
+      "language": "zh-CN",
+      "fixed_head_sections": [
+        "核心信息",
+        "原文摘要翻译",
+        "创新点",
+        "一句话总结"
+      ],
+      "fixed_tail_sections": [
+        "局限",
+        "阅读收获",
+        "关联",
+        "我的笔记"
+      ],
+      "limitations_section": "局限",
+      "weak_evidence_callout": "> [!warning] 论文报告不足",
+      "not_reported_phrase": "论文没有报告",
+      "core_info_fields": [
+        "标题",
+        "标题翻译",
+        "作者",
+        "机构",
+        "发表时间",
+        "发表渠道",
+        "DOI",
+        "arXiv",
+        "论文链接",
+        "代码 / 项目",
+        "数据 / 资源",
+        "论文类型"
+      ],
+      "figure_labels": {
+        "location": "建议位置：",
+        "reason": "放置原因：",
+        "status": "当前状态：",
+        "original_caption": "论文原图编号："
+      },
+      "my_notes_contract": {
+        "section": "我的笔记",
+        "guidance": "> [!note] 这一节留给你自己：写下你的判断、它和你研究的联系、想验证的点。重新生成这篇笔记时，这一节会原样保留。",
+        "position": "last",
+        "user_owned": true
+      }
+    },
+    "paper_types": {
+      "method": {
+        "paper_type": "method",
+        "label": "方法",
+        "middle_sections": [
+          {
+            "section": "背景与问题",
+            "purpose": "这项工作所处的场景、为什么重要，以及它要解决的具体问题。technique 论文讲清问题为什么难；new_problem 论文讲清问题如何定义、为什么这样定义合理。",
+            "tables": []
+          },
+          {
+            "section": "现有方法的局限",
+            "purpose": "最多三条具体局限，每条写成\"已有工作 X 处理不了 Y\"，并能对应到后面的挑战。",
+            "tables": []
+          },
+          {
+            "section": "核心思路与挑战",
+            "purpose": "一句话核心思路，以及实现它要克服的挑战（最多三条，说明朴素做法为什么不行）。",
+            "tables": []
+          },
+          {
+            "section": "方法",
+            "purpose": "先给方法流程，再按模块展开；每个模块对应一个挑战，说明输入、变换与输出。",
+            "tables": []
+          },
+          {
+            "section": "实验证据",
+            "purpose": "主结果、强基线、消融与稳定性；用表把挑战、模块和支撑实验对上。",
+            "tables": [
+              {
+                "name": "挑战—模块—证据表",
+                "columns": "挑战 / 解决它的模块 / 支撑实验 / 缺少的对照"
+              }
+            ]
+          },
+          {
+            "section": "深度分析",
+            "purpose": "方法为什么有效、在哪里脆弱、适用边界与代价。",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "method.problem",
+            "section": "背景与问题",
+            "question": "这篇论文要解决的具体问题是什么，为什么值得解决？"
+          },
+          {
+            "id": "method.prior_gaps",
+            "section": "现有方法的局限",
+            "question": "现有方法具体卡在哪里？"
+          },
+          {
+            "id": "method.key_idea",
+            "section": "核心思路与挑战",
+            "question": "核心思路是什么，实现它要克服哪些挑战？"
+          },
+          {
+            "id": "method.claim_evidence",
+            "section": "实验证据",
+            "question": "每条收益主张由哪个实验或消融支撑，哪些主张缺少对应证据？"
+          },
+          {
+            "id": "method.comparison",
+            "section": "实验证据",
+            "question": "基线是否是当前强基线、是否同等调参，结果有多稳（运行次数、误差条或显著性）？"
+          },
+          {
+            "id": "method.boundary_cost",
+            "section": "深度分析",
+            "question": "在什么数据、规模和算力下成立，失败设置与代价是什么？"
+          }
+        ],
+        "workflow": {
+          "section": "方法",
+          "heading": "方法流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "novel"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "本文新做法"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "配套方法",
+        "secondary_question_ids": [
+          "method.key_idea",
+          "method.claim_evidence"
+        ],
+        "plan_enums": {
+          "positioning": [
+            "technique",
+            "new_problem"
+          ]
+        },
+        "formula_rules": [
+          "只保留理解方法必需的 1 到 3 个关键公式，并解释其含义。"
+        ]
+      },
+      "system": {
+        "paper_type": "system",
+        "label": "系统",
+        "middle_sections": [
+          {
+            "section": "问题与瓶颈",
+            "purpose": "要解决的问题、瓶颈在哪，以及现有系统为什么不行。",
+            "tables": []
+          },
+          {
+            "section": "设计与权衡",
+            "purpose": "系统流程与核心设计，每个设计选择换来什么、付出什么。",
+            "tables": [
+              {
+                "name": "瓶颈与权衡表",
+                "columns": "设计选择 / 收益 / 代价 / 论文是否量化代价"
+              }
+            ]
+          },
+          {
+            "section": "实现要点",
+            "purpose": "让设计成立的关键实现细节与工程取舍。",
+            "tables": []
+          },
+          {
+            "section": "评测",
+            "purpose": "负载与基准、对比对象、平台与关键数字。",
+            "tables": []
+          },
+          {
+            "section": "深度分析",
+            "purpose": "收益从哪来、在哪些负载或规模下失效、未测的开销。",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "system.bottleneck",
+            "section": "问题与瓶颈",
+            "question": "要解决什么问题，瓶颈在哪，为什么现有系统不行？"
+          },
+          {
+            "id": "system.tradeoffs",
+            "section": "设计与权衡",
+            "question": "核心设计做了哪些权衡，换来什么、付出什么，代价是否量化？"
+          },
+          {
+            "id": "system.workload",
+            "section": "评测",
+            "question": "评测用了什么负载，是否有代表性，子集或配置的选取是否说明理由？"
+          },
+          {
+            "id": "system.comparison",
+            "section": "评测",
+            "question": "对比对象是谁，是否同等调优，是否报告绝对数值？"
+          },
+          {
+            "id": "system.platform_costs",
+            "section": "深度分析",
+            "question": "评测平台与规模是什么，有哪些开销或组件没有测？"
+          }
+        ],
+        "workflow": {
+          "section": "设计与权衡",
+          "heading": "系统流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "novel"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "本文新做法"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "系统实现",
+        "secondary_question_ids": [
+          "system.tradeoffs",
+          "system.comparison"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "只保留刻画性能或代价的关键公式，例如延迟或吞吐的模型。"
+        ]
+      },
+      "theory": {
+        "paper_type": "theory",
+        "label": "理论",
+        "middle_sections": [
+          {
+            "section": "问题与背景",
+            "purpose": "要回答的理论问题与已知结果。",
+            "tables": []
+          },
+          {
+            "section": "设定与假设",
+            "purpose": "形式化设定与完整假设，哪些假设强。",
+            "tables": [
+              {
+                "name": "假设—结论—证明思路表",
+                "columns": "假设 / 依赖它的结论 / 证明中用在哪一步"
+              }
+            ]
+          },
+          {
+            "section": "主要结果",
+            "purpose": "主要定理的精确陈述与它属于哪种贡献。",
+            "tables": []
+          },
+          {
+            "section": "证明思路",
+            "purpose": "证明的关键想法与新技术；说明证明在正文还是附录，笔记不逐步验证正确性。",
+            "tables": []
+          },
+          {
+            "section": "意义与紧致性",
+            "purpose": "相对已知结果的进展、紧致性讨论与实验佐证。",
+            "tables": [
+              {
+                "name": "新旧结果对照表",
+                "columns": "已知结果 / 本文结果 / 差距来自哪里"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "theory.result",
+            "section": "主要结果",
+            "question": "证明了什么（主要定理），属于哪种贡献？"
+          },
+          {
+            "id": "theory.assumptions",
+            "section": "设定与假设",
+            "question": "完整假设是什么，哪些是强假设，不成立时结论会怎样？"
+          },
+          {
+            "id": "theory.proof_idea",
+            "section": "证明思路",
+            "question": "证明的关键想法是什么，是否引入了新技术？"
+          },
+          {
+            "id": "theory.progress",
+            "section": "意义与紧致性",
+            "question": "相对已知结果进展多大，是否讨论了紧致性（下界、匹配上界或已知差距）？"
+          },
+          {
+            "id": "theory.empirical",
+            "section": "意义与紧致性",
+            "question": "有没有实验或例子佐证结论？"
+          }
+        ],
+        "workflow": null,
+        "secondary_heading": "理论分析",
+        "secondary_question_ids": [
+          "theory.result",
+          "theory.assumptions"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "公式是主角：给出主要定理与关键定义的形式化陈述，并用一句话解释含义。",
+          "复杂度类、语言类和计算模型（例如 NC¹、L、TC⁰）第一次出现时，用一句白话说明它代表多强的计算能力，再写符号。"
+        ]
+      },
+      "position": {
+        "paper_type": "position",
+        "label": "立场",
+        "middle_sections": [
+          {
+            "section": "核心立场",
+            "purpose": "一句话立场，以及为什么重要、为什么是现在。",
+            "tables": []
+          },
+          {
+            "section": "支撑论据",
+            "purpose": "论据是什么：论证、证据还是例子，离立场有多远。",
+            "tables": [
+              {
+                "name": "主张—论据—反方图",
+                "columns": "主张 / 论据 / 论据类型 / 对应的反方观点"
+              }
+            ]
+          },
+          {
+            "section": "反方观点",
+            "purpose": "论文列出的对立观点与回应是否可信。",
+            "tables": []
+          },
+          {
+            "section": "行动呼吁",
+            "purpose": "谁该做什么，以及立场是否可证伪。",
+            "tables": [
+              {
+                "name": "行动呼吁表",
+                "columns": "谁 / 做什么 / 论文给出的判断标准"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "position.stance",
+            "section": "核心立场",
+            "question": "立场是什么，为什么重要、为什么是现在？"
+          },
+          {
+            "id": "position.support",
+            "section": "支撑论据",
+            "question": "用什么论据支撑（论证、证据还是例子），论据离立场有多远？"
+          },
+          {
+            "id": "position.opposing",
+            "section": "反方观点",
+            "question": "论文列出了哪些对立观点，回应是否可信，有没有稻草人？"
+          },
+          {
+            "id": "position.call",
+            "section": "行动呼吁",
+            "question": "行动呼吁是什么：谁该做什么，立场是否可证伪？"
+          }
+        ],
+        "workflow": null,
+        "secondary_heading": "立场",
+        "secondary_question_ids": [
+          "position.stance",
+          "position.opposing"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "不写公式。"
+        ]
+      },
+      "benchmark_or_dataset": {
+        "paper_type": "benchmark_or_dataset",
+        "label": "Benchmark/数据集",
+        "middle_sections": [
+          {
+            "section": "评测缺口",
+            "purpose": "现有评测缺少什么能力维度，为什么需要一个新的 benchmark 或数据集。",
+            "tables": []
+          },
+          {
+            "section": "任务与设计目标",
+            "purpose": "任务如何定义，设计目标是什么（覆盖、细粒度诊断、可复现、抗污染）。",
+            "tables": []
+          },
+          {
+            "section": "构造流程与质量控制",
+            "purpose": "构造流程、标注与质检，以及数据画像。",
+            "tables": [
+              {
+                "name": "数据画像表",
+                "columns": "来源 / 规模与单位 / 标签与获取方式 / 标注者与质检 / 划分 / 时间范围 / 覆盖 / 许可"
+              }
+            ]
+          },
+          {
+            "section": "评测框架",
+            "purpose": "指标、评分方式、难度分层与错误分类。",
+            "tables": []
+          },
+          {
+            "section": "实验发现",
+            "purpose": "按论文的 Finding 逐条整理，每条后面跟支撑它的数字。",
+            "tables": []
+          },
+          {
+            "section": "它到底测到了什么",
+            "purpose": "评测主张卡：声称测什么、怎么操作化、效度证据、饱和与污染。",
+            "tables": [
+              {
+                "name": "评测主张卡",
+                "columns": "声称的构念 / 操作化 / 明说不测的部分 / 推断未覆盖的部分 / 效度证据 / 区分度与统计 / 饱和 / 污染（作者证据、可见风险、未报告）"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "benchmark.gap",
+            "section": "评测缺口",
+            "question": "现有评测缺什么能力维度，为什么需要它？"
+          },
+          {
+            "id": "benchmark.task",
+            "section": "任务与设计目标",
+            "question": "任务怎么定义，设计目标是什么？"
+          },
+          {
+            "id": "benchmark.data",
+            "section": "构造流程与质量控制",
+            "question": "数据从哪来、怎么抽样筛选和标注、怎么质检，覆盖了什么、没覆盖什么？"
+          },
+          {
+            "id": "benchmark.protocol",
+            "section": "评测框架",
+            "question": "评测协议能否重跑：指标、评分方式（LLM 评委是否与人对照）、人类与随机水平、不确定性？"
+          },
+          {
+            "id": "benchmark.findings",
+            "section": "实验发现",
+            "question": "主要发现是什么，模型差异说明的是区分度还是协议适配？"
+          },
+          {
+            "id": "benchmark.construct",
+            "section": "它到底测到了什么",
+            "question": "声称测什么构念，怎么落成任务和指标，作者给出了什么效度证据？"
+          },
+          {
+            "id": "benchmark.saturation_contamination",
+            "section": "它到底测到了什么",
+            "question": "论文如何处理饱和与污染（作者证据 / 论文可见风险因子 / 论文没有报告）？"
+          }
+        ],
+        "workflow": {
+          "section": "构造流程与质量控制",
+          "heading": "构造流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "who",
+            "quality_gate"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "谁来做",
+            "质量关卡"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "配套数据集与评测",
+        "secondary_question_ids": [
+          "benchmark.data",
+          "benchmark.protocol"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "只保留核心评测指标、采样规则或划分定义。"
+        ]
+      },
+      "discovery_empirical": {
+        "paper_type": "discovery_empirical",
+        "label": "发现型实证",
+        "middle_sections": [
+          {
+            "section": "研究问题与假设",
+            "purpose": "研究问题、假设与备择解释。",
+            "tables": []
+          },
+          {
+            "section": "实验设计",
+            "purpose": "实验流程、被测对象与操作化。",
+            "tables": [
+              {
+                "name": "假设—实验—发现表",
+                "columns": "假设 / 检验它的实验 / 发现 / 备择解释是否排除"
+              }
+            ]
+          },
+          {
+            "section": "主要发现",
+            "purpose": "主要发现与关键数字、跨设置的稳定性。",
+            "tables": []
+          },
+          {
+            "section": "能否排除其他解释",
+            "purpose": "对照、干预与控制变量能否区分各种解释。",
+            "tables": []
+          },
+          {
+            "section": "结论强度",
+            "purpose": "结论强度是否超过证据，适用到哪里为止。",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "discovery.hypothesis",
+            "section": "研究问题与假设",
+            "question": "研究问题和假设是什么，有哪些备择解释？"
+          },
+          {
+            "id": "discovery.measured",
+            "section": "实验设计",
+            "question": "测的到底是什么：被测对象（如模型代际与规模、样本）、任务与操作化定义？"
+          },
+          {
+            "id": "discovery.robustness",
+            "section": "主要发现",
+            "question": "结果跨设置（模型、提示、种子、样本）是否稳，有没有统计？"
+          },
+          {
+            "id": "discovery.discriminating",
+            "section": "能否排除其他解释",
+            "question": "实验能否区分各种解释（对照、干预），还是只有相关？"
+          },
+          {
+            "id": "discovery.claim_strength",
+            "section": "结论强度",
+            "question": "结论强度是否超过证据？"
+          }
+        ],
+        "workflow": {
+          "section": "实验设计",
+          "heading": "实验流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "design_choice"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "关键设计选择"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "分析发现",
+        "secondary_question_ids": [
+          "discovery.hypothesis",
+          "discovery.discriminating"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "只保留定义被测量或统计检验所必需的公式。"
+        ]
+      },
+      "human_subjects_empirical": {
+        "paper_type": "human_subjects_empirical",
+        "label": "人类被试实证",
+        "middle_sections": [
+          {
+            "section": "研究问题",
+            "purpose": "研究问题、假设或变量关系。",
+            "tables": []
+          },
+          {
+            "section": "研究设计与对象",
+            "purpose": "研究流程、设计类型与研究对象卡（PICO 家族，按设计变换四格）。",
+            "tables": [
+              {
+                "name": "研究对象卡",
+                "columns": "人群 / 干预或待评对象 / 对照或参照 / 结局（按设计调整名称）"
+              }
+            ]
+          },
+          {
+            "section": "测量与分析",
+            "purpose": "主要结局的测量工具、效度、评分者与统计分析。",
+            "tables": []
+          },
+          {
+            "section": "主要发现",
+            "purpose": "效应量与置信区间，主分析与探索分析分开写。",
+            "tables": []
+          },
+          {
+            "section": "偏倚与外推",
+            "purpose": "偏倚风险表（按 RoB 2 或 ROBINS-I 的域，只写论文怎么处理，不评级）与外推边界。",
+            "tables": [
+              {
+                "name": "偏倚风险表",
+                "columns": "偏倚域 / 论文怎么处理 / 原文依据或论文没有报告"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "human.design_claim",
+            "section": "研究设计与对象",
+            "question": "这是什么设计，作者的结论（因果、预测或描述）有没有超出设计能支撑的范围？"
+          },
+          {
+            "id": "human.population",
+            "section": "研究设计与对象",
+            "question": "研究对象是谁，评估的是什么，和什么比？"
+          },
+          {
+            "id": "human.outcome",
+            "section": "测量与分析",
+            "question": "主要结局是什么、是否预先指定，用什么工具测、效度如何、谁来评？"
+          },
+          {
+            "id": "human.effect",
+            "section": "主要发现",
+            "question": "效应量和置信区间是多少，主分析与探索分析是否分开？"
+          },
+          {
+            "id": "human.bias",
+            "section": "偏倚与外推",
+            "question": "最可能推翻结论的偏倚或危害是什么？"
+          }
+        ],
+        "workflow": {
+          "section": "研究设计与对象",
+          "heading": "研究流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "design_choice"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "关键设计选择"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "人类被试研究",
+        "secondary_question_ids": [
+          "human.population",
+          "human.effect"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "不写模型公式；只保留核心统计模型、效应量或量表定义。"
+        ]
+      },
+      "survey_or_review": {
+        "paper_type": "survey_or_review",
+        "label": "综述",
+        "middle_sections": [
+          {
+            "section": "范围与检索",
+            "purpose": "综述类型、目的与范围，以及文献怎么找、怎么选。",
+            "tables": []
+          },
+          {
+            "section": "分类体系",
+            "purpose": "分类轴是什么，什么落在轴外。",
+            "tables": []
+          },
+          {
+            "section": "各方向要点",
+            "purpose": "按分类组织的各方向要点与代表工作，区分强证据与个别主张。",
+            "tables": []
+          },
+          {
+            "section": "共识、分歧与空白",
+            "purpose": "综合方式、结论靠什么，共识、分歧与开放问题。",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "survey.objective",
+            "section": "范围与检索",
+            "question": "这是哪种综述（系统、范围或叙述性），要回答什么问题？"
+          },
+          {
+            "id": "survey.search",
+            "section": "范围与检索",
+            "question": "文献怎么找、怎么选：检索来源、截止日期、纳排标准、纳入多少篇？"
+          },
+          {
+            "id": "survey.taxonomy",
+            "section": "分类体系",
+            "question": "分类轴是什么，什么落在轴外？"
+          },
+          {
+            "id": "survey.evidence_quality",
+            "section": "各方向要点",
+            "question": "被综合证据的质量与特征如何，综述是否区分强证据与个别主张？"
+          },
+          {
+            "id": "survey.synthesis",
+            "section": "共识、分歧与空白",
+            "question": "怎么综合，结论靠什么？"
+          }
+        ],
+        "workflow": {
+          "section": "范围与检索",
+          "heading": "检索与筛选流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "novel"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "本文新做法"
+          ],
+          "may_be_unreported": true
+        },
+        "secondary_heading": "文献综述",
+        "secondary_question_ids": [
+          "survey.taxonomy",
+          "survey.synthesis"
+        ],
+        "plan_enums": {
+          "survey_mode": [
+            "systematic",
+            "narrative"
+          ]
+        },
+        "formula_rules": [
+          "只保留分类轴、纳入排除准则、证据汇总规则或 meta 分析统计量。"
+        ]
+      },
+      "qualitative_empirical": {
+        "paper_type": "qualitative_empirical",
+        "label": "质性实证",
+        "middle_sections": [
+          {
+            "section": "研究问题与取向",
+            "purpose": "研究问题与方法论取向（扎根理论、现象学、主题分析等），以及为什么合适。",
+            "tables": []
+          },
+          {
+            "section": "材料与参与者",
+            "purpose": "研究流程，材料或参与者怎么选、多少、何时停。",
+            "tables": []
+          },
+          {
+            "section": "分析过程",
+            "purpose": "编码与主题归纳过程，以及可信度措施。",
+            "tables": []
+          },
+          {
+            "section": "主要主题",
+            "purpose": "主要主题，每个主题配原始材料。",
+            "tables": [
+              {
+                "name": "主题—证据对照表",
+                "columns": "主题 / 原文引述 / 来源参与者类型 / 是否讨论反例"
+              }
+            ]
+          },
+          {
+            "section": "可信度与可迁移性",
+            "purpose": "研究者立场、反例与替代解释、可迁移的边界。",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "qual.approach",
+            "section": "研究问题与取向",
+            "question": "研究问题与方法论取向是什么，为什么适合？"
+          },
+          {
+            "id": "qual.sampling",
+            "section": "材料与参与者",
+            "question": "材料或参与者怎么选、选了多少，是否讨论饱和？"
+          },
+          {
+            "id": "qual.analysis",
+            "section": "分析过程",
+            "question": "分析怎么做的：编码者、主题来源、三角验证或成员检查？"
+          },
+          {
+            "id": "qual.grounding",
+            "section": "主要主题",
+            "question": "主题是否有原始材料支撑？"
+          },
+          {
+            "id": "qual.reflexivity",
+            "section": "可信度与可迁移性",
+            "question": "研究者立场如何影响数据与分析，作者承认的可迁移边界是什么？"
+          }
+        ],
+        "workflow": {
+          "section": "材料与参与者",
+          "heading": "研究流程",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "design_choice"
+          ],
+          "table_headers": [
+            "步骤",
+            "输入",
+            "做什么",
+            "输出",
+            "关键设计选择"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "质性研究",
+        "secondary_question_ids": [
+          "qual.sampling",
+          "qual.grounding"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "不写公式。"
+        ]
+      },
+      "humanities_argument": {
+        "paper_type": "humanities_argument",
+        "label": "人文/论证",
+        "middle_sections": [
+          {
+            "section": "问题与语境",
+            "purpose": "作者要回答的问题与它所处的语境。",
+            "tables": []
+          },
+          {
+            "section": "核心主张",
+            "purpose": "核心主张及其类别（经验、概念或规范）。",
+            "tables": []
+          },
+          {
+            "section": "论证结构",
+            "purpose": "按论文自己的推理顺序还原论证：从哪些前提或材料出发，经过哪几步（分情形、反证、类比、概念区分等）推到结论；每一步写清它靠什么成立（桥接）以及这座桥的依据（支撑）。",
+            "tables": [
+              {
+                "name": "论证步骤表",
+                "columns": "步骤 / 前提或材料 / 推出什么 / 靠什么成立 / 作者回应的反驳"
+              }
+            ]
+          },
+          {
+            "section": "限定与反驳",
+            "purpose": "主张被限定到什么程度，承认与遗漏的反例和替代解释。",
+            "tables": []
+          },
+          {
+            "section": "与既有研究的关系",
+            "purpose": "它挑战、扩展还是支持了谁。",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "hum.claim",
+            "section": "核心主张",
+            "question": "核心主张是什么，属于经验、概念还是规范判断？"
+          },
+          {
+            "id": "hum.data",
+            "section": "论证结构",
+            "question": "凭什么材料：材料、案例或文本的范围与选择标准？"
+          },
+          {
+            "id": "hum.warrant",
+            "section": "论证结构",
+            "question": "从材料到主张靠什么桥接，这座桥靠什么站住？"
+          },
+          {
+            "id": "hum.rebuttal",
+            "section": "限定与反驳",
+            "question": "作者把主张限定到什么程度，处理了哪些反例与替代解释，遗漏了哪些？"
+          },
+          {
+            "id": "hum.literature",
+            "section": "与既有研究的关系",
+            "question": "它和既有研究是什么关系：挑战、扩展还是支持？"
+          }
+        ],
+        "workflow": null,
+        "secondary_heading": "论证分析",
+        "secondary_question_ids": [
+          "hum.claim",
+          "hum.rebuttal"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "不写公式。"
+        ]
+      }
+    }
+  },
+  "en": {
+    "rules": {
+      "paper_type_values": [
+        "method",
+        "system",
+        "theory",
+        "position",
+        "benchmark_or_dataset",
+        "discovery_empirical",
+        "human_subjects_empirical",
+        "survey_or_review",
+        "qualitative_empirical",
+        "humanities_argument"
+      ],
+      "note_plan_required_fields": [
+        "paper_type",
+        "paper_type_rationale",
+        "dominant_domain",
+        "storyline",
+        "must_cover",
+        "key_numbers",
+        "real_comparisons",
+        "central_claims",
+        "claim_boundaries",
+        "negative_or_limiting_results",
+        "mechanism_result_map",
+        "comparative_positioning",
+        "reuse_takeaways",
+        "followup_questions",
+        "key_prior_work",
+        "section_plan"
+      ],
+      "note_plan_field_types": {
+        "paper_type": "string",
+        "paper_type_rationale": "string",
+        "dominant_domain": "string",
+        "storyline": "string",
+        "must_cover": "array",
+        "key_numbers": "array",
+        "real_comparisons": "array",
+        "central_claims": "array",
+        "claim_boundaries": "array",
+        "negative_or_limiting_results": "array",
+        "mechanism_result_map": "array",
+        "comparative_positioning": "array",
+        "reuse_takeaways": "array",
+        "followup_questions": "array",
+        "key_prior_work": "array",
+        "section_plan": "array"
+      },
+      "note_plan_required_field_checks": {
+        "string": {
+          "non_empty": true
+        },
+        "array": {
+          "non_empty": true
+        }
+      },
+      "allowed_grounding_reference_forms": [
+        "section_id",
+        "pages"
+      ],
+      "excluded_model_input_fields": [
+        "evidence",
+        "evidence_pack",
+        "candidate_chunks",
+        "section_texts",
+        "summary",
+        "summary_hints"
+      ],
+      "old_bundle_reference_prefixes": [
+        "synthesis_bundle.evidence",
+        "bundle.evidence",
+        "synthesis_bundle.candidate_chunks",
+        "synthesis_bundle.section_texts",
+        "synthesis_bundle.summary",
+        "bundle.candidate_chunks",
+        "bundle.section_texts",
+        "bundle.summary"
+      ],
+      "old_evidence_reference_tokens": [
+        "evidence_pack",
+        "summary.paper_type",
+        "problem_evidence",
+        "task_evidence",
+        "data_evidence",
+        "method_evidence",
+        "mechanism_evidence",
+        "results_evidence",
+        "ablation_evidence",
+        "limitations_evidence",
+        "candidate_chunks",
+        "section_texts"
+      ],
+      "figure_decision_values": [
+        "review_pending",
+        "insert",
+        "placeholder",
+        "low_priority",
+        "visual_defect",
+        "dropped",
+        "skip"
+      ],
+      "usable_insert_candidate": {
+        "kinds": [
+          "figure",
+          "table"
+        ],
+        "visual_quality_status": "usable_candidate",
+        "requires_source_image_path": true
+      },
+      "allowed_usable_placeholder_reasons": [
+        "visual_defect",
+        "materialization_blocked"
+      ],
+      "manual_visual_review_required_statuses": [
+        "usable_candidate",
+        "needs_visual_quality_check",
+        "review"
+      ],
+      "automatic_fail_closed_visual_statuses": [
+        "reject_visual_quality",
+        "asset_candidate_missing"
+      ],
+      "visual_review_contract": {
+        "selected_render_dpi": 300,
+        "page_preview_dpi": 96,
+        "review_fields": [
+          "status",
+          "reviewed_asset_sha256",
+          "preserved_scientific_elements",
+          "omitted_scientific_elements",
+          "notes",
+          "failure_reason",
+          "repair_attempts",
+          "revised_bbox"
+        ],
+        "review_status_values": [
+          "pending",
+          "pass",
+          "fail",
+          "repair_requested",
+          "dropped"
+        ],
+        "repair_limit": 1,
+        "asset_sha256_bound": true,
+        "caption_free_visual_body_required": true,
+        "decision_freeze_before": "note_plan",
+        "review_evidence_fields": [
+          "candidate_path",
+          "page_preview_path",
+          "source_pdf_path",
+          "source_page",
+          "caption",
+          "bbox_pt",
+          "normalized_bbox",
+          "render_dpi"
+        ],
+        "repairable_failure_reasons": [
+          "caption_contamination",
+          "surrounding_prose_contamination",
+          "scientific_content_clipped",
+          "insufficient_safety_margin"
+        ],
+        "terminal_failure_reasons": [
+          "identity_mismatch",
+          "caption_inseparable",
+          "ambiguous_visual_body",
+          "unreadable_source",
+          "scientific_content_missing",
+          "repair_limit_exhausted"
+        ]
+      },
+      "note_plan_depth_requirements": {
+        "required_section_focus_min_chars": 20,
+        "required_section_focus_fields": [
+          "focus",
+          "reading_goal",
+          "purpose"
+        ],
+        "generic_focus_phrases": [
+          "use the raw source to explain",
+          "paper-specific role of",
+          "explain the paper-specific role",
+          "explain this section",
+          "summarize this section"
+        ]
+      },
+      "frontmatter_contract": {
+        "required_fields": [
+          "paper_type",
+          "methods",
+          "datasets",
+          "tasks",
+          "read_date"
+        ],
+        "list_fields": [
+          "methods",
+          "datasets",
+          "tasks"
+        ],
+        "max_list_items": 5,
+        "domain_tag_prefix": "papers/",
+        "read_date_format": "YYYY-MM-DD",
+        "paper_type_source": "note_plan.paper_type",
+        "term_link_source": "glossary_terms",
+        "term_link_fields": [
+          "methods",
+          "datasets",
+          "tasks"
+        ]
+      },
+      "connections_contract": {
+        "plan_fields": [
+          "connections",
+          "key_prior_work"
+        ],
+        "connection_fields": [
+          "target",
+          "relation",
+          "reason"
+        ],
+        "key_prior_work_fields": [
+          "work",
+          "role"
+        ],
+        "relations": [
+          "baseline",
+          "extends",
+          "extended_by",
+          "conflicting_findings",
+          "same_task",
+          "same_benchmark",
+          "shared_method"
+        ],
+        "max_in_vault": 8,
+        "key_prior_work_items": {
+          "min": 3,
+          "max": 5
+        },
+        "candidate_source": "connection_candidates",
+        "followup_papers_must_appear_in_connections": true,
+        "section": "Connections",
+        "subsections": [
+          "In Your Vault",
+          "Key Prior Work"
+        ],
+        "relation_labels": {
+          "baseline": "baseline",
+          "extends": "extends",
+          "extended_by": "extended by",
+          "conflicting_findings": "conflicting findings",
+          "same_task": "same task",
+          "same_benchmark": "same benchmark",
+          "shared_method": "shared method"
+        },
+        "empty_statements": {
+          "no_match": "No related notes in your vault yet.",
+          "workspace": "Workspace mode: not connected to a vault."
+        },
+        "in_vault_entry_format": "- [[target|Title]] (relation): reason",
+        "key_prior_work_entry_format": "- Author Year. Title (role)"
+      },
+      "takeaways_contract": {
+        "plan_fields": [
+          "reuse_takeaways",
+          "followup_questions"
+        ],
+        "min_items": 1,
+        "max_items": 2,
+        "min_item_chars": 20,
+        "reader_context_field": "reader_research_direction",
+        "reader_context_fallback": "research_memory.suggested_reader_research_direction",
+        "section": "Takeaways",
+        "subsections": [
+          "Transferable Ideas",
+          "Next Steps"
+        ],
+        "judgment_marker": "Judgment:",
+        "max_item_chars": 320
+      },
+      "storyline_contract": {
+        "plan_field": "storyline",
+        "sentences": [
+          3,
+          5
+        ],
+        "role": "writing_outline_and_review_basis_not_note_text"
+      },
+      "type_structure_contract": {
+        "plan_fields": [
+          "positioning",
+          "survey_mode",
+          "secondary_type",
+          "secondary_host_section",
+          "core_answers",
+          "workflow"
+        ],
+        "middle_sections_source": "contracts_by_paper_type[note_plan.paper_type].middle_sections",
+        "core_answer_forms": [
+          {
+            "answer": "string",
+            "evidence_refs": "array"
+          },
+          {
+            "not_reported": true,
+            "reason": "string"
+          }
+        ],
+        "secondary_question_limit": 2,
+        "workflow_step_range": [
+          3,
+          7
+        ],
+        "weak_evidence_rule": "more_than_half_of_primary_core_questions_not_reported"
+      },
+      "analysis_coverage_contract": {
+        "central_claim_fields": [
+          "claim",
+          "supporting_evidence",
+          "what_it_actually_proves",
+          "what_it_does_not_prove"
+        ],
+        "central_claim_field_types": {
+          "claim": "string",
+          "supporting_evidence": "array",
+          "what_it_actually_proves": "string",
+          "what_it_does_not_prove": "string"
+        },
+        "central_claim_required_field_checks": {
+          "string": {
+            "non_empty": true
+          },
+          "array": {
+            "non_empty": true
+          }
+        },
+        "required_plan_fields": [
+          "central_claims",
+          "claim_boundaries",
+          "negative_or_limiting_results",
+          "mechanism_result_map",
+          "comparative_positioning",
+          "reuse_takeaways",
+          "followup_questions"
+        ]
+      },
+      "language": "en",
+      "fixed_head_sections": [
+        "Core Information",
+        "Abstract",
+        "Contributions",
+        "One-Sentence Summary"
+      ],
+      "fixed_tail_sections": [
+        "Limitations",
+        "Takeaways",
+        "Connections",
+        "My Notes"
+      ],
+      "limitations_section": "Limitations",
+      "weak_evidence_callout": "> [!warning] Limited reporting",
+      "not_reported_phrase": "The paper does not report",
+      "core_info_fields": [
+        "Title",
+        "Translated title",
+        "Authors",
+        "Institutions",
+        "Publication date",
+        "Venue",
+        "DOI",
+        "arXiv",
+        "Paper link",
+        "Code / Project",
+        "Data / Resources",
+        "Paper type"
+      ],
+      "figure_labels": {
+        "location": "Suggested location:",
+        "reason": "Why it matters:",
+        "status": "Current status:",
+        "original_caption": "Original paper item:"
+      },
+      "my_notes_contract": {
+        "section": "My Notes",
+        "guidance": "> [!note] This section is yours: write down your own judgments, how the paper connects to your research, and what you want to verify. When this note is regenerated, this section is kept exactly as it is.",
+        "position": "last",
+        "user_owned": true
+      },
+      "abstract_contract": {
+        "source": "source_abstract",
+        "requirement": "faithful_rendering_in_output_language",
+        "forbidden_additions": [
+          "later_contribution_claims",
+          "later_result_interpretation",
+          "hindsight_judgment"
+        ]
+      }
+    },
+    "paper_types": {
+      "method": {
+        "paper_type": "method",
+        "label": "Method",
+        "middle_sections": [
+          {
+            "section": "Background and Problem",
+            "purpose": "The setting, why it matters, and the specific problem. For a technique paper, why the problem is hard; for a new-problem paper, how the problem is defined and why that definition is reasonable.",
+            "tables": []
+          },
+          {
+            "section": "Limitations of Prior Work",
+            "purpose": "At most three specific gaps, each phrased as \"prior work X does not handle Y\", each traceable to a later challenge.",
+            "tables": []
+          },
+          {
+            "section": "Key Idea and Challenges",
+            "purpose": "The one-sentence key idea and the challenges (at most three) that block a naive version of it, with why the naive approach fails.",
+            "tables": []
+          },
+          {
+            "section": "Method",
+            "purpose": "The method workflow first, then each module; every module answers one challenge and states its input, transformation, and output.",
+            "tables": []
+          },
+          {
+            "section": "Experimental Evidence",
+            "purpose": "Main results, strong baselines, ablations, and stability; a table lines up challenges, modules, and the experiments that support them.",
+            "tables": [
+              {
+                "name": "Challenge–Module–Evidence Table",
+                "columns": "Challenge / Module that addresses it / Supporting experiment / Missing control"
+              }
+            ]
+          },
+          {
+            "section": "Deep Analysis",
+            "purpose": "Why the method works, where it is fragile, its operating boundary, and its cost.",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "method.problem",
+            "section": "Background and Problem",
+            "question": "What specific problem does the paper solve, and why is it worth solving?"
+          },
+          {
+            "id": "method.prior_gaps",
+            "section": "Limitations of Prior Work",
+            "question": "Where exactly do existing methods fall short?"
+          },
+          {
+            "id": "method.key_idea",
+            "section": "Key Idea and Challenges",
+            "question": "What is the key idea, and which challenges must be overcome to realize it?"
+          },
+          {
+            "id": "method.claim_evidence",
+            "section": "Experimental Evidence",
+            "question": "Which experiment or ablation supports each claimed gain, and which claims lack matching evidence?"
+          },
+          {
+            "id": "method.comparison",
+            "section": "Experimental Evidence",
+            "question": "Are the baselines current and equally tuned, and how stable are the results (runs, error bars, significance)?"
+          },
+          {
+            "id": "method.boundary_cost",
+            "section": "Deep Analysis",
+            "question": "Under what data, scale, and compute does it hold, and what are its failure settings and costs?"
+          }
+        ],
+        "workflow": {
+          "section": "Method",
+          "heading": "Method Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "novel"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "New in this paper"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "Companion Method",
+        "secondary_question_ids": [
+          "method.key_idea",
+          "method.claim_evidence"
+        ],
+        "plan_enums": {
+          "positioning": [
+            "technique",
+            "new_problem"
+          ]
+        },
+        "formula_rules": [
+          "Keep only the one to three equations needed to understand the method and explain what they mean."
+        ]
+      },
+      "system": {
+        "paper_type": "system",
+        "label": "System",
+        "middle_sections": [
+          {
+            "section": "Problem and Bottleneck",
+            "purpose": "The problem, where the bottleneck lies, and why existing systems fall short.",
+            "tables": []
+          },
+          {
+            "section": "Design and Trade-offs",
+            "purpose": "The system workflow and core design; what each design choice buys and what it costs.",
+            "tables": [
+              {
+                "name": "Bottleneck and Trade-off Table",
+                "columns": "Design choice / Gain / Cost / Is the cost quantified"
+              }
+            ]
+          },
+          {
+            "section": "Implementation",
+            "purpose": "The implementation details and engineering choices the design depends on.",
+            "tables": []
+          },
+          {
+            "section": "Evaluation",
+            "purpose": "Workloads and benchmarks, comparison targets, platform, and decisive numbers.",
+            "tables": []
+          },
+          {
+            "section": "Deep Analysis",
+            "purpose": "Where the gains come from, under which workloads or scales they fade, and unmeasured costs.",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "system.bottleneck",
+            "section": "Problem and Bottleneck",
+            "question": "What problem is solved, where is the bottleneck, and why do existing systems fall short?"
+          },
+          {
+            "id": "system.tradeoffs",
+            "section": "Design and Trade-offs",
+            "question": "What trade-offs does the design make, what does it gain and give up, and is the cost quantified?"
+          },
+          {
+            "id": "system.workload",
+            "section": "Evaluation",
+            "question": "Which workloads are evaluated, are they representative, and is the choice of subsets or settings justified?"
+          },
+          {
+            "id": "system.comparison",
+            "section": "Evaluation",
+            "question": "What is compared against, is it equally tuned, and are absolute numbers reported?"
+          },
+          {
+            "id": "system.platform_costs",
+            "section": "Deep Analysis",
+            "question": "What platform and scale are evaluated, and which costs or components go unmeasured?"
+          }
+        ],
+        "workflow": {
+          "section": "Design and Trade-offs",
+          "heading": "System Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "novel"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "New in this paper"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "System Component",
+        "secondary_question_ids": [
+          "system.tradeoffs",
+          "system.comparison"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Keep only the equations that characterize performance or cost, such as a latency or throughput model."
+        ]
+      },
+      "theory": {
+        "paper_type": "theory",
+        "label": "Theory",
+        "middle_sections": [
+          {
+            "section": "Problem and Background",
+            "purpose": "The theoretical question and what was known.",
+            "tables": []
+          },
+          {
+            "section": "Setting and Assumptions",
+            "purpose": "The formal setting and the full set of assumptions, flagging the strong ones.",
+            "tables": [
+              {
+                "name": "Assumption–Result–Proof Idea Table",
+                "columns": "Assumption / Result that depends on it / Where the proof uses it"
+              }
+            ]
+          },
+          {
+            "section": "Main Results",
+            "purpose": "The precise statement of the main results and the kind of contribution.",
+            "tables": []
+          },
+          {
+            "section": "Proof Idea",
+            "purpose": "The key idea and any new technique; say where the proof lives; the note does not verify it step by step.",
+            "tables": []
+          },
+          {
+            "section": "Significance and Tightness",
+            "purpose": "Progress over known results, discussion of tightness, and supporting experiments.",
+            "tables": [
+              {
+                "name": "Prior vs. New Results Table",
+                "columns": "Known result / This paper / Where the gap comes from"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "theory.result",
+            "section": "Main Results",
+            "question": "What is proved (the main theorems), and what kind of contribution is it?"
+          },
+          {
+            "id": "theory.assumptions",
+            "section": "Setting and Assumptions",
+            "question": "What are the full assumptions, which are strong, and what happens when they fail?"
+          },
+          {
+            "id": "theory.proof_idea",
+            "section": "Proof Idea",
+            "question": "What is the key idea of the proof, and does it introduce a new technique?"
+          },
+          {
+            "id": "theory.progress",
+            "section": "Significance and Tightness",
+            "question": "How far does it advance known results, and does it discuss tightness (lower bounds, matching upper bounds, known gaps)?"
+          },
+          {
+            "id": "theory.empirical",
+            "section": "Significance and Tightness",
+            "question": "Do experiments or examples support the results?"
+          }
+        ],
+        "workflow": null,
+        "secondary_heading": "Theoretical Analysis",
+        "secondary_question_ids": [
+          "theory.result",
+          "theory.assumptions"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Equations carry the paper: state the main theorems and key definitions formally, each with a one-sentence reading.",
+          "The first time a complexity class, language class, or model of computation appears (for example NC¹, L, TC⁰), say in one plain sentence how much computation it stands for before using the symbol."
+        ]
+      },
+      "position": {
+        "paper_type": "position",
+        "label": "Position",
+        "middle_sections": [
+          {
+            "section": "Core Position",
+            "purpose": "The position in one sentence, and why it matters now.",
+            "tables": []
+          },
+          {
+            "section": "Supporting Arguments",
+            "purpose": "The arguments: reasoning, evidence, or examples, and how far they are from the position.",
+            "tables": [
+              {
+                "name": "Claim–Argument–Counterargument Map",
+                "columns": "Claim / Argument / Kind of support / Opposing view"
+              }
+            ]
+          },
+          {
+            "section": "Opposing Views",
+            "purpose": "The opposing views the paper raises and whether its responses are credible.",
+            "tables": []
+          },
+          {
+            "section": "Call to Action",
+            "purpose": "Who should do what, and whether the position is falsifiable.",
+            "tables": [
+              {
+                "name": "Call-to-Action Table",
+                "columns": "Who / What / The paper's success criterion"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "position.stance",
+            "section": "Core Position",
+            "question": "What is the position, and why does it matter now?"
+          },
+          {
+            "id": "position.support",
+            "section": "Supporting Arguments",
+            "question": "What supports it (reasoning, evidence, or examples), and how far is that support from the position?"
+          },
+          {
+            "id": "position.opposing",
+            "section": "Opposing Views",
+            "question": "Which opposing views does the paper engage, are its responses credible, and are any of them strawmen?"
+          },
+          {
+            "id": "position.call",
+            "section": "Call to Action",
+            "question": "What is the call to action: who should do what, and is the position falsifiable?"
+          }
+        ],
+        "workflow": null,
+        "secondary_heading": "Position",
+        "secondary_question_ids": [
+          "position.stance",
+          "position.opposing"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Do not write equations."
+        ]
+      },
+      "benchmark_or_dataset": {
+        "paper_type": "benchmark_or_dataset",
+        "label": "Benchmark/Dataset",
+        "middle_sections": [
+          {
+            "section": "Evaluation Gap",
+            "purpose": "What capability existing evaluations miss, and why a new benchmark or dataset is needed.",
+            "tables": []
+          },
+          {
+            "section": "Task and Design Goals",
+            "purpose": "How the task is defined and the design goals (coverage, fine-grained diagnosis, reproducibility, contamination resistance).",
+            "tables": []
+          },
+          {
+            "section": "Construction and Quality Control",
+            "purpose": "The construction workflow, annotation and quality control, and a data profile.",
+            "tables": [
+              {
+                "name": "Data Profile Table",
+                "columns": "Source / Size and unit / Labels and how obtained / Annotators and QC / Splits / Time range / Coverage / License"
+              }
+            ]
+          },
+          {
+            "section": "Evaluation Framework",
+            "purpose": "Metrics, scoring, difficulty tiers, and error taxonomy.",
+            "tables": []
+          },
+          {
+            "section": "Findings",
+            "purpose": "The paper's findings one by one, each followed by the numbers behind it.",
+            "tables": []
+          },
+          {
+            "section": "What It Really Measures",
+            "purpose": "The evaluation-claim card: the claimed construct, how it is operationalized, validity evidence, saturation and contamination.",
+            "tables": [
+              {
+                "name": "Evaluation Claim Card",
+                "columns": "Claimed construct / Operationalization / Stated exclusions / Inferred gaps / Validity evidence / Discrimination and statistics / Saturation / Contamination (author evidence, visible risks, unreported)"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "benchmark.gap",
+            "section": "Evaluation Gap",
+            "question": "Which capability do existing evaluations miss, and why is it needed?"
+          },
+          {
+            "id": "benchmark.task",
+            "section": "Task and Design Goals",
+            "question": "How is the task defined, and what are the design goals?"
+          },
+          {
+            "id": "benchmark.data",
+            "section": "Construction and Quality Control",
+            "question": "Where does the data come from, how is it sampled, filtered, annotated, and checked, and what does it cover and miss?"
+          },
+          {
+            "id": "benchmark.protocol",
+            "section": "Evaluation Framework",
+            "question": "Can the protocol be rerun: metrics, scoring (is an LLM judge checked against humans), human and random levels, uncertainty?"
+          },
+          {
+            "id": "benchmark.findings",
+            "section": "Findings",
+            "question": "What are the main findings, and do model differences show discrimination or fit to the protocol?"
+          },
+          {
+            "id": "benchmark.construct",
+            "section": "What It Really Measures",
+            "question": "Which construct is claimed, how is it turned into tasks and metrics, and what validity evidence is given?"
+          },
+          {
+            "id": "benchmark.saturation_contamination",
+            "section": "What It Really Measures",
+            "question": "How does the paper handle saturation and contamination (author evidence / visible risk factors / not reported)?"
+          }
+        ],
+        "workflow": {
+          "section": "Construction and Quality Control",
+          "heading": "Construction Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "who",
+            "quality_gate"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "Who",
+            "Quality gate"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "Companion Benchmark or Dataset",
+        "secondary_question_ids": [
+          "benchmark.data",
+          "benchmark.protocol"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Keep only the core metrics, sampling rules, or split definitions."
+        ]
+      },
+      "discovery_empirical": {
+        "paper_type": "discovery_empirical",
+        "label": "Discovery Empirical",
+        "middle_sections": [
+          {
+            "section": "Question and Hypotheses",
+            "purpose": "The research question, hypotheses, and alternative explanations.",
+            "tables": []
+          },
+          {
+            "section": "Experimental Design",
+            "purpose": "The experiment workflow, what is measured, and how it is operationalized.",
+            "tables": [
+              {
+                "name": "Hypothesis–Experiment–Finding Table",
+                "columns": "Hypothesis / Experiment that tests it / Finding / Alternative ruled out?"
+              }
+            ]
+          },
+          {
+            "section": "Main Findings",
+            "purpose": "The main findings, decisive numbers, and stability across settings.",
+            "tables": []
+          },
+          {
+            "section": "Ruling Out Alternatives",
+            "purpose": "Whether controls, interventions, and held-fixed variables separate the explanations.",
+            "tables": []
+          },
+          {
+            "section": "Strength of the Conclusion",
+            "purpose": "Whether the conclusion outruns the evidence, and how far it extends.",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "discovery.hypothesis",
+            "section": "Question and Hypotheses",
+            "question": "What are the question and hypotheses, and what alternative explanations exist?"
+          },
+          {
+            "id": "discovery.measured",
+            "section": "Experimental Design",
+            "question": "What exactly is measured: the subjects (such as model generation and scale, or samples), the tasks, and the operational definition?"
+          },
+          {
+            "id": "discovery.robustness",
+            "section": "Main Findings",
+            "question": "Do the results hold across settings (models, prompts, seeds, samples), and are statistics reported?"
+          },
+          {
+            "id": "discovery.discriminating",
+            "section": "Ruling Out Alternatives",
+            "question": "Can the experiments separate the explanations (controls, interventions), or do they show only correlation?"
+          },
+          {
+            "id": "discovery.claim_strength",
+            "section": "Strength of the Conclusion",
+            "question": "Does the strength of the conclusion exceed the evidence?"
+          }
+        ],
+        "workflow": {
+          "section": "Experimental Design",
+          "heading": "Experiment Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "design_choice"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "Key design choice"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "Analysis Findings",
+        "secondary_question_ids": [
+          "discovery.hypothesis",
+          "discovery.discriminating"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Keep only the equations needed to define the measurement or the statistical test."
+        ]
+      },
+      "human_subjects_empirical": {
+        "paper_type": "human_subjects_empirical",
+        "label": "Human-Subjects Empirical",
+        "middle_sections": [
+          {
+            "section": "Research Question",
+            "purpose": "The research question, hypotheses, or variable relationships.",
+            "tables": []
+          },
+          {
+            "section": "Design and Participants",
+            "purpose": "The study workflow, the design, and a study-object card (the PICO family, adapted to the design).",
+            "tables": [
+              {
+                "name": "Study Object Card",
+                "columns": "Population / Intervention or index object / Comparator or reference / Outcome (renamed per design)"
+              }
+            ]
+          },
+          {
+            "section": "Measurement and Analysis",
+            "purpose": "How the primary outcome is measured, its validity, raters, and the statistical analysis.",
+            "tables": []
+          },
+          {
+            "section": "Main Findings",
+            "purpose": "Effect sizes with confidence intervals, keeping primary and exploratory analyses apart.",
+            "tables": []
+          },
+          {
+            "section": "Bias and Generalization",
+            "purpose": "A bias table (domains from RoB 2 or ROBINS-I, recording how the paper handles each, without ratings) and the limits of generalization.",
+            "tables": [
+              {
+                "name": "Bias Table",
+                "columns": "Bias domain / How the paper handles it / Source or not reported"
+              }
+            ]
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "human.design_claim",
+            "section": "Design and Participants",
+            "question": "What is the design, and does the conclusion (causal, predictive, or descriptive) go beyond what it can support?"
+          },
+          {
+            "id": "human.population",
+            "section": "Design and Participants",
+            "question": "Who are the participants, what is evaluated, and what is it compared with?"
+          },
+          {
+            "id": "human.outcome",
+            "section": "Measurement and Analysis",
+            "question": "What is the primary outcome, was it prespecified, and how is it measured, validated, and rated?"
+          },
+          {
+            "id": "human.effect",
+            "section": "Main Findings",
+            "question": "What are the effect sizes and confidence intervals, and are primary and exploratory analyses kept apart?"
+          },
+          {
+            "id": "human.bias",
+            "section": "Bias and Generalization",
+            "question": "Which bias or harm is most likely to overturn the conclusion?"
+          }
+        ],
+        "workflow": {
+          "section": "Design and Participants",
+          "heading": "Study Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "design_choice"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "Key design choice"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "Human-Subjects Study",
+        "secondary_question_ids": [
+          "human.population",
+          "human.effect"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "No model equations; keep only the core statistical model, effect sizes, or scale definitions."
+        ]
+      },
+      "survey_or_review": {
+        "paper_type": "survey_or_review",
+        "label": "Survey/Review",
+        "middle_sections": [
+          {
+            "section": "Scope and Search",
+            "purpose": "The review type, aim, and scope, and how the literature was found and selected.",
+            "tables": []
+          },
+          {
+            "section": "Taxonomy",
+            "purpose": "The axes of the taxonomy and what falls outside them.",
+            "tables": []
+          },
+          {
+            "section": "Directions",
+            "purpose": "Each direction in the taxonomy with representative work, separating strong evidence from isolated claims.",
+            "tables": []
+          },
+          {
+            "section": "Consensus, Disagreement, and Gaps",
+            "purpose": "How the review synthesizes, what its conclusions rest on, and the consensus, disagreements, and open problems.",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "survey.objective",
+            "section": "Scope and Search",
+            "question": "What kind of review is it (systematic, scoping, or narrative), and what question does it answer?"
+          },
+          {
+            "id": "survey.search",
+            "section": "Scope and Search",
+            "question": "How was the literature found and selected: sources, cutoff date, inclusion criteria, and number included?"
+          },
+          {
+            "id": "survey.taxonomy",
+            "section": "Taxonomy",
+            "question": "What are the taxonomy's axes, and what falls outside them?"
+          },
+          {
+            "id": "survey.evidence_quality",
+            "section": "Directions",
+            "question": "How strong is the synthesized evidence, and does the review separate strong evidence from isolated claims?"
+          },
+          {
+            "id": "survey.synthesis",
+            "section": "Consensus, Disagreement, and Gaps",
+            "question": "How is the evidence synthesized, and what do the conclusions rest on?"
+          }
+        ],
+        "workflow": {
+          "section": "Scope and Search",
+          "heading": "Search and Screening Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "novel"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "New in this paper"
+          ],
+          "may_be_unreported": true
+        },
+        "secondary_heading": "Literature Review",
+        "secondary_question_ids": [
+          "survey.taxonomy",
+          "survey.synthesis"
+        ],
+        "plan_enums": {
+          "survey_mode": [
+            "systematic",
+            "narrative"
+          ]
+        },
+        "formula_rules": [
+          "Keep only taxonomy axes, inclusion criteria, synthesis rules, or meta-analysis statistics."
+        ]
+      },
+      "qualitative_empirical": {
+        "paper_type": "qualitative_empirical",
+        "label": "Qualitative Empirical",
+        "middle_sections": [
+          {
+            "section": "Question and Approach",
+            "purpose": "The question and methodological approach (grounded theory, phenomenology, thematic analysis, and so on), and why it fits.",
+            "tables": []
+          },
+          {
+            "section": "Materials and Participants",
+            "purpose": "The study workflow, and how materials or participants were chosen, how many, and when collection stopped.",
+            "tables": []
+          },
+          {
+            "section": "Analysis",
+            "purpose": "The coding and theme-building process and its trustworthiness measures.",
+            "tables": []
+          },
+          {
+            "section": "Main Themes",
+            "purpose": "The main themes, each with source material.",
+            "tables": [
+              {
+                "name": "Theme–Evidence Table",
+                "columns": "Theme / Quotation / Participant type / Counter-examples discussed?"
+              }
+            ]
+          },
+          {
+            "section": "Trustworthiness and Transferability",
+            "purpose": "Researcher position, counter-examples and alternative readings, and the bounds of transferability.",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "qual.approach",
+            "section": "Question and Approach",
+            "question": "What are the question and the methodological approach, and why do they fit?"
+          },
+          {
+            "id": "qual.sampling",
+            "section": "Materials and Participants",
+            "question": "How were materials or participants selected, how many, and is saturation discussed?"
+          },
+          {
+            "id": "qual.analysis",
+            "section": "Analysis",
+            "question": "How was the analysis done: coders, where themes came from, triangulation or member checking?"
+          },
+          {
+            "id": "qual.grounding",
+            "section": "Main Themes",
+            "question": "Are the themes supported by source material?"
+          },
+          {
+            "id": "qual.reflexivity",
+            "section": "Trustworthiness and Transferability",
+            "question": "How does the researchers' position shape the data and analysis, and what transferability limits do the authors state?"
+          }
+        ],
+        "workflow": {
+          "section": "Materials and Participants",
+          "heading": "Study Workflow",
+          "step_fields": [
+            "step",
+            "input",
+            "operation",
+            "output",
+            "design_choice"
+          ],
+          "table_headers": [
+            "Step",
+            "Input",
+            "What happens",
+            "Output",
+            "Key design choice"
+          ],
+          "may_be_unreported": false
+        },
+        "secondary_heading": "Qualitative Study",
+        "secondary_question_ids": [
+          "qual.sampling",
+          "qual.grounding"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Do not write equations."
+        ]
+      },
+      "humanities_argument": {
+        "paper_type": "humanities_argument",
+        "label": "Humanities/Argument",
+        "middle_sections": [
+          {
+            "section": "Question and Context",
+            "purpose": "The question the author addresses and its context.",
+            "tables": []
+          },
+          {
+            "section": "Core Claims",
+            "purpose": "The core claims and their kind (empirical, conceptual, or normative).",
+            "tables": []
+          },
+          {
+            "section": "Argument Structure",
+            "purpose": "Rebuild the argument in the paper's own order: the premises or material it starts from, and each step (cases, reductio, analogy, conceptual distinction, and so on) that leads to the conclusion; for each step, what makes it hold (the warrant) and what backs that warrant.",
+            "tables": [
+              {
+                "name": "Argument Steps Table",
+                "columns": "Step / Premises or material / What follows / What makes it hold / Objection the author answers"
+              }
+            ]
+          },
+          {
+            "section": "Qualifiers and Rebuttals",
+            "purpose": "How far the claims are qualified, and the counter-examples and alternative readings admitted or missed.",
+            "tables": []
+          },
+          {
+            "section": "Relation to Prior Work",
+            "purpose": "Whom it challenges, extends, or supports.",
+            "tables": []
+          }
+        ],
+        "core_questions": [
+          {
+            "id": "hum.claim",
+            "section": "Core Claims",
+            "question": "What are the core claims, and are they empirical, conceptual, or normative?"
+          },
+          {
+            "id": "hum.data",
+            "section": "Argument Structure",
+            "question": "What material supports them: the scope of the material, cases, or texts, and how they were chosen?"
+          },
+          {
+            "id": "hum.warrant",
+            "section": "Argument Structure",
+            "question": "What warrant bridges the material to the claims, and what backs that warrant?"
+          },
+          {
+            "id": "hum.rebuttal",
+            "section": "Qualifiers and Rebuttals",
+            "question": "How far are the claims qualified, which counter-examples and alternatives are handled, and which are missed?"
+          },
+          {
+            "id": "hum.literature",
+            "section": "Relation to Prior Work",
+            "question": "How does it relate to prior work: challenge, extension, or support?"
+          }
+        ],
+        "workflow": null,
+        "secondary_heading": "Argument Analysis",
+        "secondary_question_ids": [
+          "hum.claim",
+          "hum.rebuttal"
+        ],
+        "plan_enums": {},
+        "formula_rules": [
+          "Do not write equations."
+        ]
+      }
+    }
+  }
+}

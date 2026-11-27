@@ -21,6 +21,7 @@ from ..features import summarize as summarize_feat
 from ..features import translate as translate_feat
 from ..library import store
 from ..providers import registry
+from .. import config
 
 router = APIRouter(prefix="/api", tags=["ai"])
 _CHAT_LOCKS: dict[str, asyncio.Lock] = {}
@@ -44,6 +45,10 @@ class Override(BaseModel):
 
 class SummarizeBody(Override):
     refresh: bool = False
+
+
+class DeepNoteBody(Override):
+    max_tool_rounds: int = Field(default=80, ge=1, le=200)
 
 
 class ExplainBody(Override):
@@ -138,6 +143,55 @@ async def notes(paper_id: str, body: SummarizeBody):
     except ValueError as e:
         raise HTTPException(400, str(e))
     return {"markdown": md}
+
+
+@router.post("/papers/{paper_id}/deep-note/session")
+async def deep_note_session(paper_id: str, body: DeepNoteBody, request: Request):
+    """Start the actual tool workflow in the paper's own agent workspace."""
+    paper = store.get_paper(paper_id)
+    if not paper:
+        raise HTTPException(404, "paper not found")
+    manager = getattr(request.app.state, "sessions", None)
+    if manager is None:
+        raise HTTPException(503, "agent sessions are unavailable")
+    language = body.language or config.output_language()
+    if "中文" in language or "chinese" in language.lower() or language.lower().startswith("zh"):
+        profile = "zh-CN"
+    elif language.lower().startswith("en") or "english" in language.lower():
+        profile = "en"
+    else:
+        raise HTTPException(400, "The full DeepPaperNote workflow currently supports Chinese and English.")
+    settings = config.resolve_feature_settings("core.notes", body.model_dump(exclude_none=True))
+    try:
+        project_id, _ = manager.resolve_new_session(None, paper_id)
+        session = manager.create(
+            title=f"DeepPaperNote: {paper.get('title') or paper_id}"[:200],
+            project_id=project_id, paper_id=paper_id, mode="agent",
+            provider=settings["provider"], model=settings.get("model") or None,
+            effort=settings.get("effort") or None,
+        )
+        run_dir = f"DeepPaperNote_runs/{session['id']}"
+        manager.session_data(session["id"])["workflow"] = {
+            "id": "deeppapernote", "max_tool_rounds": body.max_tool_rounds,
+            "run_directory": run_dir,
+        }
+        prompt = (
+            f"/deeppapernote Read the attached library paper {paper_id}. "
+            f"Run Overrides: save_mode=workspace, output_language={profile}. "
+            f"Keep all run artifacts in {run_dir} inside this paper's workspace, prefix=note. "
+            "Use the source_pdf and python_executable returned by the skill tool, with absolute "
+            "script paths and workspace cwd. Perform the complete upstream workflow through "
+            "Formal Save, with actual visual review using view_image, grounding, note lint, "
+            "quality and readability reviews. Save the note in the workspace's DeepPaperNote_output "
+            "directory and include a clickable workspace file path in your final reply. "
+            "Do not change device preferences or save to an Obsidian vault for this run. "
+            "Honor normal execution/write approvals and upstream overwrite admission; never invent "
+            "successful gates. Recover from fixable failures and report current-run receipts."
+        )
+        await manager.send_message(session["id"], prompt, [{"kind": "paper", "ref": paper_id}])
+        return {"session": manager.get(session["id"]), "run_directory": run_dir}
+    except (ValueError, LookupError) as error:
+        raise HTTPException(400, str(error)) from error
 
 
 @router.post("/explain")

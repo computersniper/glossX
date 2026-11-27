@@ -38,6 +38,8 @@ async def run_skill(body: RunSkillBody):
     skill = _lookup(body.skill_id)
     if not skill:
         raise HTTPException(404, "skill not found")
+    if skill.get("source") == "bundled":
+        raise HTTPException(400, f"This skill requires tools. Run /{skill['name']} in a GlossX agent session.")
     system, user = build_skill_prompt(
         skill, body.arguments or "", body.paper_id, body.selection
     )

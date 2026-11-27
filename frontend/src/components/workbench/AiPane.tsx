@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { useStore, type AiMode } from "../../store";
+import { splitWorkspaceId, useStore, type AiMode } from "../../store";
+import { FileEditor } from "./FileEditor";
 import { SessionChat } from "../session/SessionChat";
 import { SideChat } from "../session/SideChat";
 import { SidePanel } from "../SidePanel";
-import { FileText } from "lucide-react";
+import { FileText, X } from "lucide-react";
 import { EmptyState } from "../ui";
 import { Icon } from "./icons";
 import { BrowserView } from "./BrowserView";
@@ -16,6 +17,7 @@ const MODES: { id: AiMode; icon: string; en: string; zh: string }[] = [
   { id: "threads", icon: "threads", en: "Threads", zh: "对话列表" },
   { id: "tools", icon: "tools", en: "Tools", zh: "论文工具" },
   { id: "browser", icon: "browser", en: "Browser", zh: "浏览器" },
+  { id: "preview", icon: "preview", en: "Preview", zh: "预览" },
 ];
 
 function NeedsPaper() {
@@ -64,6 +66,50 @@ function BrowserSlot() {
   return id ? <BrowserView key={id} sessionId={id} visible={visible} /> : <EmptyState title={zh ? "打开共享浏览器" : "Open the shared browser"} hint={zh ? "输入网址，与智能体一起浏览。" : "Browse a page together with your agent."} action={<button className="gx-btn" onClick={() => void openBrowser()}>{zh ? "打开浏览器" : "Open browser"}</button>} />;
 }
 
+/** Workspace files (Markdown, PDF, images, documents…) opened beside the main editor. */
+function PreviewSlot() {
+  const ids = useStore((s) => s.sidePreviews);
+  const active = useStore((s) => s.sidePreviewActive);
+  const setActive = useStore((s) => s.setSidePreviewActive);
+  const close = useStore((s) => s.closeSidePreview);
+  const paneVisible = useStore((s) => s.layout.aiOpen && s.layout.aiMode === "preview");
+  const zh = useStore((s) => s.uiLang) === "zh";
+  if (!ids.length) {
+    return (
+      <EmptyState
+        icon={<FileText size={20} />}
+        title={zh ? "还没有预览的文件" : "No file previewed yet"}
+        hint={zh ? "在主编辑区打开文件后，点击文件栏上的“右侧预览”。" : "Open a file in the editor, then click “Side preview” in its file bar."}
+      />
+    );
+  }
+  const shown = active && ids.includes(active) ? active : ids[0];
+  return (
+    <div className="wb-ai-preview">
+      <div className="wb-preview-tabs" role="tablist">
+        {ids.map((id) => {
+          const { ref } = splitWorkspaceId(id);
+          const name = ref.split("/").pop() || ref;
+          return (
+            <div key={id} role="tab" aria-selected={id === shown} className={`wb-preview-tab${id === shown ? " on" : ""}`} title={ref}
+              onClick={() => setActive(id)}
+              onAuxClick={(e) => { if (e.button === 1) close(id); }}>
+              <span>{name}</span>
+              <button type="button" className="wb-preview-close" title={zh ? "关闭" : "Close"}
+                onClick={(e) => { e.stopPropagation(); close(id); }}>
+                <X size={11} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      <div className="wb-preview-body">
+        {ids.map((id) => <FileEditor key={id} id={id} placement="side" visible={paneVisible && id === shown} />)}
+      </div>
+    </div>
+  );
+}
+
 /** Default slot contents. The pane itself is only a container, so any slot can
  *  be swapped (e.g. a session-based agent chat) without touching the layout. */
 export const DEFAULT_AI_SLOTS: Record<AiMode, () => ReactNode> = {
@@ -71,6 +117,7 @@ export const DEFAULT_AI_SLOTS: Record<AiMode, () => ReactNode> = {
   threads: () => <ThreadsSlot />,
   tools: () => <ToolsSlot />,
   browser: () => <BrowserSlot />,
+  preview: () => <PreviewSlot />,
 };
 
 export function AiPane({ slots = DEFAULT_AI_SLOTS, onClose }: { slots?: Record<AiMode, () => ReactNode>; onClose?: () => void }) {

@@ -345,6 +345,7 @@ machine. Its design also draws inspiration from two lovely projects:
 - **[Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)** — for the interactive
   node-link **mind map** (React Flow, click-to-focus, collapsible nodes).
 - **[DeepPaperNote](https://github.com/917Dhj/DeepPaperNote)** — for the structured, generated
-  **study notes**.
+  **study notes**. GlossX now bundles v3.0.0 and its companion skills;
+  see [integration and update instructions](docs/deeppapernote-integration.md).
 
 Huge thanks to the authors of all three.

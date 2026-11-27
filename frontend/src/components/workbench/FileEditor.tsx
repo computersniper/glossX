@@ -1,7 +1,7 @@
 // Editor tabs for workspace files (markdown edit/preview, monospaced text) and checkpoint diffs.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { create } from "zustand";
-import { Check, Eye, FileText, FileX, Lock, Pencil, RefreshCw, Save, Undo2 } from "lucide-react";
+import { Check, Eye, FileText, FileX, Lock, PanelRight, PanelTop, Pencil, RefreshCw, Save, Undo2 } from "lucide-react";
 import { workspaceApi, type Checkpoint } from "../../api/harness";
 import { splitWorkspaceId, useStore } from "../../store";
 import { Markdown } from "../Markdown";
@@ -73,8 +73,11 @@ export const isDirty = (id: string) => {
 
 const isMarkdown = (path: string) => /\.(md|markdown|mdx)$/i.test(path);
 
-export function FileEditor({ id, visible }: { id: string; visible: boolean }) {
+/** `placement="side"` renders the same file inside the right-hand preview pane. */
+export function FileEditor({ id, visible, placement = "main" }: { id: string; visible: boolean; placement?: "main" | "side" }) {
   const zh = useStore((s) => s.uiLang) === "zh";
+  const openSidePreview = useStore((s) => s.openSidePreview);
+  const openFileTab = useStore((s) => s.openFileTab);
   const buf = useFiles((s) => s.buffers[id]) || BLANK;
   const load = useFiles((s) => s.load);
   const edit = useFiles((s) => s.edit);
@@ -125,6 +128,15 @@ export function FileEditor({ id, visible }: { id: string; visible: boolean }) {
           {dirty && <i className="gx-dirty" title={zh ? "未保存" : "Unsaved"} />}
         </div>
         <span className="spacer" />
+        {placement === "main" ? (
+          <button type="button" className="gx-btn ghost sm" title={zh ? "在右侧面板预览" : "Preview in right pane"} onClick={() => openSidePreview(project, path)}>
+            <PanelRight size={12} /> {zh ? "右侧预览" : "Side preview"}
+          </button>
+        ) : (
+          <button type="button" className="gx-btn ghost sm" title={zh ? "在主编辑区打开" : "Open in main editor"} onClick={() => openFileTab(project, path)}>
+            <PanelTop size={12} /> {zh ? "主区打开" : "Open in editor"}
+          </button>
+        )}
         {readonly && (
           <span className="gx-file-meta" title={zh ? "只读预览" : "Read-only preview"}>
             <Lock size={11} /> {formatLabel(buf.view?.document?.format) || (viewer === "image" ? (zh ? "图片" : "Image") : "")} · {zh ? "只读" : "Read-only"}

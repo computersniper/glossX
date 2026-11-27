@@ -229,6 +229,8 @@ const messageBody = (text: string, attachments?: Attachment[]) =>
     : { text };
 
 export const sessionsApi = {
+  deepNote: (paperId: string, language: string) =>
+    request<{ session: SessionSummary; run_directory: string }>(`/api/papers/${enc(paperId)}/deep-note/session`, { method: "POST", json: { language } }),
   archived: () => request<SessionSummary[]>("/api/sessions?archived=true"),
   list: (projectId?: string | null, includeSubagents = false, view?: "inbox") =>
     request<any>(`/api/sessions${query({ project_id: projectId, include_subagents: includeSubagents ? "true" : undefined, view })}`).then((r) => listOf<SessionSummary>(r, "sessions", "items")),

@@ -52,6 +52,9 @@ def _safe_glob(iterator):
 def _skill_search_roots() -> list[tuple[str, Path]]:
     from .. import config
     roots: list[tuple[str, Path]] = [("glossx", config.SKILLS_DIR)]
+    # Ship the pinned upstream skill, references and scripts with every build.
+    from .deeppapernote import BUNDLE
+    roots.append(("bundled", BUNDLE / "skills"))
     # Claude personal + project (deterministic order)
     for base in (HOME, Path.cwd()):
         roots.append(("claude", base / ".claude" / "skills"))

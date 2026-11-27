@@ -49,6 +49,31 @@ def _handler(skill_id: str, cap_name: str):
         paper_id = str(args.get("paper_id") or (ctx.paper_ids[0] if ctx.paper_ids else "")).strip()
         if paper_id and not store.get_paper(paper_id):
             raise ValueError(f"paper not found: {paper_id}")
+        if skill.get("source") == "bundled":
+            from ...skills.deeppapernote import skill_resource
+            result = skill_resource(skill["path"], str(args.get("resource") or "SKILL.md"))
+            result["instructions"] = (
+                "Read and execute this skill with your own tools; this call only loads resources. "
+                "Use this same tool's resource parameter for references or scripts. "
+                "Run scripts with shell_run and the absolute skill_directory, keeping run artifacts "
+                "in the project workspace. Execution and writes retain normal permission checks. "
+                "Use view_image to inspect candidate crops and page previews for Visual Review; "
+                "it attaches the actual image to Codex, Claude, OpenAI or Anthropic messages. "
+                "If the selected model rejects images, report the blocked review instead of inventing a pass. "
+                "Use the supplied source_pdf for an attached library paper. "
+                "Never report workflow completion without the required current-run receipts."
+            )
+            result["arguments"] = str(args.get("arguments") or "")[:4000]
+            from ...harness.execution import python_interpreter
+            try:
+                result["python_executable"] = python_interpreter()
+            except RuntimeError:
+                result["python_executable"] = None
+            result["instructions"] += " Use python_executable for the scripts; if null, Python must be installed first."
+            if paper_id:
+                result["paper"] = store.get_paper(paper_id)
+                result["source_pdf"] = str(store.pdf_path(paper_id).resolve())
+            return result
         arguments = str(args.get("arguments") or args.get("request") or "")[:4000]
         system, user = build_skill_prompt(
             skill, arguments, paper_id or None, None, wrap=wrap_untrusted
@@ -81,12 +106,15 @@ def skill_capabilities() -> list[Capability]:
             kind="agent",
             card=clip_card(skill.get("description") or "") or f"Run the {base} skill.",
             input_schema={
-                "arguments": "str: the request or arguments for the skill",
+                "arguments": ("str (optional): the request or arguments for the skill"
+                              if skill.get("source") == "bundled" else "str: the request or arguments for the skill"),
                 "paper_id": "str (optional): library paper id; defaults to the first scope paper",
+                **({"resource": "str (optional): relative skill resource to read, default SKILL.md"}
+                   if skill.get("source") == "bundled" else {}),
             },
             handler=_handler(skill["id"], name),
-            permissions=["paper:read", "ai:complete"],
-            cost="llm",
+            permissions=["paper:read"] if skill.get("source") == "bundled" else ["paper:read", "ai:complete"],
+            cost="free" if skill.get("source") == "bundled" else "llm",
             source="skill",
             trust="external",
             meta={"skill_id": skill["id"]},

@@ -463,6 +463,8 @@ class SessionManager:
                         copy_result(src.id, fresh["id"], msg["result_ref"])
                     except OSError:
                         msg["result_ref"] = None
+                for image in msg.get("image_refs") or []:
+                    copy_result(src.id, fresh["id"], image["ref"])
         through = None
         for msg in fresh["messages"]:
             if msg.get("compacted") and msg.get("type") != "system_note":

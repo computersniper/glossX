@@ -4,6 +4,13 @@
 
 ---
 
+## Unreleased — DeepPaperNote v3 integration
+
+- 内置 DeepPaperNote v3.0.0 的完整技能、脚本、参考文档及三个配套技能，记录上游提交和文件哈希，提供可重复同步脚本。
+- 侧栏深度笔记采用上游十类论文写作规范；完整工具流程可在 GlossX 运行 `/deeppapernote`。侧栏不会声称已执行图表审查、脚本校验或 Obsidian 保存。
+- 保留旧笔记缓存供查看，新生成使用独立版本缓存；拒绝全文不足或超限时静默截断。
+- Bundles pinned DeepPaperNote v3 resources and companion skills in npm/desktop builds; updates reader writing contracts and exposes the upstream workflow to GlossX agent sessions.
+
 ## v1.0.2 — 2026-07-30
 
 这一版让论文分析任务更透明、更可控，并进一步完善了插件市场、独立设置与本地发布体验。

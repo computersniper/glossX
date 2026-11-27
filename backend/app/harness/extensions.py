@@ -208,8 +208,17 @@ def list_commands(workspace_root: Path | None = None) -> list[dict[str, Any]]:
             "source": "skill", "kind": "skill", "tool": tool,
             "prompt": (f"The user invoked the '{name}' skill. Call the {tool} tool with "
                        f"arguments \"$ARGUMENTS\" (and the relevant paper_id if a paper is "
-                       f"attached), then present its output."),
+                       f"attached). If it returns skill instructions, carry out the workflow "
+                       f"using your tools and required checks; otherwise present its output."),
         }
+        if str(cap.meta.get("skill_id") or "").startswith("bundled:"):
+            # A user-invoked slash command carries the pinned workflow as the
+            # user's requested procedure. Tool output remains untrusted data.
+            # Public command listings expose metadata only, not this body.
+            from ..skills.deeppapernote import BUNDLE
+            from ..skills.loader import load_skill_body
+            _, workflow = load_skill_body(str(BUNDLE / "skills" / name / "SKILL.md"))
+            out[name]["prompt"] += "\n\nFollow this bundled workflow for my request:\n\n" + workflow
     for manifest in _v2_manifests("command"):
         name = manifest["id"]
         if name in out:
