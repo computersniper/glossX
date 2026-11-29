@@ -1,65 +1,66 @@
-% Figure 2: Gloss Agent architecture -- a small kernel, everything else is a plugin.
-\begin{tikzpicture}[gl]
-  % ---------------- core agent loop (itself a loop plugin) ----------------
-  \node[io] (in) at (0,6.1) {\textbf{User goal}\\+ workspace\\{\tiny papers, slides,}\\{\tiny notes, repos}};
-  \node[gstep] (route)   at (2.55,6.1) {\textbf{1 Route}\\decider picks\\workflow};
-  \node[gstep] (plan)    at (4.55,6.1) {\textbf{2 Plan}\\typed step\\DAG + budget};
-  \node[gstep] (exec)    at (6.55,6.1) {\textbf{3 Execute}\\parallel\\sub-agents};
-  \node[gstep] (verify)  at (8.55,6.1) {\textbf{4 Verify}\\claim $\leftrightarrow$\\source span};
-  \node[gstep] (reflect) at (10.55,6.1) {\textbf{5 Reflect}\\coverage,\\conflicts, cost};
-  \node[io] (out) at (13.1,6.1) {\textbf{Grounded output}\\{\tiny report $\cdot$ table $\cdot$ code}\\{\tiny quiz $\cdot$ memory}\\{\tiny + stop reason}};
-  \draw[flow] (in) -- (route);
-  \draw[flow] (route) -- (plan);
-  \draw[flow] (plan) -- (exec);
-  \draw[flow] (exec) -- (verify);
-  \draw[flow] (verify) -- (reflect);
-  \draw[flow] (reflect) -- node[above, font=\sffamily\tiny] {stop} (out);
-  \draw[flow, glpurple] (reflect.north) to[bend right=22]
-     node[above, font=\sffamily\tiny, text=glpurple] {replan: re-search, follow citations, repair unsupported claims} (plan.north);
+% Figure 2: GlossX architecture -- the agent loop on top, evidence passed by reference
+% in the middle, plugins compiled into one capability interface over a small kernel.
+\begin{tikzpicture}[gl, gstep/.append style={minimum width=2.1cm}, vstep/.append style={minimum width=2.1cm}]
+  % ================= agent loop =================
+  \node[io, minimum height=1.45cm, minimum width=2.3cm] (in) at (0,6.2) {\textbf{User request}\\+ selected papers\\{\tiny PDFs, slides, notes}};
+  \node[gstep] (route)   at (2.65,6.2) {\textbf{1 Route}\\{\tiny intent $\to$ workflow,}\\{\tiny or ask for papers}};
+  \node[gstep] (plan)    at (4.9,6.2)  {\textbf{2 Plan}\\{\tiny sub-questions}\\{\tiny + step graph}};
+  \node[gstep] (exec)    at (7.15,6.2) {\textbf{3 Execute}\\{\tiny parallel steps,}\\{\tiny fan-out per paper}};
+  \node[gstep] (write)   at (9.4,6.2)  {\textbf{4 Write}\\{\tiny atomic claims,}\\{\tiny each cites span IDs}};
+  \node[vstep] (verify)  at (11.65,6.2) {\textbf{5 Verify}\\{\tiny claim vs.\ its span,}\\{\tiny repair unsupported}};
+  \node[vstep] (reflect) at (13.9,6.2) {\textbf{6 Reflect}\\{\tiny covered? failed?}\\{\tiny replan or stop}};
+  \node[io, minimum height=1.45cm, minimum width=2.5cm] (out) at (16.55,6.2)
+    {\textbf{Grounded answer}\\{\tiny every claim $\to$ (doc, page)}\\{\tiny + rejected claims}\\{\tiny + stop reason}};
+  \foreach \a/\b in {in/route, route/plan, plan/exec, exec/write, write/verify, verify/reflect, reflect/out}
+    \draw[flow] (\a) -- (\b);
+  \draw[flow, glpurple, line width=0.7pt] (reflect.north) to[bend right=14]
+     node[above, font=\sffamily\tiny, text=glpurple] {replan: search again for uncovered sub-questions or failed steps (round limit)} (plan.north);
   \begin{scope}[on background layer]
-    \node[frame=glpurple, fit=(route)(reflect), inner ysep=14pt, yshift=6pt] (coreframe) {};
+    \node[frame=glpurple, fit=(route)(reflect), inner ysep=15pt, yshift=6pt] (coreframe) {};
   \end{scope}
   \node[framelabel=glpurple] at (coreframe.south)
-    {Core agent = a swappable \textit{loop} plugin (ReAct / plan-execute-verify)};
+    {Agent loop (a swappable \textit{loop} plugin: plan--execute--verify, ReAct, Reflexion)};
+  \node[note, anchor=north] at ($(in.south)+(0,-0.12)$) {document text is\\wrapped as \textbf{untrusted data}};
+  \node[note, anchor=north] at ($(out.south)+(0,-0.12)$)
+    {stop reason: \texttt{goal\_met}, \texttt{budget},\\\texttt{no\_progress}, \texttt{approval\_needed}, \dots};
 
-  % ---------------- context manager ----------------
-  \node[ctx] (wc) at (1.75,4.15) {\textbf{Working context}\\goal $\cdot$ plan $\cdot$ top-$k$ cards\\compacted scratchpad};
-  \node[ctx] (ev) at (5.15,4.15) {\textbf{Evidence store}\\span ID $\to$ (doc, page, bbox)\\pass pointers, not text};
-  \node[ctx] (ss) at (8.55,4.15) {\textbf{Session tier}\\doc sent once, forked;\\sub-agents return digests};
-  \node[ctx] (lt) at (11.95,4.15) {\textbf{Long-term memory}\\library $\cdot$ project $\cdot$ learner\\distilled SKILL.md};
+  % ================= evidence by reference =================
+  \node[ctx, minimum width=3.9cm] (lib)  at (1.75,3.75) {\textbf{Local library} {\tiny (SQLite)}\\PDF $\to$ spans with IDs\\{\tiny doc, page, bbox, table header}};
+  \node[ctx, minimum width=4.7cm] (pool) at (7.15,3.75) {\textbf{Evidence pool: span IDs, not text}\\rank-interleaved across steps\\{\tiny verified spans kept across rounds}};
+  \node[ctx, minimum width=3.7cm] (mat)  at (12.0,3.75) {\textbf{Materialise text}\\only for a model call\\{\tiny under a token budget}};
+  \node[ctx, minimum width=3.1cm] (mem)  at (16.0,3.75) {\textbf{Memory}\\project notes, learner\\{\tiny supported claims only}};
+  \draw[flow, glblue] (lib) -- node[above, font=\sffamily\tiny, text=glblue] {search} (pool);
+  \draw[flow, glblue] (pool) -- (mat);
+  \draw[<->, glblue, line width=0.6pt] (exec.south) -- node[right, font=\sffamily\tiny, text=glblue, pos=0.5] {span IDs} (exec.south |- pool.north);
+  \draw[flow, glblue] (mat.north) -- ++(0,0.75) -| (write.south);
+  \draw[flow, glblue] (mat.north) -- ++(0,0.75) -| (verify.south);
   \begin{scope}[on background layer]
-    \node[frame=glblue, fit=(wc)(lt), inner ysep=7pt, yshift=-2pt] (ctxframe) {};
+    \node[frame=glblue, fit=(lib)(mem), inner ysep=7pt, yshift=-2pt] (ctxframe) {};
   \end{scope}
-  \node[framelabel=glblue, anchor=west] at ($(ctxframe.south west)+(0.15,0)$) {Context manager};
-  \draw[<->, glblue, line width=0.8pt] (ctxframe.north -| wc) -- (coreframe.south -| wc);
-  \draw[<->, glblue, line width=0.8pt] (ctxframe.north -| lt) -- (coreframe.south -| lt);
+  \node[framelabel=glblue, anchor=west] at ($(ctxframe.south west)+(0.15,0)$) {Context manager: evidence by reference};
 
-  % ---------------- kernel ----------------
-  \foreach \x/\n/\t in {1.35/k1/{Capability\\registry}, 4.0/k2/{Scheduler \&\\task manager},
-                        6.65/k3/{Permission \&\\sandbox gate}, 9.3/k4/{Budget meter\\{\tiny (usage ledger)}},
-                        11.95/k5/{Trace log\\\& events}}
-    \node[kern] (\n) at (\x,2.55) {\t};
+  % ================= plugins -> one capability =================
+  \node[plug, minimum width=4.4cm] (wf) at (2.25,1.75)
+    {\textbf{6 workflows}\\{\tiny literature review $\cdot$ cross-paper QA}\\{\tiny claim verification $\cdot$ tutoring}\\{\tiny reproduction $\cdot$ reader--critic review}};
+  \node[plug, minimum width=3.6cm] (tools) at (6.65,1.75)
+    {\textbf{Tools \& agents}\\{\tiny span search $\cdot$ paper reader}\\{\tiny verifier $\cdot$ critic}\\{\tiny coding-agent delegate}};
+  \node[plug, minimum width=3.6cm] (loops) at (10.75,1.75)
+    {\textbf{Loops \& deciders}\\{\tiny plan--execute--verify}\\{\tiny ReAct $\cdot$ Reflexion}\\{\tiny workflow router}};
+  \node[plug, minimum width=3.8cm] (prov) at (15.3,1.75)
+    {\textbf{Model providers}\\{\tiny Codex CLI $\cdot$ Claude Code CLI}\\{\tiny Anthropic API}\\{\tiny OpenAI-compatible endpoint}};
+  \begin{scope}[on background layer]
+    \node[frame=glgreen!80!black, fit=(wf)(prov), inner ysep=7pt, yshift=-2pt] (aframe) {};
+  \end{scope}
+  \node[framelabel=glgreen!70!black, anchor=west] at ($(aframe.south west)+(0.15,0)$)
+    {Plugins (Python $\cdot$ manifest $\cdot$ SKILL.md $\cdot$ MCP $\cdot$ CLI agent $\cdot$ SSH) $\Rightarrow$ one capability $\langle$card, I/O schema, permissions, cost, handler$\rangle$};
+
+  % ================= kernel =================
+  \foreach \x/\n/\t in {1.55/k1/{Capability registry\\{\tiny cards, schemas, handlers}}, 5.15/k2/{Scheduler\\{\tiny parallel, cancellable}},
+                        8.75/k3/{Permission gate\\{\tiny approval: code, SSH, MCP, writes}}, 12.35/k4/{Budget meter\\{\tiny steps, calls, tokens}},
+                        15.95/k5/{Trace log\\{\tiny events per phase}}}
+    \node[kern, minimum width=3.1cm] (\n) at (\x,-0.05) {\t};
   \begin{scope}[on background layer]
     \node[frame=glgray, fit=(k1)(k5), inner ysep=6pt, yshift=-2pt] (kframe) {};
   \end{scope}
-  \node[framelabel=glgray, anchor=west] at ($(kframe.south west)+(0.15,0)$) {Kernel (small, fixed)};
-
-  % ---------------- adapters ----------------
-  \foreach \i/\t in {0/{Native Python\\{\tiny first-party}}, 1/{Declarative\\manifest {\tiny v1$\to$v2}},
-                     2/{Agent Skills\\{\tiny SKILL.md}}, 3/{MCP\\{\tiny client + server}},
-                     4/{CLI agents\\{\tiny Claude Code/Codex}}, 5/{LLM providers\\{\tiny Claude, GPT, vLLM}}}
-    \node[adp, minimum width=1.86cm] (a\i) at ({0.95+\i*2.04},1.2) {\t};
-  \node[adp, minimum width=1.86cm, fill=glred!7, draw=glred] (a6) at ({0.95+6*2.04},1.2)
-    {\textbf{Remote (SSH)}\\{\tiny GPU servers, clusters}};
-  \begin{scope}[on background layer]
-    \node[frame=glgreen!80!black, fit=(a0)(a6), inner ysep=7pt, yshift=-2pt] (aframe) {};
-  \end{scope}
-  \node[framelabel=glgreen!70!black, anchor=west] at ($(aframe.south west)+(0.15,0)$)
-    {Adapters $\Rightarrow$ one Capability ABI: $\langle$card, I/O schema, permissions, cost, handler$\rangle$};
-
-  % ---------------- plugin kinds ----------------
-  \foreach \i/\t in {0/source,1/tool,2/agent,3/loop,4/decider,5/workflow,6/memory,7/provider,8/view}
-    \node[chip] (c\i) at ({0.62+\i*1.54},-0.12) {\t};
-  \node[font=\sffamily\tiny, text=glorange!80!black, anchor=north] at (6.78,-0.37)
-    {plugin kinds (manifest \texttt{kind} field) --- every box above except the kernel is mounted as one of these};
+  \node[framelabel=glgray, anchor=west] at ($(kframe.south west)+(0.15,0)$) {Kernel (small, fixed): the sixth workflow needed no kernel change};
 \end{tikzpicture}

@@ -149,7 +149,7 @@ Our contributions are:
 \begin{figure}[t]
   \centering
   \resizebox{\textwidth}{!}{\input{figures/architecture}}
-  \caption{\textbf{\sysname{} architecture.} A fixed kernel (capability registry, scheduler, permission gate, budget meter, trace log). Loops, deciders, workflows and tools are plugins compiled into one capability interface; the context manager passes span identifiers rather than text.}
+  \caption{\textbf{\sysname{} architecture.} Top: the agent loop routes a request, plans, executes steps in parallel, writes atomic claims that cite span identifiers, verifies each claim against its span and reflects, replanning or stopping with a stated reason. Middle: steps pass span identifiers rather than text, and span text is materialised only for a model call. Bottom: workflows, tools, loops and model providers are plugins compiled into one capability interface over a small fixed kernel.}
   \label{fig:arch}
 \end{figure}
 
