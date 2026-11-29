@@ -1,66 +1,77 @@
-% Figure 2: GlossX architecture -- the agent loop on top, evidence passed by reference
-% in the middle, plugins compiled into one capability interface over a small kernel.
-\begin{tikzpicture}[gl, gstep/.append style={minimum width=2.1cm}, vstep/.append style={minimum width=2.1cm}]
-  % ================= agent loop =================
-  \node[io, minimum height=1.45cm, minimum width=2.3cm] (in) at (0,6.2) {\textbf{User request}\\+ selected papers\\{\tiny PDFs, slides, notes}};
-  \node[gstep] (route)   at (2.65,6.2) {\textbf{1 Route}\\{\tiny intent $\to$ workflow,}\\{\tiny or ask for papers}};
-  \node[gstep] (plan)    at (4.9,6.2)  {\textbf{2 Plan}\\{\tiny sub-questions}\\{\tiny + step graph}};
-  \node[gstep] (exec)    at (7.15,6.2) {\textbf{3 Execute}\\{\tiny parallel steps,}\\{\tiny fan-out per paper}};
-  \node[gstep] (write)   at (9.4,6.2)  {\textbf{4 Write}\\{\tiny atomic claims,}\\{\tiny each cites span IDs}};
-  \node[vstep] (verify)  at (11.65,6.2) {\textbf{5 Verify}\\{\tiny claim vs.\ its span,}\\{\tiny repair unsupported}};
-  \node[vstep] (reflect) at (13.9,6.2) {\textbf{6 Reflect}\\{\tiny covered? failed?}\\{\tiny replan or stop}};
-  \node[io, minimum height=1.45cm, minimum width=2.5cm] (out) at (16.55,6.2)
-    {\textbf{Grounded answer}\\{\tiny every claim $\to$ (doc, page)}\\{\tiny + rejected claims}\\{\tiny + stop reason}};
-  \foreach \a/\b in {in/route, route/plan, plan/exec, exec/write, write/verify, verify/reflect, reflect/out}
+% Figure 2: GlossX overview in the style of an agent-paper teaser figure.
+% Top: the agent loop on a running example; middle: evidence passed by reference;
+% bottom: everything is a capability over a small kernel.
+\begin{tikzpicture}[gl,
+    st/.style={box, rounded corners=3pt, fill=#1!12, draw=#1!85!black, line width=0.6pt,
+               minimum width=1.6cm, minimum height=0.62cm, font=\sffamily\scriptsize\bfseries},
+    st/.default=glblue,
+    ex/.style={box, rounded corners=2pt, fill=glgray!6, draw=glgray!45, text width=1.68cm,
+               align=left, font=\sffamily\tiny, inner sep=1.8pt, anchor=north},
+    lnk/.style={draw=glgray!60, densely dotted, line width=0.5pt},
+    sid/.style={font=\ttfamily\tiny, text=glblue!80!black},
+    chipid/.style={draw=glblue!70, fill=white, rounded corners=1.5pt, inner sep=1.4pt, font=\ttfamily\tiny, text=glblue!80!black},
+    pane/.style={rounded corners=4pt, draw=glgray!50, fill=white, line width=0.5pt},
+    sec/.style={font=\sffamily\scriptsize\bfseries, text=glink, anchor=west},
+  ]
+  \newcommand{\ok}{\textcolor{glgreen}{\ensuremath{\checkmark}}}
+  \newcommand{\no}{\textcolor{glred}{\ensuremath{\times}}}
+
+  % ---------------- input ----------------
+  \node[pane, text width=2.45cm, align=left, inner sep=4pt, anchor=north west] (q) at (-0.1,0.95)
+    {\textbf{Request}\\[1pt]
+     {\itshape\tiny ``Which model reaches the higher BLEU on WMT'14 En--De, the Transformer or ConvS2S, and on what hardware was it trained?''}\\[2pt]
+     {\tiny + 2 selected papers}};
+
+  % ---------------- agent loop ----------------
+  \foreach \i/\n/\t/\c in {0/route/Route/glblue, 1/plan/Plan/glblue, 2/exec/Execute/glblue,
+                           3/write/Write/glblue, 4/verify/Verify/glorange, 5/reflect/Reflect/glorange}
+    \node[st=\c] (\n) at ({3.55+\i*1.9},0.45) {\t};
+  \draw[flow] (q.east |- route) -- (route);
+  \foreach \a/\b in {route/plan, plan/exec, exec/write, write/verify, verify/reflect}
     \draw[flow] (\a) -- (\b);
-  \draw[flow, glpurple, line width=0.7pt] (reflect.north) to[bend right=14]
-     node[above, font=\sffamily\tiny, text=glpurple] {replan: search again for uncovered sub-questions or failed steps (round limit)} (plan.north);
-  \begin{scope}[on background layer]
-    \node[frame=glpurple, fit=(route)(reflect), inner ysep=15pt, yshift=6pt] (coreframe) {};
-  \end{scope}
-  \node[framelabel=glpurple] at (coreframe.south)
-    {Agent loop (a swappable \textit{loop} plugin: plan--execute--verify, ReAct, Reflexion)};
-  \node[note, anchor=north] at ($(in.south)+(0,-0.12)$) {document text is\\wrapped as \textbf{untrusted data}};
-  \node[note, anchor=north] at ($(out.south)+(0,-0.12)$)
-    {stop reason: \texttt{goal\_met}, \texttt{budget},\\\texttt{no\_progress}, \texttt{approval\_needed}, \dots};
+  \draw[flow, glpurple, line width=0.7pt] (reflect.north) to[bend right=22]
+     node[above, font=\sffamily\tiny, text=glpurple, pos=0.5] {replan: sub-question uncovered or step failed (round $\le$ 2)} (plan.north);
 
-  % ================= evidence by reference =================
-  \node[ctx, minimum width=3.9cm] (lib)  at (1.75,3.75) {\textbf{Local library} {\tiny (SQLite)}\\PDF $\to$ spans with IDs\\{\tiny doc, page, bbox, table header}};
-  \node[ctx, minimum width=4.7cm] (pool) at (7.15,3.75) {\textbf{Evidence pool: span IDs, not text}\\rank-interleaved across steps\\{\tiny verified spans kept across rounds}};
-  \node[ctx, minimum width=3.7cm] (mat)  at (12.0,3.75) {\textbf{Materialise text}\\only for a model call\\{\tiny under a token budget}};
-  \node[ctx, minimum width=3.1cm] (mem)  at (16.0,3.75) {\textbf{Memory}\\project notes, learner\\{\tiny supported claims only}};
-  \draw[flow, glblue] (lib) -- node[above, font=\sffamily\tiny, text=glblue] {search} (pool);
-  \draw[flow, glblue] (pool) -- (mat);
-  \draw[<->, glblue, line width=0.6pt] (exec.south) -- node[right, font=\sffamily\tiny, text=glblue, pos=0.5] {span IDs} (exec.south |- pool.north);
-  \draw[flow, glblue] (mat.north) -- ++(0,0.75) -| (write.south);
-  \draw[flow, glblue] (mat.north) -- ++(0,0.75) -| (verify.south);
-  \begin{scope}[on background layer]
-    \node[frame=glblue, fit=(lib)(mem), inner ysep=7pt, yshift=-2pt] (ctxframe) {};
-  \end{scope}
-  \node[framelabel=glblue, anchor=west] at ($(ctxframe.south west)+(0.15,0)$) {Context manager: evidence by reference};
+  % running-example snippets
+  \node[ex] (e1) at ($(route.south)+(0,-0.22)$) {intent: compare\\$\to$ cross-paper\\QA workflow};
+  \node[ex] (e2) at ($(plan.south)+(0,-0.22)$) {q1 BLEU of A\\q2 BLEU of B\\q3 hardware};
+  \node[ex] (e3) at ($(exec.south)+(0,-0.22)$) {search A, B\\in parallel\\$\to$ {\ttfamily A3 A7 B2}};
+  \node[ex] (e4) at ($(write.south)+(0,-0.22)$) {c1 28.4 {\ttfamily[A3]}\\c2 25.16 {\ttfamily[B2]}\\c3 1B GPUs\,{\ttfamily[A7]}};
+  \node[ex] (e5) at ($(verify.south)+(0,-0.22)$) {c1\,\ok\ \ c2\,\ok\ \ c3\,\no\\repair: drop c3,\\show it to user};
+  \node[ex] (e6) at ($(reflect.south)+(0,-0.22)$) {q3 open $\to$\\replan, find A9;\\then \texttt{goal\_met}};
+  \foreach \s/\e in {route/e1, plan/e2, exec/e3, write/e4, verify/e5, reflect/e6}
+    \draw[lnk] (\s.south) -- (\e.north);
 
-  % ================= plugins -> one capability =================
-  \node[plug, minimum width=4.4cm] (wf) at (2.25,1.75)
-    {\textbf{6 workflows}\\{\tiny literature review $\cdot$ cross-paper QA}\\{\tiny claim verification $\cdot$ tutoring}\\{\tiny reproduction $\cdot$ reader--critic review}};
-  \node[plug, minimum width=3.6cm] (tools) at (6.65,1.75)
-    {\textbf{Tools \& agents}\\{\tiny span search $\cdot$ paper reader}\\{\tiny verifier $\cdot$ critic}\\{\tiny coding-agent delegate}};
-  \node[plug, minimum width=3.6cm] (loops) at (10.75,1.75)
-    {\textbf{Loops \& deciders}\\{\tiny plan--execute--verify}\\{\tiny ReAct $\cdot$ Reflexion}\\{\tiny workflow router}};
-  \node[plug, minimum width=3.8cm] (prov) at (15.3,1.75)
-    {\textbf{Model providers}\\{\tiny Codex CLI $\cdot$ Claude Code CLI}\\{\tiny Anthropic API}\\{\tiny OpenAI-compatible endpoint}};
-  \begin{scope}[on background layer]
-    \node[frame=glgreen!80!black, fit=(wf)(prov), inner ysep=7pt, yshift=-2pt] (aframe) {};
-  \end{scope}
-  \node[framelabel=glgreen!70!black, anchor=west] at ($(aframe.south west)+(0.15,0)$)
-    {Plugins (Python $\cdot$ manifest $\cdot$ SKILL.md $\cdot$ MCP $\cdot$ CLI agent $\cdot$ SSH) $\Rightarrow$ one capability $\langle$card, I/O schema, permissions, cost, handler$\rangle$};
+  % ---------------- output ----------------
+  \node[pane, text width=2.55cm, align=left, inner sep=4pt, anchor=north west] (ans) at (14.15,0.95)
+    {\textbf{Grounded answer}\\[1pt]
+     {\tiny The Transformer is higher: 28.4 vs.\ 25.16 BLEU\,{\ttfamily\textcolor{glblue!80!black}{[A3][B2]}}, trained on 8 P100 GPUs for 3.5 days\,{\ttfamily\textcolor{glblue!80!black}{[A9]}}.}\\[2pt]
+     {\tiny\textcolor{glred}{Rejected:} c3 (no support)}\\
+     {\tiny Stop: \texttt{goal\_met}}};
+  \draw[flow] (reflect) -- (ans.west |- reflect);
 
-  % ================= kernel =================
-  \foreach \x/\n/\t in {1.55/k1/{Capability registry\\{\tiny cards, schemas, handlers}}, 5.15/k2/{Scheduler\\{\tiny parallel, cancellable}},
-                        8.75/k3/{Permission gate\\{\tiny approval: code, SSH, MCP, writes}}, 12.35/k4/{Budget meter\\{\tiny steps, calls, tokens}},
-                        15.95/k5/{Trace log\\{\tiny events per phase}}}
-    \node[kern, minimum width=3.1cm] (\n) at (\x,-0.05) {\t};
-  \begin{scope}[on background layer]
-    \node[frame=glgray, fit=(k1)(k5), inner ysep=6pt, yshift=-2pt] (kframe) {};
-  \end{scope}
-  \node[framelabel=glgray, anchor=west] at ($(kframe.south west)+(0.15,0)$) {Kernel (small, fixed): the sixth workflow needed no kernel change};
+  % ---------------- evidence by reference ----------------
+  \node[pane, fill=glblue!4, draw=glblue!45, minimum width=10.95cm, minimum height=1.0cm, anchor=west] (pool) at (2.95,-2.6) {};
+  \node[sec, text=glblue!80!black] at ($(pool.north west)+(0.1,-0.2)$) {Evidence pool: span IDs, not text};
+  \node[font=\sffamily\tiny, text=glink!75, anchor=west] at ($(pool.north west)+(0.1,-0.52)$) {rank-interleaved across steps $\cdot$ verified spans kept $\cdot$ text only for model calls};
+  \foreach \k/\l in {0/A3, 1/A7, 2/A9, 3/B2, 4/B5}
+    \node[chipid] at ({10.35+\k*0.62},-2.88) {\l};
+  \node[font=\sffamily\tiny, text=glink!60] at (13.5,-2.88) {$\cdots$};
+
+  \node[pane, fill=glblue!4, draw=glblue!45, text width=2.45cm, align=left, inner sep=4pt, anchor=west] (lib) at (-0.1,-2.6)
+    {\textbf{Local library}\\{\tiny PDF $\to$ spans with IDs}\\{\tiny (doc, page, bbox, text)}};
+  \draw[flow, glblue] (lib) -- (pool);
+
+  \draw[flow, glblue] (e3.south) -- node[right, font=\sffamily\tiny, text=glblue!80!black] {IDs} (e3.south |- pool.north);
+  \draw[flow, glblue] (pool.north -| e4.south) -- node[right, font=\sffamily\tiny, text=glblue!80!black] {text} (e4.south);
+  \draw[flow, glblue] (pool.north -| e5.south) -- node[right, font=\sffamily\tiny, text=glblue!80!black] {text} (e5.south);
+
+  % ---------------- capabilities over a small kernel ----------------
+  \node[pane, fill=glgreen!6, draw=glgreen!60!black, minimum width=16.8cm, minimum height=0.6cm, anchor=west] (caps) at (-0.1,-3.75) {};
+  \node[font=\sffamily\tiny, anchor=west, text width=16.4cm] at ($(caps.west)+(0.1,0)$)
+    {\textbf{\textcolor{glgreen!60!black}{Everything is a capability}}\quad
+     6 workflows $\cdot$ tools $\cdot$ loops $\cdot$ router $\cdot$ 4 model back ends \;$\Rightarrow$\; one interface $\langle$card, schema, permissions, cost, handler$\rangle$};
+  \node[pane, fill=glgray!8, draw=glgray!70, minimum width=16.8cm, minimum height=0.6cm, anchor=west] (kern) at (-0.1,-4.45) {};
+  \node[font=\sffamily\tiny, anchor=west] at ($(kern.west)+(0.1,0)$)
+    {\textbf{Kernel (fixed)}\quad registry $\cdot$ scheduler $\cdot$ permission gate (approval for code, SSH, MCP, writes) $\cdot$ budget meter $\cdot$ trace log};
 \end{tikzpicture}

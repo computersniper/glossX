@@ -149,7 +149,7 @@ Our contributions are:
 \begin{figure}[t]
   \centering
   \resizebox{\textwidth}{!}{\input{figures/architecture}}
-  \caption{\textbf{\sysname{} architecture.} Top: the agent loop routes a request, plans, executes steps in parallel, writes atomic claims that cite span identifiers, verifies each claim against its span and reflects, replanning or stopping with a stated reason. Middle: steps pass span identifiers rather than text, and span text is materialised only for a model call. Bottom: workflows, tools, loops and model providers are plugins compiled into one capability interface over a small fixed kernel.}
+  \caption{\textbf{Overview of \sysname{}}, on an illustrative run over two sample papers. The agent loop routes the request to a workflow, plans sub-questions, executes retrieval steps in parallel, writes atomic claims that cite span identifiers, verifies each claim against its span and reflects. Here the verifier rejects the unsupported claim c3, which leaves q3 uncovered, so reflection replans once before stopping with \code{goal\_met}. Steps pass span identifiers rather than text, and span text is materialised only for a model call. Workflows, tools, loops and model back ends are plugins compiled into one capability interface over a small fixed kernel.}
   \label{fig:arch}
 \end{figure}
 
