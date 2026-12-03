@@ -16,10 +16,11 @@ import { CommitView, VcsDiffView } from "./VcsViews";
 import { SHORTCUTS } from "./shortcuts";
 import { openBrowser } from "../../browserStore";
 import { MOD_KEY } from "../../mobile";
+import { acceptsPreviewDrop, openDroppedInPreview, previewDropEffect } from "./AiPane";
 
 const baseName = (path: string) => path.split("/").pop() || path;
 
-function useTabTitle(tab: EditorTab) {
+export function useTabTitle(tab: EditorTab) {
   const papers = useStore((s) => s.papers);
   const run = useStore((s) => (tab.kind === "run" ? s.runs[tab.id] : undefined));
   const zh = useStore((s) => s.uiLang) === "zh";
@@ -33,7 +34,7 @@ function useTabTitle(tab: EditorTab) {
   return papers.find((p) => p.id === tab.id)?.title || (zh ? "论文" : "Paper");
 }
 
-const TAB_ICON: Record<EditorTab["kind"], string> = { paper: "paper", run: "report", welcome: "home", file: "file", checkpoint: "diff", vcsdiff: "diff", commit: "commit", browser: "browser" };
+export const TAB_ICON: Record<EditorTab["kind"], string> = { paper: "paper", run: "report", welcome: "home", file: "file", checkpoint: "diff", vcsdiff: "diff", commit: "commit", browser: "browser" };
 
 /** Close a tab, asking first when a workspace file has unsaved edits. */
 export function requestCloseTab(key: string) {
@@ -150,7 +151,7 @@ function PaperEditor({ visible }: { visible: boolean }) {
   );
 }
 
-function ReportView({ runId, visible }: { runId: string; visible: boolean }) {
+export function ReportView({ runId, visible }: { runId: string; visible: boolean }) {
   const run = useStore((s) => s.runs[runId]);
   const events = useStore((s) => s.runEvents[runId]) || [];
   const loadRun = useStore((s) => s.loadRun);
@@ -324,6 +325,58 @@ function Welcome({ visible }: { visible: boolean }) {
   );
 }
 
+/**
+ * VS Code's editor drop overlay, reduced to one split: while a tab or file is
+ * dragged over the editor, the right half lights up, and dropping there opens
+ * it in the right pane beside the main editor.
+ */
+function SplitDropOverlay({ zh }: { zh: boolean }) {
+  const [dragging, setDragging] = useState(false);
+  const [hot, setHot] = useState(false);
+  useEffect(() => {
+    const host = document.querySelector(".wb-editor-body") as HTMLElement | null;
+    if (!host) return;
+    const over = (e: DragEvent) => {
+      if (!acceptsPreviewDrop()) return;
+      const r = host.getBoundingClientRect();
+      const right = e.clientX > r.left + r.width / 2;
+      setDragging(true);
+      setHot(right);
+      if (right) { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = previewDropEffect(); }
+    };
+    const leave = (e: DragEvent) => {
+      const r = host.getBoundingClientRect();
+      if (e.clientX <= r.left || e.clientX >= r.right || e.clientY <= r.top || e.clientY >= r.bottom) { setDragging(false); setHot(false); }
+    };
+    const end = () => { setDragging(false); setHot(false); };
+    const drop = (e: DragEvent) => {
+      const r = host.getBoundingClientRect();
+      if (acceptsPreviewDrop() && e.clientX > r.left + r.width / 2) {
+        e.preventDefault();
+        e.stopPropagation();
+        openDroppedInPreview(readDrag(e as unknown as React.DragEvent));
+      }
+      end();
+    };
+    host.addEventListener("dragover", over);
+    host.addEventListener("dragleave", leave);
+    host.addEventListener("drop", drop, true);
+    window.addEventListener("dragend", end);
+    return () => {
+      host.removeEventListener("dragover", over);
+      host.removeEventListener("dragleave", leave);
+      host.removeEventListener("drop", drop, true);
+      window.removeEventListener("dragend", end);
+    };
+  }, []);
+  if (!dragging) return null;
+  return (
+    <div className={`wb-split-drop${hot ? " hot" : ""}`}>
+      <span>{zh ? "在右侧打开" : "Open to the side"}</span>
+    </div>
+  );
+}
+
 export function EditorArea() {
   const openTabs = useStore((s) => s.openTabs);
   const activeTabKey = useStore((s) => s.activeTabKey);
@@ -373,6 +426,7 @@ export function EditorArea() {
         ))}
         <Welcome visible={showWelcome} />
         {!active && <EmptyEditor zh={zh} />}
+        <SplitDropOverlay zh={zh} />
       </div>
     </div>
   );

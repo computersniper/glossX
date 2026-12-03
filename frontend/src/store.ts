@@ -32,6 +32,14 @@ export const splitWorkspaceId = (id: string) => {
   return { project: i < 0 ? "default" : id.slice(0, i), ref: i < 0 ? id : id.slice(i + 1) };
 };
 export const tabKey = (t: EditorTab) => `${t.kind}:${t.id}`;
+const TAB_KINDS = ["paper", "run", "welcome", "file", "checkpoint", "vcsdiff", "commit", "browser"];
+/** Split a tab key back into its tab. */
+export const parseTabKey = (key: string): EditorTab => {
+  const i = key.indexOf(":");
+  return { kind: key.slice(0, i) as EditorTab["kind"], id: key.slice(i + 1) };
+};
+// older side previews were bare workspace file ids ("project|path")
+const asSideKey = (v: string) => (TAB_KINDS.includes(v.slice(0, v.indexOf(":"))) ? v : `file:${v}`);
 
 export interface Layout {
   activity: Activity;
@@ -138,6 +146,8 @@ interface State {
   sidePreviews: string[];
   sidePreviewActive: string | null;
   openSidePreview: (project: string | null | undefined, path: string) => void;
+  /** Show any editor tab (by tab key, e.g. "file:…", "paper:…") in the right pane. */
+  openSidePreviewTab: (key: string) => void;
   closeSidePreview: (id: string) => void;
   setSidePreviewActive: (id: string) => void;
   restoreTabs: () => Promise<void>;
@@ -373,14 +383,16 @@ export const useStore = create<State>((set, get) => ({
   sidePreviews: (() => {
     try {
       const v = JSON.parse(localStorage.getItem("gloss.sidePreviews") || "[]");
-      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string").map(asSideKey) : [];
     } catch {
       return [];
     }
   })(),
-  sidePreviewActive: readStr("gloss.sidePreviewActive", "") || null,
-  openSidePreview: (project, path) => {
-    const id = `${project || "default"}|${path}`;
+  sidePreviewActive: (() => { const v = readStr("gloss.sidePreviewActive", ""); return v ? asSideKey(v) : null; })(),
+  openSidePreview: (project, path) => get().openSidePreviewTab(`file:${project || "default"}|${path}`),
+  openSidePreviewTab: (key) => {
+    const id = asSideKey(key);
+    if (id.startsWith("welcome:") || id.startsWith("browser:")) return;
     const list = get().sidePreviews.includes(id) ? get().sidePreviews : [...get().sidePreviews, id];
     localStorage.setItem("gloss.sidePreviews", JSON.stringify(list));
     localStorage.setItem("gloss.sidePreviewActive", id);

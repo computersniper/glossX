@@ -1,6 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { splitWorkspaceId, useStore, type AiMode } from "../../store";
-import { FileEditor } from "./FileEditor";
+import { parseTabKey, splitWorkspaceId, useStore, type AiMode } from "../../store";
+import { CheckpointView, FileEditor } from "./FileEditor";
+import { ReportView, TAB_ICON, useTabTitle } from "./EditorArea";
+import { CommitView, VcsDiffView } from "./VcsViews";
+import { draggedItem, readDrag, useDropZone, type DragItem } from "../../dnd";
+import { SidePdf } from "../../pdf/SidePdf";
 import { SessionChat } from "../session/SessionChat";
 import { SideChat } from "../session/SideChat";
 import { SidePanel } from "../SidePanel";
@@ -66,6 +70,22 @@ function BrowserSlot() {
   return id ? <BrowserView key={id} sessionId={id} visible={visible} /> : <EmptyState title={zh ? "打开共享浏览器" : "Open the shared browser"} hint={zh ? "输入网址，与智能体一起浏览。" : "Browse a page together with your agent."} action={<button className="gx-btn" onClick={() => void openBrowser()}>{zh ? "打开浏览器" : "Open browser"}</button>} />;
 }
 
+/** Ours, and something the right pane can show: any tab, a paper, or a (non-folder) workspace file. */
+export function acceptsPreviewDrop() {
+  const it = draggedItem();
+  return !!it && (it.type === "tab" || it.type === "paper" || (it.type === "file" && !it.dir));
+}
+
+export const previewDropEffect = (): "copy" | "move" => (draggedItem()?.type === "tab" ? "move" : "copy");
+
+export function openDroppedInPreview(it: DragItem | null) {
+  if (!it) return;
+  const st = useStore.getState();
+  if (it.type === "tab") st.openSidePreviewTab(it.key);
+  else if (it.type === "paper") st.openSidePreviewTab(`paper:${it.id}`);
+  else if (it.type === "file" && !it.dir) st.openSidePreview(it.project, it.path);
+}
+
 /** Workspace files (Markdown, PDF, images, documents…) opened beside the main editor. */
 function PreviewSlot() {
   const ids = useStore((s) => s.sidePreviews);
@@ -74,40 +94,59 @@ function PreviewSlot() {
   const close = useStore((s) => s.closeSidePreview);
   const paneVisible = useStore((s) => s.layout.aiOpen && s.layout.aiMode === "preview");
   const zh = useStore((s) => s.uiLang) === "zh";
-  if (!ids.length) {
-    return (
-      <EmptyState
-        icon={<FileText size={20} />}
-        title={zh ? "还没有预览的文件" : "No file previewed yet"}
-        hint={zh ? "在主编辑区打开文件后，点击文件栏上的“右侧预览”。" : "Open a file in the editor, then click “Side preview” in its file bar."}
-      />
-    );
-  }
   const shown = active && ids.includes(active) ? active : ids[0];
   return (
     <div className="wb-ai-preview">
-      <div className="wb-preview-tabs" role="tablist">
-        {ids.map((id) => {
-          const { ref } = splitWorkspaceId(id);
-          const name = ref.split("/").pop() || ref;
-          return (
-            <div key={id} role="tab" aria-selected={id === shown} className={`wb-preview-tab${id === shown ? " on" : ""}`} title={ref}
-              onClick={() => setActive(id)}
-              onAuxClick={(e) => { if (e.button === 1) close(id); }}>
-              <span>{name}</span>
-              <button type="button" className="wb-preview-close" title={zh ? "关闭" : "Close"}
-                onClick={(e) => { e.stopPropagation(); close(id); }}>
-                <X size={11} />
-              </button>
-            </div>
-          );
-        })}
-      </div>
-      <div className="wb-preview-body">
-        {ids.map((id) => <FileEditor key={id} id={id} placement="side" visible={paneVisible && id === shown} />)}
-      </div>
+      {!ids.length ? (
+        <EmptyState
+          icon={<FileText size={20} />}
+          title={zh ? "把文件拖到这里" : "Drop a file here"}
+          hint={zh ? "从主栏标签页、文件树或论文库把任意文件拖进来，就会在这里像主栏一样打开。" : "Drag any tab, workspace file or paper here to open it beside the main editor."}
+        />
+      ) : (
+        <>
+          <div className="wb-preview-tabs" role="tablist">
+            {ids.map((key) => (
+              <PreviewTab key={key} tabKey={key} on={key === shown} onPick={() => setActive(key)} onClose={() => close(key)} />
+            ))}
+          </div>
+          <div className="wb-preview-body">
+            {ids.map((key) => <PreviewView key={key} tabKey={key} visible={paneVisible && key === shown} />)}
+          </div>
+        </>
+      )}
     </div>
   );
+}
+
+function PreviewTab({ tabKey, on, onPick, onClose }: { tabKey: string; on: boolean; onPick: () => void; onClose: () => void }) {
+  const tab = parseTabKey(tabKey);
+  const title = useTabTitle(tab);
+  const zh = useStore((s) => s.uiLang) === "zh";
+  return (
+    <div role="tab" aria-selected={on} className={`wb-preview-tab${on ? " on" : ""}`}
+      title={tab.kind === "file" ? splitWorkspaceId(tab.id).ref : title}
+      onClick={onPick} onAuxClick={(e) => { if (e.button === 1) onClose(); }}>
+      <Icon name={TAB_ICON[tab.kind] || "file"} size={12} />
+      <span>{title}</span>
+      <button type="button" className="wb-preview-close" title={zh ? "关闭" : "Close"}
+        onClick={(e) => { e.stopPropagation(); onClose(); }}>
+        <X size={11} />
+      </button>
+    </div>
+  );
+}
+
+/** The same view the main editor shows for this tab kind. */
+function PreviewView({ tabKey, visible }: { tabKey: string; visible: boolean }) {
+  const { kind, id } = parseTabKey(tabKey);
+  if (kind === "file") return <FileEditor id={id} placement="side" visible={visible} />;
+  if (kind === "run") return <ReportView runId={id} visible={visible} />;
+  if (kind === "checkpoint") return <CheckpointView id={id} visible={visible} />;
+  if (kind === "vcsdiff") return <VcsDiffView id={id} visible={visible} />;
+  if (kind === "commit") return <CommitView id={id} visible={visible} />;
+  if (kind === "paper") return <SidePdf id={id} visible={visible} />;
+  return null;
 }
 
 /** Default slot contents. The pane itself is only a container, so any slot can
@@ -125,6 +164,7 @@ export function AiPane({ slots = DEFAULT_AI_SLOTS, onClose }: { slots?: Record<A
   const setLayout = useStore((s) => s.setLayout);
   const current = useStore((s) => s.current);
   const zh = useStore((s) => s.uiLang) === "zh";
+  const drop = useDropZone(acceptsPreviewDrop, (e) => openDroppedInPreview(readDrag(e)), previewDropEffect);
   // Panes stay mounted after first use so scroll position and in-flight work survive switches.
   const [visited, setVisited] = useState<Set<AiMode>>(() => new Set([mode]));
   useEffect(() => {
@@ -132,7 +172,7 @@ export function AiPane({ slots = DEFAULT_AI_SLOTS, onClose }: { slots?: Record<A
   }, [mode]);
 
   return (
-    <div className="wb-ai" data-ai-pane tabIndex={-1}>
+    <div className={`wb-ai${drop.over ? " drop-over" : ""}`} data-ai-pane tabIndex={-1} {...drop.props}>
       <div className="wb-ai-head">
         <div className="wb-ai-tabs" role="tablist">
           {MODES.map((m) => (
