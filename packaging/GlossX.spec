@@ -13,10 +13,19 @@ skill_data = [
     if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
 ]
 
+# Conda-based Pythons keep _ctypes' libffi (and friends) in Library\bin,
+# which PyInstaller does not search; ship them next to the .pyd files.
+conda_bin = Path(sys.base_prefix) / "Library" / "bin"
+conda_dlls = [
+    (str(p), ".")
+    for pattern in ("ffi*.dll", "libffi*.dll", "libssl*.dll", "libcrypto*.dll", "liblzma*.dll", "libbz2*.dll", "sqlite3*.dll", "zlib*.dll", "expat*.dll", "libexpat*.dll")
+    for p in conda_bin.glob(pattern)
+] if conda_bin.is_dir() else []
+
 a = Analysis(
     [str(project_root / "packaging" / "windows_launcher.py")],
     pathex=[str(project_root / "backend")],
-    binaries=[],
+    binaries=conda_dlls,
     datas=[
         (str(project_root / "frontend" / "dist"), "frontend/dist"),
         (str(project_root / "packaging" / "gloss.ico"), "packaging"),
