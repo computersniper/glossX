@@ -13,21 +13,18 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/状态-积极开发中-a78bfa?style=flat-square" alt="状态：积极开发中" />
-  <img src="https://img.shields.io/badge/运行-完全本地-7aa2f7?style=flat-square" alt="完全本地运行" />
+  <img src="https://img.shields.io/badge/运行-自托管-7aa2f7?style=flat-square" alt="自托管运行" />
   <img src="https://img.shields.io/badge/平台-Windows%20%7C%20macOS%20%7C%20Linux-64748b?style=flat-square" alt="Windows、macOS、Linux" />
   <img src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/node-18%2B-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 18+" />
+  <img src="https://img.shields.io/badge/node-20.19%2B-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 20.19+" />
   <img src="https://img.shields.io/badge/模型-Claude%20Code%20%7C%20Codex%20%7C%20Anthropic%20%7C%20OpenAI%20兼容-0f172a?style=flat-square" alt="支持的模型" />
 </p>
 
 <br />
 
-**GlossX** 是一个本地、自托管的研究工作台，让 AI Agent *和你一起*做研究。导入论文，提出问题，
-Agent 会逐段阅读、给出可以点击跳回原文的回答，并把笔记和代码留在带版本记录的工作区里。一切都在你自己的机器上。
+**GlossX** 把 PDF 阅读器、研究对话和带版本记录的工作区放在同一个窗口里。让智能体找出支撑结论的实验，点击引用回到原文，再把核对过的结果写进笔记。
 
-它完整保留了 **Gloss** 作为论文阅读器的全部能力，并在其上加入完整的 Agent Harness：
-由模型自己决定调用哪些工具的长期**会话**、类 Cursor 的工作台，以及“一切皆插件”的扩展体系
-（工具、命令、子 Agent、技能、钩子、工作流、模型提供方都是插件）。
+用经典 [Gloss](https://github.com/computersniper/gloss) 模式阅读和批注。需要跨论文比较、运行代码或追踪修改时，切换到 GlossX 工作台。
 
 <p align="center">
   <img src="./docs/screenshots/agent-chat-dark.png" width="900" alt="GlossX 工作台：论文库、PDF 阅读器，以及带工具卡片、引用和待办清单的 Agent 会话" />
@@ -50,11 +47,28 @@ Agent 会逐段阅读、给出可以点击跳回原文的回答，并把笔记�
   </tr>
 </table>
 
-> [!NOTE]
-> **GlossX 正在积极开发中**，位于一个私有仓库的 `glossX-dev` 分支。目前没有公开发布，也尚未发布到 npm。
-> 预览版（Windows 的 `GlossX.exe` 与 `glossx-local` npm 压缩包）来自 GitHub Actions **Preview build**
-> 工作流的产物（保留 14 天）；也可以[从源码运行](#-快速开始)。
-> GlossX 构建于 **[Gloss](https://github.com/computersniper/gloss)** 之上，上游的公开 Release 与 npm 包属于 Gloss，不是 GlossX 的发布渠道。
+## 🚀 快速开始
+
+**Windows x64** 可从 [Releases](https://github.com/computersniper/glossX/releases) 下载桌面版。macOS、Linux 用户或想使用最新提交的开发者可以从源码运行。
+
+### 从源码运行
+
+准备 Git、Python 3.11+ 和 Node.js（推荐 22.12+ 或 24 LTS）。
+
+```bash
+git clone --depth 1 https://github.com/computersniper/glossX.git
+cd glossX
+npm run setup
+npm start -- --host 127.0.0.1
+```
+
+打开[本地工作台](http://127.0.0.1:8010)。如果启动失败，运行 `npm run doctor` 查看诊断和修复建议。端口被占用时，在启动命令末尾加 `--port 8011`。
+
+### 核对第一条引用
+
+1. 在欢迎页选择 **导入论文**，上传自己的 PDF 或[示例论文](./examples/papers/transformer-note.pdf)。
+2. 在设置中选择已登录的 Claude Code、Codex 或配置兼容 API。在论文菜单中选择 **问智能体**。
+3. 试着问「作者提出了什么方法？请引用原文，并指出一项文中没有验证的假设。」点击引用，核对原文和推断。
 
 ## 📸 界面预览
 
@@ -158,44 +172,13 @@ Harness         会话 · 工具调用循环 · 模式与权限 · 上下文压�
 仓库结构：`backend/`（FastAPI，托管已构建的前端）、`frontend/`（React + Vite + pdfjs-dist + KaTeX +
 React Flow）、`cli/`、`scripts/`、`packaging/`。
 
-## 🚀 快速开始
-
-GlossX 尚未公开发布，请选择以下方式之一。
-
-### 预览版
-
-打开仓库的 **Actions** 页，选择一次 **Preview build** 工作流运行，下载其中的产物：
-
-- `GlossX-windows-x64`：便携的 Windows 应用 `GlossX.exe`（免安装，在独立窗口中运行）。
-- `GlossX-npm-package`：`glossx-local-*.tgz` npm 压缩包，适用于 Windows、Linux、macOS。
-  用 `npm install --global ./glossx-local-*.tgz` 安装，再运行 `glossx` 启动。
-
-产物保留 14 天。
-
-### 从源码运行
-
-需要 Git、Node.js 20.19+ 和 Python 3.11+：
-
-```bash
-git clone https://github.com/computersniper/glossX.git
-cd glossX
-git checkout glossX-dev
-npm run setup
-npm start
-# 或：bun run setup && bun run start
-```
-
-打开 `http://localhost:8010`。可用 `--port` 和 `--host` 修改地址。包内提供 `glossx` 与 `glossx-local`
-两个命令（例如 `glossx-local --help`、`glossx-local doctor`）。
-
-可选的系统原生脚本：`scripts/setup.sh` / `scripts/run.sh`（Linux），以及
-`.\scripts\setup.ps1` / `.\scripts\run.ps1`（Windows PowerShell）。
+## 远程运行
 
 ### 远程 Linux / SSH
 
 ```bash
 # 远程服务器
-glossx-local --host 127.0.0.1 --port 8010
+npm start -- --host 127.0.0.1 --port 8010
 
 # 本机
 ssh -N -L 8010:127.0.0.1:8010 -p <SSH端口> user@server
@@ -282,8 +265,7 @@ GlossX 使用 **独立的数据目录**，与 Gloss 分开，因此可以和已�
 ## 💡 小贴士
 
 - 本地 `claude` / `codex` 走你已有的订阅登录，无需 API key。
-- 数据都在本地；只有外部检索（Crossref、arXiv、Semantic Scholar、网页搜索与抓取）会访问外网，
-  离线时会优雅降级。
+- 论文库和工作区保存在本机。云端模型可能收到提问、论文片段和工具结果。联网检索会将查询发送给对应服务。
 - 生成的结果（速览、笔记、导图、翻译、高亮）会被缓存并复用。
 
 ## 📚 文档
@@ -327,3 +309,9 @@ GlossX 构建于 Gloss 之上，而 Gloss 是对 **[Moonlight](https://www.themo
 - **[DeepPaperNote](https://github.com/917Dhj/DeepPaperNote)**：结构化 **研读笔记** 的来源。GlossX 现已内置 v3.0.0 及配套技能，参见[接入与更新说明](docs/deeppapernote-integration.md)。
 
 衷心感谢以上三个项目的作者。
+
+## 许可证
+
+GlossX 采用 [Apache License 2.0](./LICENSE)。随项目分发的第三方组件沿用各自的许可证，包括 [DeepPaperNote（MIT）](./backend/app/vendor/deeppapernote/LICENSE)。
+
+[参与贡献](./CONTRIBUTING.md) · [反馈问题](https://github.com/computersniper/glossX/issues)

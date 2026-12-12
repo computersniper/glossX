@@ -1,5 +1,3 @@
-> **COMP7608B Group 35 submission:** see [`COURSE_SUBMISSION.md`](COURSE_SUBMISSION.md) for the report, run and evaluation commands, sample inputs and the AI-use declaration.
-
 <p align="center">
   <img src="./docs/cover-x.svg" width="880" alt="GlossX — an open, plugin-native agent harness for research and learning" />
 </p>
@@ -15,23 +13,18 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-active%20development-a78bfa?style=flat-square" alt="Status: active development" />
-  <img src="https://img.shields.io/badge/runs-100%25%20local-7aa2f7?style=flat-square" alt="Runs locally" />
+  <img src="https://img.shields.io/badge/runs-self--hosted-7aa2f7?style=flat-square" alt="Runs locally" />
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-64748b?style=flat-square" alt="Windows, macOS, Linux" />
   <img src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/node-18%2B-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 18+" />
+  <img src="https://img.shields.io/badge/node-20.19%2B-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 20.19+" />
   <img src="https://img.shields.io/badge/models-Claude%20Code%20%7C%20Codex%20%7C%20Anthropic%20%7C%20OpenAI--compatible-0f172a?style=flat-square" alt="Models" />
 </p>
 
 <br />
 
-**GlossX** is a local, self-hosted workbench in which an AI agent does research *with* you.
-Import papers, ask a question, and the agent reads passage by passage, answers with sources you
-can click, and leaves its notes and code in a versioned workspace — all on your own machine.
+**GlossX** puts a PDF reader, research conversations and a versioned workspace in one window. Ask which experiment supports a claim, follow the citation back to the passage, then save your findings alongside the paper.
 
-It keeps everything **Gloss** does as a paper reader and adds a full agent harness on top:
-long-lived **sessions** in which the model itself decides which tools to call, a Cursor-style
-workbench, and a plugin system where tools, commands, subagents, skills, hooks, workflows and
-providers are all plugins.
+Use classic [Gloss](https://github.com/computersniper/gloss) mode for reading and annotation. Switch to the GlossX workbench to compare papers, run code and review changes across sessions.
 
 <p align="center">
   <img src="./docs/screenshots/agent-chat-dark.png" width="900" alt="GlossX workbench: paper library, PDF reader and an agent session with tool-call cards, citations and a todo list" />
@@ -54,13 +47,28 @@ providers are all plugins.
   </tr>
 </table>
 
-> [!NOTE]
-> **GlossX is under active development** on the `glossX-dev` branch of a private repository.
-> There are no public releases and no npm publication yet. Preview builds (`GlossX.exe` for
-> Windows and the `glossx-local` npm tarball) come from the GitHub Actions **Preview build**
-> workflow artifacts (kept for 14 days); otherwise [run it from source](#-quick-start).
-> GlossX is built on **[Gloss](https://github.com/computersniper/gloss)**, whose public releases
-> and npm package belong to that upstream project.
+## 🚀 Quick start
+
+**Windows x64** users can download the desktop app from [Releases](https://github.com/computersniper/glossX/releases). For macOS, Linux or the latest changes, run from source.
+
+### From source
+
+Install Git, Python 3.11+ and Node.js (22.12+ or 24 LTS recommended).
+
+```bash
+git clone --depth 1 https://github.com/computersniper/glossX.git
+cd glossX
+npm run setup
+npm start -- --host 127.0.0.1
+```
+
+Open the [local workbench](http://127.0.0.1:8010). If startup fails, run `npm run doctor` for diagnostics and suggested fixes. If the port is busy, append `--port 8011` to the start command.
+
+### Check your first citation
+
+1. Choose **Import a paper** on the Welcome tab. Upload a PDF or try the [sample paper](./examples/papers/transformer-note.pdf).
+2. In Settings, select a signed-in Claude Code or Codex installation, or configure a compatible API. Choose **Ask agent about it** from the paper menu.
+3. Ask “What method do the authors propose? Quote the supporting passage and identify one assumption they did not test.” Follow the citation to check the wording and the inference.
 
 ## 📸 A quick look
 
@@ -170,45 +178,13 @@ Design documents: [docs/glossx-design.md](./docs/glossx-design.md),
 Repository layout: `backend/` (FastAPI, serves the built SPA), `frontend/` (React + Vite + pdfjs-dist
 + KaTeX + React Flow), `cli/`, `scripts/`, `packaging/`.
 
-## 🚀 Quick start
-
-GlossX is not published yet, so choose one of the following.
-
-### Preview builds
-
-Open the repository's **Actions** tab, pick a run of the **Preview build** workflow, and download an
-artifact:
-
-- `GlossX-windows-x64` — the portable Windows app `GlossX.exe` (no install, opens its own window).
-- `GlossX-npm-package` — the `glossx-local-*.tgz` npm tarball for Windows, Linux and macOS.
-  Install it with `npm install --global ./glossx-local-*.tgz`, then start with `glossx`.
-
-Artifacts expire after 14 days.
-
-### From source
-
-Requires Git, Node.js 20.19+ and Python 3.11+:
-
-```bash
-git clone https://github.com/computersniper/glossX.git
-cd glossX
-git checkout glossX-dev
-npm run setup
-npm start
-# or: bun run setup && bun run start
-```
-
-Open `http://localhost:8010`. Use `--port` and `--host` to change the address. The package ships the
-bins `glossx` and `glossx-local` (for example `glossx-local --help`, `glossx-local doctor`).
-
-Optional native scripts: `scripts/setup.sh` / `scripts/run.sh` (Linux) and
-`.\scripts\setup.ps1` / `.\scripts\run.ps1` (Windows PowerShell).
+## Remote access
 
 ### Remote Linux over SSH
 
 ```bash
 # Remote server
-glossx-local --host 127.0.0.1 --port 8010
+npm start -- --host 127.0.0.1 --port 8010
 
 # Local computer
 ssh -N -L 8010:127.0.0.1:8010 -p <ssh-port> user@server
@@ -300,8 +276,7 @@ checkpoints live in `.glossx/checkpoints/` and stay out of Git. Your Gloss data 
 ## 💡 Notes
 
 - Local `claude` / `codex` use your existing subscription login (no API key).
-- Your data stays local; only external lookups (Crossref, arXiv, Semantic Scholar, web search/fetch)
-  leave your machine, and they degrade gracefully when offline.
+- Your library and workspaces live on your machine. Cloud providers may receive prompts, paper excerpts and tool results. Online searches send queries to the selected service.
 - Generated results (summary, notes, mind map, translation, highlights) are cached and reused.
 
 ## 📚 Documentation
@@ -349,3 +324,11 @@ machine. Its design also draws inspiration from two lovely projects:
   see [integration and update instructions](docs/deeppapernote-integration.md).
 
 Huge thanks to the authors of all three.
+
+## License
+
+GlossX is licensed under the [Apache License 2.0](./LICENSE). Bundled third-party components retain their own licenses, including [DeepPaperNote (MIT)](./backend/app/vendor/deeppapernote/LICENSE).
+
+[Contributing](./CONTRIBUTING.md) · [Report an issue](https://github.com/computersniper/glossX/issues)
+
+<sub><a href="./COURSE_SUBMISSION.md">HKU COMP7608B · Group 35</a></sub>

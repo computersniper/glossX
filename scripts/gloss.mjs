@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BACKEND = path.join(ROOT, "backend");
 const FRONTEND = path.join(ROOT, "frontend");
 const IS_WINDOWS = process.platform === "win32";
-const IS_SOURCE_CHECKOUT = fs.existsSync(path.join(ROOT, ".git"));
+const IS_SOURCE_CHECKOUT = fs.existsSync(path.join(FRONTEND, "package.json"));
 const PACKAGE = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 
 function runtimeDir() {
@@ -92,7 +92,12 @@ function requirementsFingerprint() {
 
 function environmentPrepared() {
   if (!fs.existsSync(VENV_PYTHON)) return false;
-  if (!fs.existsSync(SETUP_MARKER)) return IS_SOURCE_CHECKOUT;
+  if (!fs.existsSync(SETUP_MARKER)) {
+    // Older source installations can predate the setup marker.
+    return IS_SOURCE_CHECKOUT && spawnSync(VENV_PYTHON, [
+      "-c", "import fastapi, uvicorn, pymupdf, tiktoken, httpx",
+    ], { stdio: "ignore" }).status === 0;
+  }
   try {
     const marker = JSON.parse(fs.readFileSync(SETUP_MARKER, "utf8"));
     return marker.requirements === requirementsFingerprint();
@@ -118,16 +123,8 @@ function pythonCandidates() {
 }
 
 function selectPython() {
-  for (const candidate of pythonCandidates()) {
-    const probe = spawnSync(
-      candidate.command,
-      [...candidate.prefix, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
-      { encoding: "utf8", shell: false },
-    );
-    if (probe.status !== 0) continue;
-    const [major, minor] = probe.stdout.trim().split(".").map(Number);
-    if (major === 3 && minor >= 11) return candidate;
-  }
+  const python = selectPythonOrNull();
+  if (python) return python;
   fail("Python 3.11 or newer was not found. Set GLOSS_PYTHON or pass --python <path>.");
 }
 
@@ -154,12 +151,20 @@ function runPackage(manager, args, options = {}) {
   run(invocation.command, invocation.args, options);
 }
 
-function setup() {
+function nodeProblem() {
   const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
-  if (nodeMajor < 18) fail(`Node.js 18 or newer is required (found ${process.versions.node}).`);
-  if (IS_SOURCE_CHECKOUT && (nodeMajor < 20 || (nodeMajor === 20 && nodeMinor < 19))) {
-    fail(`building from source requires Node.js 20.19 or newer (found ${process.versions.node}).`);
+  if (nodeMajor < 18) return "Install Node.js 18 or newer.";
+  const supportsVite = (nodeMajor === 20 && nodeMinor >= 19) ||
+    (nodeMajor === 22 && nodeMinor >= 12) || nodeMajor > 22;
+  if (IS_SOURCE_CHECKOUT && !supportsVite) {
+    return "building from source requires Node.js 20.19 or newer on the 20.x line, or Node.js 22.12+.";
   }
+  return null;
+}
+
+function setup() {
+  const problem = nodeProblem();
+  if (problem) fail(problem);
   const env = setupEnv();
   if (!fs.existsSync(VENV_PYTHON)) {
     const python = selectPython();
@@ -246,15 +251,28 @@ async function start() {
 }
 
 function doctor() {
-  const python = selectPythonOrNull();
+  const runtime = selectPythonOrNull([{ command: VENV_PYTHON, prefix: [] }]);
+  const python = runtime ?? selectPythonOrNull();
+  const prepared = Boolean(runtime) && environmentPrepared();
+  const frontendBuilt = fs.existsSync(path.join(FRONTEND, "dist", "index.html"));
+  const issues = [];
+  const problem = nodeProblem();
+  if (problem) issues.push(problem);
+  if (!python) issues.push("Install Python 3.11+ or set GLOSS_PYTHON to its executable.");
+  if (!frontendBuilt && !IS_SOURCE_CHECKOUT) {
+    issues.push("Missing frontend assets. Reinstall the GlossX package.");
+  } else if (!prepared || !frontendBuilt) {
+    issues.push(IS_SOURCE_CHECKOUT ? "Run npm run setup." : "Run glossx-local setup.");
+  }
   const report = {
-    ok: Boolean(python) && fs.existsSync(path.join(FRONTEND, "dist", "index.html")),
+    ok: issues.length === 0,
+    issues,
     version: PACKAGE.version,
     source_checkout: IS_SOURCE_CHECKOUT,
     node: process.versions.node,
     python: python?.version ?? null,
-    prepared: environmentPrepared(),
-    frontend_built: fs.existsSync(path.join(FRONTEND, "dist", "index.html")),
+    prepared,
+    frontend_built: frontendBuilt,
     runtime_dir: VENV_DIR,
     cache_dir: cacheDir(),
   };
@@ -263,14 +281,15 @@ function doctor() {
     console.log(`GlossX ${report.version}`);
     console.log(`Node: ${report.node}`);
     console.log(`Python: ${report.python ?? "missing (3.11+ required for npm installs)"}`);
-    console.log(`Ready: ${report.prepared && report.frontend_built ? "yes" : "no"}`);
+    console.log(`Ready: ${report.ok ? "yes" : "no"}`);
     console.log(`Runtime: ${report.runtime_dir}`);
+    for (const issue of issues) console.log(`- ${issue}`);
   }
   if (!report.ok) process.exitCode = 1;
 }
 
-function selectPythonOrNull() {
-  for (const candidate of pythonCandidates()) {
+function selectPythonOrNull(candidates = pythonCandidates()) {
+  for (const candidate of candidates) {
     const probe = spawnSync(
       candidate.command,
       [...candidate.prefix, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
@@ -285,7 +304,7 @@ function selectPythonOrNull() {
 }
 
 function printHelp() {
-  console.log(`GlossX ${PACKAGE.version} - local AI paper reader
+  console.log(`GlossX ${PACKAGE.version} - research workbench
 
 Usage:
   glossx-local              install on first run, then start GlossX
@@ -300,6 +319,7 @@ Options:
   --port <number>           service port (default: 8010)
   --python <path>           Python 3.11+ interpreter for first-run setup
   --json                    machine-readable doctor output
+  --version                 show the installed version
   --help                    show this help`);
 }
 
@@ -372,7 +392,8 @@ function test() {
 }
 
 const command = process.argv[2];
-if (command === "--help" || command === "-h" || command === "help") printHelp();
+if (command === "--version" || command === "-v") console.log(PACKAGE.version);
+else if (command === "--help" || command === "-h" || command === "help") printHelp();
 else if (!command || command === "--host" || command === "--port") await start();
 else if (command === "setup") setup();
 else if (command === "start") await start();

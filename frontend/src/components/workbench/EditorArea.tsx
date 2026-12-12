@@ -237,8 +237,13 @@ function Welcome({ visible }: { visible: boolean }) {
   const newChat = useSessions((s) => s.newChat);
   const zh = useStore((s) => s.uiLang) === "zh";
   const T = zh
-    ? { kicker: "研究工作台", title: "把论文读进去，把问题想清楚。", tag: "导入论文，向智能体提出问题；它会逐段阅读、给出带出处的回答，并把笔记和代码留在工作区里。", ph: "提出一个研究问题…", imp: "导入论文", impH: "arXiv、DOI、链接或 PDF", chat: "新对话", chatH: "向智能体提问或布置任务", ws: "打开工作区", wsH: "笔记、代码与修改记录", pal: "命令面板", papers: "最近论文", chats: "最近对话", runs: "最近运行", keys: "快捷键", noneP: "导入第一篇论文后，它会出现在这里。", noneC: "还没有对话。" }
-    : { kicker: "Research workbench", title: "Read closely. Ask better questions.", tag: "Import papers and put questions to the agent — it reads passage by passage, answers with sources, and leaves notes and code in your workspace.", ph: "Ask a research question…", imp: "Import a paper", impH: "arXiv, DOI, URL or PDF", chat: "New chat", chatH: "Ask or hand over a task", ws: "Open workspace", wsH: "Notes, code and change history", pal: "Command palette", papers: "Recent papers", chats: "Recent chats", runs: "Recent runs", keys: "Keyboard", noneP: "Import your first paper and it will show up here.", noneC: "No chats yet." };
+    ? { kicker: "研究工作台", title: "把论文读进去，把问题想清楚。", tag: "导入论文，向智能体提出问题；它会逐段阅读、给出带出处的回答，并把笔记和代码留在工作区里。", ph: "提出一个研究问题…", imp: "导入论文", impH: "arXiv、DOI、链接或 PDF", chat: "新对话", chatH: "向智能体提问或布置任务", ws: "打开工作区", wsH: "笔记、代码与修改记录", pal: "命令面板", papers: "最近论文", chats: "最近对话", runs: "最近运行", keys: "快捷键", noneP: "导入第一篇论文后，它会出现在这里。" }
+    : { kicker: "Research workbench", title: "Read closely. Ask better questions.", tag: "Import papers and put questions to the agent — it reads passage by passage, answers with sources, and leaves notes and code in your workspace.", ph: "Ask a research question…", imp: "Import a paper", impH: "arXiv, DOI, URL or PDF", chat: "New chat", chatH: "Ask or hand over a task", ws: "Open workspace", wsH: "Notes, code and change history", pal: "Command palette", papers: "Recent papers", chats: "Recent chats", runs: "Recent runs", keys: "Keyboard", noneP: "Import your first paper and it will show up here." };
+
+  const firstPaper = papers[0];
+  const firstQuestion = zh
+    ? "作者提出了什么方法？请引用支持结论的原文，并指出一项文中没有验证的假设。"
+    : "What method do the authors propose? Quote the supporting passage and identify one assumption they did not test.";
 
   const actions: { icon: LucideIcon; title: string; hint: string; keys?: string; run: () => void }[] = [
     { icon: Upload, title: T.imp, hint: T.impH, run: () => openPalette("import") },
@@ -285,7 +290,37 @@ function Welcome({ visible }: { visible: boolean }) {
           </section>
           <section>
             <h3>{T.chats}</h3>
-            {sessions.length === 0 && runs.length === 0 && <p className="wb-welcome-none">{T.noneC}</p>}
+            {sessions.length === 0 && runs.length === 0 && (
+              firstPaper ? (
+                <>
+                  <p className="wb-welcome-none">{firstQuestion}</p>
+                  <button
+                    type="button"
+                    className="wb-row"
+                    title={firstPaper.title}
+                    onClick={() => {
+                      newChat();
+                      compose({
+                        text: firstQuestion,
+                        attachments: [{ kind: "paper", ref: firstPaper.id, label: firstPaper.title }],
+                      });
+                    }}
+                  >
+                    <MessageSquare size={14} />
+                    <span>{zh ? "起草提问" : "Draft question"} · {firstPaper.title || "Untitled"}</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="wb-row"
+                  onClick={() => setLayout({ activity: "settings", sideOpen: true })}
+                >
+                  <MessageSquare size={14} />
+                  <span>{zh ? "在设置中配置模型" : "Configure a model in Settings"}</span>
+                </button>
+              )
+            )}
             {sessions.slice(0, 5).map((s) => (
               <button
                 key={s.id}

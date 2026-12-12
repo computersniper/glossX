@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_npm:
-        description: Publish glossx-local to npm (requires NPM_TOKEN)
+        description: Publish glossx-local from a version tag (requires NPM_TOKEN)
         required: false
         default: false
         type: boolean
@@ -12,12 +12,11 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   npm-package:
-    # Packaging and publishing only run on the public Gloss repository.
-    if: github.repository == 'computersniper/gloss'
+    if: github.repository == 'computersniper/glossX'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +25,9 @@ jobs:
           node-version: "20"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Verify release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
       - name: Build npm tarball
         run: npm pack
       - uses: actions/upload-artifact@v4
@@ -34,25 +36,24 @@ jobs:
           path: glossx-local-*.tgz
 
   source-archive:
-    # Packaging and publishing only run on the public Gloss repository.
-    if: github.repository == 'computersniper/gloss'
+    if: github.repository == 'computersniper/glossX'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Create source archive
         shell: bash
         run: |
+          version=$(node -p "require('./package.json').version")
           mkdir release-assets
-          git archive --format=tar.gz --prefix="Gloss-${GITHUB_REF_NAME#v}/" \
-            --output="release-assets/GlossX-source-${GITHUB_REF_NAME#v}.tar.gz" HEAD
+          git archive --format=tar.gz --prefix="GlossX-${version}/" \
+            --output="release-assets/GlossX-source-${version}.tar.gz" HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: GlossX-source
           path: release-assets/*
 
   desktop-package:
-    # Packaging and publishing only run on the public Gloss repository.
-    if: github.repository == 'computersniper/gloss'
+    if: github.repository == 'computersniper/glossX'
     name: Windows ${{ matrix.arch }} desktop package
     strategy:
       fail-fast: false
@@ -100,7 +101,9 @@ jobs:
           path: release-assets/*
 
   github-release:
-    if: github.repository == 'computersniper/gloss' && (startsWith(github.ref, 'refs/tags/v'))
+    if: github.repository == 'computersniper/glossX' && (startsWith(github.ref, 'refs/tags/v'))
+    permissions:
+      contents: write
     needs: [npm-package, source-archive, desktop-package]
     runs-on: ubuntu-latest
     steps:
@@ -109,13 +112,17 @@ jobs:
           pattern: "*"
           merge-multiple: true
           path: release-assets
+      - name: Generate download checksums
+        working-directory: release-assets
+        run: sha256sum *.exe *.tgz *.tar.gz > SHA256SUMS
       - uses: softprops/action-gh-release@v2
         with:
           files: release-assets/*
+          draft: true
           generate_release_notes: true
 
   publish-npm:
-    if: github.repository == 'computersniper/gloss' && (github.event_name == 'workflow_dispatch' && inputs.publish_npm)
+    if: github.repository == 'computersniper/glossX' && (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v') && inputs.publish_npm)
     needs: npm-package
     runs-on: ubuntu-latest
     permissions:
